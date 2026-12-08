@@ -1,5 +1,5 @@
 export const SITE = {
-    website: "https://fuckyoustan.vercel.app",
+    website: "https://fuckyoustan.github.io",
     title: "Stan | Android Module Developer",
     description: "Magisk and KernelSU modules for Android rendering, thermal, network, and battery performance. Portfolio of Stan, a self-taught developer from Indonesia.",
     tags: ["Magisk", "KernelSU", "Android", "Performance", "Astro"],
@@ -8,9 +8,9 @@ export const SITE = {
     logoText: "Stan.",
     lang: "en",
     favicon: "/favicon.png",
-    repository: "https://github.com/fuckyoustan/Stan-Ganteng",
+    repository: "https://github.com/fuckyoustan/Serenity-Astro-Portfolio",
     author: "Stan",
-    profile: "https://fuckyoustan.vercel.app/",
+    profile: "https://fuckyoustan.github.io/",
 }
 
 export const ME = {

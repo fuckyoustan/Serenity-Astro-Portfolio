@@ -2,7 +2,7 @@
 
 A free and open-source portfolio and blog template built with Astro 5, Tailwind CSS, and MDX
 
-**Live demo:** <https://fuckyoustan.vercel.app>
+**Live:** <https://fuckyoustan.github.io>
 
 <a href="https://astro.build"><img src="https://astro.badg.es/v2/built-with-astro/tiny.svg" alt="Built with Astro" width="120" height="20"></a>
 
@@ -113,21 +113,24 @@ Create a `.mdx` file in `src/content/projects/` with `title`, `summary`, `tags`,
 
 ## Deployment
 
-The demo deploys to Vercel automatically on every push to `main`. The build can also target other hosts (see `astro.config.mjs`):
+The live site is served by GitHub Pages at <https://fuckyoustan.github.io>, the root-domain repo
+[fuckyoustan/fuckyoustan.github.io](https://github.com/fuckyoustan/fuckyoustan.github.io). That repo rebuilds from this
+repository (nightly, or on demand from its Actions tab), so every push to `main` here lands on the live site. The build
+can also target other hosts (see `astro.config.mjs`):
 
 ```sh
-# Vercel or any root-domain host (default)
+# GitHub Pages root domain (default)
 npm run build
 
-# GitHub Pages under a subpath
-SITE_URL=https://<user>.github.io ASTRO_BASE=<repo-name> npm run build
+# Any other origin, or a subpath
+SITE_URL=https://example.com ASTRO_BASE=/repo-name npm run build
 ```
 
 `withBase()` in `src/lib/utils.ts` prefixes internal links with `ASTRO_BASE`, so the same build works from any path. Any static host can serve the `dist/` folder.
 
 ## Contributing
 
-Issues and pull requests are welcome at [github.com/fuckyoustan/Stan-Ganteng](https://github.com/fuckyoustan/Stan-Ganteng).
+Issues and pull requests are welcome at [github.com/fuckyoustan/Serenity-Astro-Portfolio](https://github.com/fuckyoustan/Serenity-Astro-Portfolio).
 
 ## License
 

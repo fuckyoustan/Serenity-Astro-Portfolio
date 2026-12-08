@@ -13,9 +13,10 @@ import sitemap from "@astrojs/sitemap";
 // https://astro.build/config
 export default defineConfig({
     // Deploy target can be overridden at build time:
-    //   Vercel (default):      npm run build
-    //   GitHub Pages:          SITE_URL=https://fuckyoustan.github.io ASTRO_BASE=/Stan-Ganteng npm run build
-    site: process.env.SITE_URL || 'https://fuckyoustan.vercel.app',
+    //   GitHub Pages root domain (default):  npm run build
+    //   Any other origin:                     SITE_URL=https://example.com npm run build
+    //   Any subpath:                          SITE_URL=... ASTRO_BASE=/repo-name npm run build
+    site: process.env.SITE_URL || 'https://fuckyoustan.github.io',
     base: process.env.ASTRO_BASE || '/',
     integrations: [
         mdx(),
