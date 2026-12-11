@@ -1,7 +1,7 @@
 export const SITE = {
     website: "https://fuckyoustan.github.io",
     title: "Stan | Android Module Developer",
-    description: "Magisk and KernelSU modules for Android rendering, thermal, network, and battery performance. Portfolio of Stan, a self-taught developer from Indonesia.",
+    description: "Magisk and KernelSU modules for Android rendering, thermal, network, memory, and battery performance. Portfolio of Stan, a self-taught developer from Indonesia.",
     tags: ["Magisk", "KernelSU", "Android", "Performance", "Astro"],
     ogImage: "/og-image.webp",
     logo: "logo",
@@ -24,7 +24,7 @@ export const ME = {
             description: "Years of modding"
         },
         {
-            value: 6,
+            value: 7,
             description: "Projects released"
         },
         {
@@ -37,7 +37,7 @@ export const ME = {
         linkedin: "",
         resumeDoc: "resume.pdf",
     },
-    aboutMe: "I'm Stan, a self-taught developer and university student from Indonesia. I build Magisk and KernelSU modules that tune Android at the system level: rendering performance, thermal behavior, network latency, and idle battery drain. Everything I ship is open source and shaped by feedback from the people who use it."
+    aboutMe: "I'm Stan, a self-taught developer and university student from Indonesia. I build Magisk and KernelSU modules that tune Android at the system level: rendering performance, thermal behavior, network latency, memory management, and idle battery drain. Everything I ship is open source and shaped by feedback from the people who use it."
 }
 
 export const SOCIALS = [

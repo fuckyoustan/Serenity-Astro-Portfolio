@@ -32,9 +32,10 @@ const projects = defineCollection({
         url: z.string(),
         cover: image(),
         tags: z.array(z.string()),
+        website: z.string().optional(),
         ogImage: z.string().optional()
     }),
 });
 
-// 4. Export a single `collections` object to register all collections
+// 4. Export a single `collections` object to register both collections
 export const collections = { projects, posts };

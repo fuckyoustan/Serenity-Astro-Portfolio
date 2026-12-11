@@ -1,0 +1,64 @@
+---
+title: Ultimate Low Memory Killer Engine
+summary: A native C daemon that keeps your most-used apps in memory on low-RAM Android phones, without the CPU cost of shell-based RAM boosters.
+tags:
+  - Magisk
+  - KernelSU
+  - Memory Management
+  - Native C
+startDate: 2026-11-24
+endDate: 2026-12-11
+author: fuckyoustan
+url: https://github.com/fuckyoustan/Ultimate-Low-Memory-Killer-Engine
+cover: './images/projects/lmk.png'
+---
+
+## Overview
+
+Low-RAM phones evict the apps you use every day the moment something heavy asks for memory. Stock Android picks its victims by recency and OOM score tiers, so the app you open each morning gets killed the same way as the one you installed once and forgot.
+
+lmk_engine is a userspace low-memory killer written in pure C, with zero external dependencies. It runs alongside the stock lmkd daemon and keeps frequently used apps resident under sustained memory pressure, without the CPU overhead of shell-based tweaks or the stutter that comes from indiscriminate process kills.
+
+## What it does
+
+- Behavioral app pinning: tracks real foreground usage patterns to protect your most-used applications from premature eviction, instead of judging apps solely by last-opened timestamp.
+- Graduated adaptive clean: reclaims memory from idle background processes in stages as pressure rises, so frame pacing and responsiveness hold up instead of taking a sudden hit.
+- RAM and ZRAM footprint awareness: evaluates both physical RSS and ZRAM consumption when choosing reclamation candidates, which stops compressed memory from thrashing.
+- System partition protection: distinguishes core OS components (`/system`, `/system_ext`, `/product`, `/vendor`, `/odm`, `/apex`) from third-party user apps to keep the system itself stable.
+- ZRAM and dynamic swap management: tunes ZRAM behavior and lets you allocate additional swap space on the fly when physical RAM stays chronically tight.
+- Per-package introspection: run `lmk_engine --explain <pkg>` to see, in real time, why any app is pinned, scored, or targeted for reclamation.
+
+## How it works
+
+The module applies a `system.prop` that relaxes the stock lmkd thresholds, then starts the `lmk_engine` daemon at boot.
+
+1. Classification and pinning: the daemon separates system partitions from user apps and tracks foreground usage to pin frequent apps.
+2. Pressure monitoring: it samples available RAM, ZRAM usage, and swap headroom.
+3. Adaptive clean: unpinned background apps are killed incrementally by RAM and ZRAM cost, while pinned apps survive. The stock lmkd stays in place as a failsafe.
+4. ZRAM and swap balancing: the daemon manages ZRAM and uses a backing swapfile when one is configured.
+
+Why C instead of a shell script? Shell loops spawn subshells and burn CPU cycles on every poll. lmk_engine is one compiled binary with no subshells, no external libraries, and no polling tax.
+
+## Diagnostics
+
+The module works on its own after flashing, but the binary also answers questions when you want them answered:
+
+```
+lmk_engine --start              start the daemon
+lmk_engine --stop               stop the daemon
+lmk_engine --status             current pressure and reclamation state
+lmk_engine --explain <pkg>      why this app was pinned, scored, or targeted
+```
+
+## Installation
+
+1. Download the latest release from the [GitHub repository](https://github.com/fuckyoustan/Ultimate-Low-Memory-Killer-Engine).
+2. Open Magisk, KernelSU, or APatch.
+3. Choose "Install from storage" and select the module zip.
+4. Reboot. The daemon starts on its own.
+
+## Notes
+
+- Works with Magisk, KernelSU, and APatch.
+- The stock lmkd is never removed; it remains the failsafe if the daemon stops.
+- Pure C, zero dependencies. The whole thing is one binary anyone can read and audit.
