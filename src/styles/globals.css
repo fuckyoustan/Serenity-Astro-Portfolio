@@ -3,38 +3,108 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------ */
-/* Design tokens — Instafel-inspired monochrome system                 */
+/* Design tokens — Material 3 Expressive                                */
 /*                                                                     */
-/* Replicated from instafel.mamii.dev (measured CSS custom properties  */
-/* + screenshots): achromatic light theme, near-black accent, slate    */
-/* greys, 1px borders, pill CTAs. Hierarchy comes from weight, size    */
-/* and grey value — never hue. Dark theme mirrors the site's own       */
-/* dark values (bg #090b0c, surface #161b1d).                          */
-/* All text/background pairs verified WCAG AA (see tokens.json,        */
-/* contrast.py: 18/18 pass).                                           */
+/* Color: a complete M3 role set generated with                        */
+/* @material/material-color-utilities from the brand seed #F87EA1      */
+/* (the pink fill of the logo glyph). Every foreground/background      */
+/* pair was contrast-checked (WCAG AA) for light and dark.             */
+/* Type: Google Sans Flex (variable: wght/opsz/ROND) + IBM Plex Mono   */
+/* for code. Shape: the M3E shape scale with animated corner morphs.   */
+/* Motion: M3 duration/easing tokens, spring physics for expressive    */
+/* interaction moments.                                                */
 /* ------------------------------------------------------------------ */
 @layer base {
     :root {
-        --c-paper: 255 255 255;
-        --c-surface: 255 255 255;
-        --c-mutes: 241 243 245;
-        --c-ink: 10 11 12;
-        --c-muted: 86 96 102;
-        --c-line: 228 231 233;
-        --c-accent: 16 19 21;
-        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-        --ease-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+        /* M3 color roles (RGB channels) — light scheme */
+        --m3-primary: 161 57 91;
+        --m3-on-primary: 255 255 255;
+        --m3-primary-container: 255 217 224;
+        --m3-on-primary-container: 63 0 26;
+        --m3-secondary: 101 92 93;
+        --m3-on-secondary: 255 255 255;
+        --m3-secondary-container: 237 223 225;
+        --m3-on-secondary-container: 32 26 27;
+        --m3-tertiary: 117 89 62;
+        --m3-on-tertiary: 255 255 255;
+        --m3-tertiary-container: 255 220 191;
+        --m3-on-tertiary-container: 43 23 3;
+        --m3-error: 186 26 26;
+        --m3-on-error: 255 255 255;
+        --m3-error-container: 255 218 214;
+        --m3-on-error-container: 65 0 2;
+        --m3-surface: 255 248 248;
+        --m3-surface-dim: 227 215 216;
+        --m3-surface-bright: 255 248 248;
+        --m3-surface-container-lowest: 255 255 255;
+        --m3-surface-container-low: 253 241 242;
+        --m3-surface-container: 247 235 236;
+        --m3-surface-container-high: 242 229 230;
+        --m3-surface-container-highest: 236 224 225;
+        --m3-on-surface: 32 26 27;
+        --m3-on-surface-variant: 81 67 70;
+        --m3-outline: 132 115 118;
+        --m3-outline-variant: 214 194 197;
+        --m3-inverse-surface: 53 47 48;
+        --m3-inverse-on-surface: 250 238 239;
+        --m3-inverse-primary: 255 177 196;
+
+        /* M3E shape scale */
+        --m3-shape-xs: 4px;
+        --m3-shape-sm: 8px;
+        --m3-shape-md: 12px;
+        --m3-shape-lg: 16px;
+        --m3-shape-xl: 24px;
+        --m3-shape-xxl: 28px;
+        --m3-shape-full: 999px;
+
+        /* M3 motion tokens */
+        --m3-dur-short: 150ms;
+        --m3-dur-medium: 300ms;
+        --m3-dur-long: 500ms;
+        --m3-dur-extra-long: 700ms;
+        --m3-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+        --m3-ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+        --m3-ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+        --m3-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
         color-scheme: light;
     }
 
     .dark {
-        --c-paper: 9 11 12;
-        --c-surface: 22 27 29;
-        --c-mutes: 34 41 43;
-        --c-ink: 249 251 251;
-        --c-muted: 156 168 171;
-        --c-line: 42 50 53;
-        --c-accent: 227 231 232;
+        /* M3 color roles (RGB channels) — dark scheme */
+        --m3-primary: 255 177 196;
+        --m3-on-primary: 100 5 46;
+        --m3-primary-container: 130 33 68;
+        --m3-on-primary-container: 255 217 224;
+        --m3-secondary: 208 195 197;
+        --m3-on-secondary: 54 46 48;
+        --m3-secondary-container: 77 69 70;
+        --m3-on-secondary-container: 237 223 225;
+        --m3-tertiary: 229 192 159;
+        --m3-on-tertiary: 63 45 24;
+        --m3-tertiary-container: 89 66 42;
+        --m3-on-tertiary-container: 255 220 191;
+        --m3-error: 255 180 171;
+        --m3-on-error: 105 5 2;
+        --m3-error-container: 147 5 5;
+        --m3-on-error-container: 255 218 214;
+        --m3-surface: 23 18 19;
+        --m3-surface-dim: 23 18 19;
+        --m3-surface-bright: 60 52 53;
+        --m3-surface-container-lowest: 18 13 14;
+        --m3-surface-container-low: 29 23 24;
+        --m3-surface-container: 34 27 29;
+        --m3-surface-container-high: 45 37 38;
+        --m3-surface-container-highest: 56 47 49;
+        --m3-on-surface: 236 224 225;
+        --m3-on-surface-variant: 214 194 197;
+        --m3-outline: 161 143 145;
+        --m3-outline-variant: 81 67 70;
+        --m3-inverse-surface: 236 224 225;
+        --m3-inverse-on-surface: 53 47 48;
+        --m3-inverse-primary: 161 57 91;
+
         color-scheme: dark;
     }
 
@@ -43,19 +113,23 @@
         -webkit-tap-highlight-color: transparent;
     }
 
-    /* Anchored sections clear the floating pill navbar when jumped to */
+    /* Anchored sections clear the floating navbar when jumped to */
     section[id] {
         scroll-margin-top: 96px;
     }
 
     body {
-        @apply bg-paper text-ink font-sans antialiased;
+        @apply bg-surface text-on-surface font-sans antialiased;
         text-rendering: optimizeLegibility;
+        /* Google Sans Flex is a variable font: use its real weights,
+           its optical-size axis, and never synthesize fake bold. */
+        font-optical-sizing: auto;
+        font-synthesis: none;
     }
 
     ::selection {
-        background: rgb(var(--c-ink) / 0.9);
-        color: rgb(var(--c-paper));
+        background: rgb(var(--m3-primary-container));
+        color: rgb(var(--m3-on-primary-container));
     }
 
     /* Affordance + visible focus for every control */
@@ -63,9 +137,9 @@
     button:disabled { cursor: not-allowed; }
 
     :focus-visible {
-        outline: 2px solid rgb(var(--c-ink));
+        outline: 2px solid rgb(var(--m3-primary));
         outline-offset: 3px;
-        border-radius: 2px;
+        border-radius: var(--m3-shape-xs);
     }
 
     /* Non-essential motion stops here */
@@ -80,21 +154,212 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Scroll reveal (progressive enhancement)                             */
-/* Fade-up 20px + micro-scale over ~600ms with per-element stagger.    */
-/* Without JS (html lacks .js) everything simply stays visible.        */
+/* Type roles — the M3E scale, fluid for the web                       */
+/*                                                                     */
+/* Google Sans Flex at display sizes is the identity. Weight carries   */
+/* emphasis (never synthesized), tracking tightens with size.          */
+/* ------------------------------------------------------------------ */
+.type-display {
+    font-size: clamp(2.5rem, 1.55rem + 4.6vw, 4.5rem);
+    line-height: 1.06;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+.type-headline {
+    font-size: clamp(1.85rem, 1.28rem + 2.6vw, 2.95rem);
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+.type-title-lg {
+    font-size: 1.375rem;
+    line-height: 1.28;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.type-body-lg {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+}
+
+/* ------------------------------------------------------------------ */
+/* Interaction layer — M3 state layers + M3E shape morphs              */
+/*                                                                     */
+/* Every interactive surface gets a currentColor state layer (the M3   */
+/* hover/press feedback). Buttons carry the M3E signature: corner      */
+/* radius morphs (16 → 24 → full) with spring physics on release.      */
+/* ------------------------------------------------------------------ */
+.state {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+.state::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--m3-dur-short) linear;
+}
+.state:hover::before { opacity: 0.08; }
+.state:focus-visible::before { opacity: 0.1; }
+.state:active::before { opacity: 0.12; }
+
+@layer components {
+    /* Label roles — sentence case (M3), medium weight, no mono */
+    .label {
+        @apply text-sm font-medium text-on-surface-variant;
+        letter-spacing: 0.1px;
+    }
+    .meta {
+        @apply text-xs font-medium text-on-surface-variant;
+        letter-spacing: 0.4px;
+    }
+
+    /* Buttons — M3E filled / tonal / outlined with animated shape.
+       One button geometry: 56px tall, label-large type. */
+    .btn {
+        @apply state inline-flex h-14 items-center justify-center gap-2 px-7 text-base font-medium tracking-[0.1px];
+        border-radius: var(--m3-shape-lg);
+        transition:
+            border-radius var(--m3-dur-medium) var(--m3-ease-spring),
+            transform var(--m3-dur-short) var(--m3-ease-standard),
+            background-color var(--m3-dur-short) var(--m3-ease-standard),
+            color var(--m3-dur-short) var(--m3-ease-standard),
+            box-shadow var(--m3-dur-short) var(--m3-ease-standard);
+    }
+    .btn:hover { border-radius: var(--m3-shape-xl); }
+    .btn:active {
+        border-radius: var(--m3-shape-full);
+        transform: scale(0.96);
+    }
+
+    .btn-filled {
+        @apply btn bg-primary text-on-primary;
+    }
+
+    .btn-tonal {
+        @apply btn bg-secondary-container text-on-secondary-container;
+    }
+
+    .btn-outlined {
+        @apply btn border border-outline text-primary;
+        background: transparent;
+    }
+
+    /* Compact icon buttons: round, state layer, press scale */
+    .icon-btn {
+        @apply state inline-flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant;
+        transition:
+            transform var(--m3-dur-short) var(--m3-ease-spring),
+            color var(--m3-dur-short) var(--m3-ease-standard),
+            background-color var(--m3-dur-short) var(--m3-ease-standard);
+    }
+    .icon-btn:active { transform: scale(0.9); }
+
+    /* Cards: tonal surfaces, no border, no shadow — M3 containers */
+    .card {
+        border-radius: var(--m3-shape-xl);
+        background: rgb(var(--m3-surface-container-low));
+        transition: background-color var(--m3-dur-short) var(--m3-ease-standard);
+    }
+    .card-hover:hover {
+        background: rgb(var(--m3-surface-container-high));
+    }
+
+    /* Chips — M3E shape: 8px corners, tonal container */
+    .chip {
+        @apply inline-flex h-8 items-center gap-2 px-3 text-xs font-medium text-on-surface-variant;
+        border-radius: var(--m3-shape-sm);
+        background: rgb(var(--m3-surface-container-high));
+        transition:
+            background-color var(--m3-dur-short) var(--m3-ease-standard),
+            color var(--m3-dur-short) var(--m3-ease-standard);
+    }
+    .chip-outline {
+        background: transparent;
+        box-shadow: inset 0 0 0 1px rgb(var(--m3-outline-variant));
+    }
+
+    /* Section container */
+    .section-shell {
+        border-radius: var(--m3-shape-xxl);
+        background: rgb(var(--m3-surface-container-low));
+    }
+
+    /* Wavy underline — the M3E wave language, growing on interaction.
+       Masked with currentColor so it follows the text color. */
+    .link-line {
+        position: relative;
+        text-decoration: none;
+    }
+    .link-line::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 3px;
+        background-color: rgb(var(--m3-primary));
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 3' preserveAspectRatio='none'%3E%3Cpath d='M0 2.25 Q1.5 0.4 3 2.25 T6 2.25 T9 2.25 T12 2.25' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 3' preserveAspectRatio='none'%3E%3Cpath d='M0 2.25 Q1.5 0.4 3 2.25 T6 2.25 T9 2.25 T12 2.25' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+        -webkit-mask-repeat: repeat-x;
+        mask-repeat: repeat-x;
+        -webkit-mask-size: 12px 3px;
+        mask-size: 12px 3px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform var(--m3-dur-medium) var(--m3-ease-spring);
+    }
+    .link-line:hover::after,
+    .link-line:focus-visible::after,
+    .link-line[aria-current="page"]::after {
+        transform: scaleX(1);
+    }
+
+    /* Google Sans Flex expressive axis: roundness animates on hover.
+       The font's own ROND axis — a playful, personal touch. */
+    .rond {
+        font-variation-settings: "ROND" 0;
+        transition: font-variation-settings var(--m3-dur-long) var(--m3-ease-spring);
+    }
+    .rond:hover, .rond:focus-visible {
+        font-variation-settings: "ROND" 100;
+    }
+
+    /* Variable-weight emphasis for links (M3E type emphasis) */
+    .weight-emphasis {
+        transition:
+            color var(--m3-dur-short) var(--m3-ease-standard),
+            font-weight var(--m3-dur-medium) var(--m3-ease-standard);
+    }
+    .weight-emphasis:hover, .weight-emphasis:focus-visible {
+        font-weight: 600;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll reveal — emphasized decelerate entrance (M3)                 */
 /* ------------------------------------------------------------------ */
 .js [data-reveal] {
     opacity: 0;
-    transform: translateY(20px) scale(0.995);
+    transform: translateY(26px) scale(0.985);
 }
 
 .js [data-reveal].is-revealed {
     opacity: 1;
     transform: translateY(0) scale(1);
     transition:
-        opacity 0.6s var(--ease-out),
-        transform 0.6s var(--ease-out);
+        opacity var(--m3-dur-long) var(--m3-ease-emphasized),
+        transform var(--m3-dur-long) var(--m3-ease-emphasized);
     transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -107,91 +372,9 @@
     }
 }
 
-@layer components {
-    /* Mono micro-label: section markers and metadata. The repeating
-       motif — mirrors the uppercase letter-spaced labels of the
-       reference site's footer and section intros. */
-    .label-mono {
-        @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted;
-    }
-
-    .meta-mono {
-        @apply font-mono text-[11px] uppercase tracking-[0.18em] text-muted;
-    }
-
-    /* Animated underline that grows from the left */
-    .link-line {
-        background-image: linear-gradient(currentColor, currentColor);
-        background-size: 0% 1px;
-        background-position: 0 100%;
-        background-repeat: no-repeat;
-        padding-bottom: 2px;
-        transition: background-size 0.4s var(--ease-out);
-    }
-    .link-line:hover,
-    .link-line:focus-visible,
-    .link-line[aria-current="page"] {
-        background-size: 100% 1px;
-    }
-
-    /* Buttons: pill CTAs — solid ink primary, bordered ghost. */
-    .btn-primary {
-        @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-8 text-sm font-semibold tracking-tight text-paper shadow-[0_1px_2px_rgba(9,11,12,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(9,11,12,0.18)] active:translate-y-0 dark:text-[#101315];
-    }
-
-    .btn-ghost {
-        @apply inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line bg-surface px-8 text-sm font-semibold tracking-tight text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-[0_8px_24px_rgba(9,11,12,0.08)] active:translate-y-0 dark:border-paper/20 dark:hover:border-paper/40;
-    }
-
-    /* Gradient display text: the hero signature. Ink fading toward
-       slate — the reference site's heading treatment, in our tokens. */
-    .text-gradient {
-        background-image: linear-gradient(
-            100deg,
-            rgb(var(--c-ink)) 15%,
-            rgb(var(--c-muted)) 80%
-        );
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-    }
-
-    /* Slow ambient shimmer across the gradient — pure eye-candy,
-       opt-out via reduced-motion (handled by the global kill switch). */
-    .text-gradient-shimmer {
-        background-size: 220% 100%;
-        animation: gradient-drift 9s ease-in-out infinite alternate;
-    }
-
-    @keyframes gradient-drift {
-        from { background-position: 0% 50%; }
-        to { background-position: 100% 50%; }
-    }
-
-    /* Card primitive: 1px border, generous radius. White on white in
-       light mode — separation via hairline, like the reference. */
-    .card {
-        @apply rounded-2xl border border-line bg-surface transition-[border-color,box-shadow,transform] duration-300;
-    }
-    .card-hover:hover {
-        @apply border-ink/25 dark:border-paper/25;
-        box-shadow: 0 2px 4px rgba(9, 11, 12, 0.05), 0 16px 40px rgba(9, 11, 12, 0.1);
-    }
-    .dark .card-hover:hover {
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    /* Section container: chunked rounded wrapper for CTA / footer. */
-    .section-shell {
-        @apply rounded-[24px] border border-line bg-surface;
-    }
-}
-
 /* ------------------------------------------------------------------ */
-/* 3D tilt (interactive) — [data-tilt] wrappers get a perspective       */
-/* stage; JS writes --rx / --ry / --gx / --gy on pointer move. The     */
-/* inner layer lifts on the Z axis so children can float at different  */
-/* depths via translateZ. Disabled on touch + reduced-motion (JS side).*/
+/* 3D tilt — [data-tilt] stages; JS writes --rx / --ry.                */
+/* Desktop pointers only; reduced-motion and touch get the flat card.  */
 /* ------------------------------------------------------------------ */
 [data-tilt] {
     perspective: 900px;
@@ -202,7 +385,7 @@
     --ry: 0deg;
     transform: rotateX(var(--rx)) rotateY(var(--ry));
     transform-style: preserve-3d;
-    transition: transform 0.5s var(--ease-smooth);
+    transition: transform var(--m3-dur-medium) var(--m3-ease-emphasized);
     will-change: transform;
 }
 
@@ -210,50 +393,20 @@
     transition: transform 0.08s linear;
 }
 
-/* Specular glare that follows the pointer across the card */
-[data-tilt] .tilt-glare {
-    --gx: 50%;
-    --gy: 50%;
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    background: radial-gradient(
-        420px circle at var(--gx) var(--gy),
-        rgb(var(--c-ink) / 0.06),
-        transparent 65%
-    );
-    transition: opacity 0.3s;
-}
-
-.dark [data-tilt] .tilt-glare {
-    background: radial-gradient(
-        420px circle at var(--gx) var(--gy),
-        rgb(var(--c-paper) / 0.09),
-        transparent 65%
-    );
-}
-
-[data-tilt].is-tilting .tilt-glare {
-    opacity: 1;
-}
-
 [data-tilt] .tilt-lift {
-    transform: translateZ(34px);
+    transform: translateZ(28px);
 }
 
 [data-tilt] .tilt-lift-sm {
-    transform: translateZ(16px);
+    transform: translateZ(14px);
 }
 
 /* ------------------------------------------------------------------ */
-/* Pointer parallax — hero floating chips. JS writes --px / --py       */
-/* (normalized -1..1); each layer applies its own depth factor.        */
+/* Pointer parallax — hero floating chips. JS writes --px / --py.       */
 /* ------------------------------------------------------------------ */
 [data-parallax] {
     transform: translate3d(calc(var(--px, 0) * var(--parallax-x, 10px)), calc(var(--py, 0) * var(--parallax-y, 10px)), 0);
-    transition: transform 0.35s var(--ease-smooth);
+    transition: transform 0.35s var(--m3-ease-standard);
     will-change: transform;
 }
 
@@ -263,80 +416,71 @@
         transform: none !important;
         transition: none !important;
     }
-    .text-gradient-shimmer {
-        animation: none !important;
-    }
 }
 
 /* ------------------------------------------------------------------ */
-/* Navbar: floating pill. Inset from the viewport edge. Fixed at all   */
-/* times — never hides while scrolling. Two glass states: a soft       */
-/* frosted tint at rest, deeper blur + lighter tint when scrolled.     */
+/* Navbar — an M3E floating toolbar pill. Opaque tonal surface         */
+/* (no glass, no backdrop-filter); the scrolled state raises the       */
+/* container tone + adds a real overlap shadow.                        */
 /* ------------------------------------------------------------------ */
 #site-nav {
     top: 12px;
-    transition:
-        box-shadow 0.3s linear,
-        background-color 0.3s linear,
-        border-color 0.3s linear;
 }
 
 @media (min-width: 768px) {
     #site-nav { top: 16px; }
 }
 
-/* Resting glass: soft frosted tint. Scrolling deepens the blur and
-   lightens the tint (instafel-style), so the pill reads more
-   transparent exactly when content slides underneath it. */
 #site-nav .nav-shell {
-    border: 1px solid rgb(var(--c-line));
-    background-color: rgb(var(--c-paper) / 0.80);
-    -webkit-backdrop-filter: blur(12px) saturate(1.3);
-    backdrop-filter: blur(12px) saturate(1.3);
+    border-radius: var(--m3-shape-full);
+    background-color: rgb(var(--m3-surface-container));
     transition:
-        box-shadow 0.3s linear,
-        background-color 0.3s linear,
-        border-color 0.3s linear;
+        background-color var(--m3-dur-short) var(--m3-ease-standard),
+        box-shadow var(--m3-dur-short) var(--m3-ease-standard);
 }
 
-.dark #site-nav .nav-shell {
-    border-color: rgb(var(--c-paper) / 0.14);
-}
-
-/* Scrolled: lighter tint + deeper blur + soft lift. Without backdrop
-   support the tint stays higher so text remains readable. */
 #site-nav.is-scrolled .nav-shell {
-    border-color: rgb(var(--c-line));
-    background-color: rgb(var(--c-paper) / 0.70);
-    box-shadow: 0 1px 2px rgba(9, 11, 12, 0.05), 0 10px 32px rgba(9, 11, 12, 0.09);
-}
-
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-    #site-nav.is-scrolled .nav-shell {
-        background-color: rgb(var(--c-paper) / 0.60);
-        -webkit-backdrop-filter: blur(24px) saturate(1.4);
-        backdrop-filter: blur(24px) saturate(1.4);
-    }
+    background-color: rgb(var(--m3-surface-container-high));
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 6px 20px rgba(0, 0, 0, 0.07);
 }
 
 .dark #site-nav.is-scrolled .nav-shell {
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 32px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.4);
 }
 
-/* Mobile menu panel: more opaque than the navbar pill — it overlays
-   page content, so readability wins over the glass hint. */
+/* Active nav destination: M3 secondary-container indicator pill */
+#site-nav .nav-link {
+    @apply state rounded-full px-3.5 py-2 text-sm font-medium;
+    color: rgb(var(--m3-on-surface-variant));
+    transition:
+        color var(--m3-dur-short) var(--m3-ease-standard),
+        background-color var(--m3-dur-short) var(--m3-ease-standard),
+        border-radius var(--m3-dur-medium) var(--m3-ease-spring);
+}
+#site-nav .nav-link:hover { color: rgb(var(--m3-on-surface)); }
+#site-nav .nav-link[aria-current="page"] {
+    background-color: rgb(var(--m3-secondary-container));
+    color: rgb(var(--m3-on-secondary-container));
+}
+
+/* Mobile menu panel — opaque tonal surface (readability wins) */
 #mobile-menu {
     display: none;
 }
 
 #mobile-menu.open {
     display: block;
-    animation: menu-in 0.24s var(--ease-out);
+    animation: menu-in var(--m3-dur-short) var(--m3-ease-emphasized);
 }
 
 #mobile-menu.nav-shell {
-    background-color: rgb(var(--c-paper) / 0.96);
-    box-shadow: 0 1px 2px rgba(9, 11, 12, 0.05), 0 16px 48px rgba(9, 11, 12, 0.14);
+    border-radius: var(--m3-shape-xl);
+    background-color: rgb(var(--m3-surface-container-high));
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.dark #mobile-menu.nav-shell {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.4);
 }
 
 /* Hamburger becomes a close (X) affordance while the panel is open */
@@ -351,48 +495,58 @@
 @keyframes menu-in {
     from {
         opacity: 0;
-        transform: translateY(-8px);
+        transform: translateY(-8px) scale(0.99);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
     }
 }
 
 /* ------------------------------------------------------------------ */
-/* Prose (MDX project pages)                                           */
+/* Prose (MDX blog + project pages) — mapped onto M3 roles             */
 /* ------------------------------------------------------------------ */
 .prose {
-    --tw-prose-body: rgb(var(--c-ink) / 0.86);
-    --tw-prose-headings: rgb(var(--c-ink));
-    --tw-prose-lead: rgb(var(--c-muted));
-    --tw-prose-links: rgb(var(--c-ink));
-    --tw-prose-bold: rgb(var(--c-ink));
-    --tw-prose-counters: rgb(var(--c-muted));
-    --tw-prose-bullets: rgb(var(--c-muted));
-    --tw-prose-hr: rgb(var(--c-line));
-    --tw-prose-quotes: rgb(var(--c-muted));
-    --tw-prose-quote-borders: rgb(var(--c-ink));
-    --tw-prose-captions: rgb(var(--c-muted));
-    --tw-prose-code: rgb(var(--c-ink));
+    --tw-prose-body: rgb(var(--m3-on-surface) / 0.88);
+    --tw-prose-headings: rgb(var(--m3-on-surface));
+    --tw-prose-lead: rgb(var(--m3-on-surface-variant));
+    --tw-prose-links: rgb(var(--m3-primary));
+    --tw-prose-bold: rgb(var(--m3-on-surface));
+    --tw-prose-counters: rgb(var(--m3-on-surface-variant));
+    --tw-prose-bullets: rgb(var(--m3-on-surface-variant));
+    --tw-prose-hr: rgb(var(--m3-outline-variant));
+    --tw-prose-quotes: rgb(var(--m3-on-surface-variant));
+    --tw-prose-quote-borders: rgb(var(--m3-primary));
+    --tw-prose-captions: rgb(var(--m3-on-surface-variant));
+    --tw-prose-code: rgb(var(--m3-on-tertiary-container));
     --tw-prose-pre-code: #e6edf3;
-    --tw-prose-pre-bg: #161822;
-    --tw-prose-th-borders: rgb(var(--c-line));
-    --tw-prose-td-borders: rgb(var(--c-line));
+    --tw-prose-pre-bg: #1d1a1c;
+    --tw-prose-th-borders: rgb(var(--m3-outline-variant));
+    --tw-prose-td-borders: rgb(var(--m3-outline-variant));
 }
 
 .prose img {
-    @apply rounded-xl;
+    border-radius: var(--m3-shape-lg);
 }
 
 .prose a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
+    text-decoration: none;
+    color: rgb(var(--m3-primary));
+    background-image: linear-gradient(rgb(var(--m3-primary)), rgb(var(--m3-primary)));
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--m3-dur-medium) var(--m3-ease-spring), color var(--m3-dur-short) linear;
+}
+
+.prose a:hover {
+    color: rgb(var(--m3-primary));
+    background-size: 0% 1px;
+    background-image: linear-gradient(rgb(var(--m3-outline)), rgb(var(--m3-outline)));
 }
 
 .prose h2 {
-    @apply tracking-tight;
+    letter-spacing: -0.01em;
 }
 
 .prose hr {
@@ -402,16 +556,20 @@
 
 /* Callout-style blockquotes (safety warnings on project pages) */
 .prose blockquote {
-    border-left: 2px solid rgb(var(--c-ink));
-    border-radius: 0 12px 12px 0;
-    background-color: rgb(var(--c-mutes) / 0.6);
+    border-left: 3px solid rgb(var(--m3-primary));
+    border-radius: 0 var(--m3-shape-md) var(--m3-shape-md) 0;
+    background-color: rgb(var(--m3-surface-container-low));
     padding: 1rem 1.5rem;
     font-style: normal;
-    color: rgb(var(--c-muted));
+    color: rgb(var(--m3-on-surface-variant));
 }
 
 .prose blockquote strong {
-    color: rgb(var(--c-ink));
+    color: rgb(var(--m3-on-surface));
+}
+
+.prose code {
+    --tw-prose-code: rgb(var(--m3-on-tertiary-container));
 }
 
 /* Code blocks */
@@ -422,8 +580,8 @@ pre {
     padding: 1.25rem 0;
     background: transparent;
     overflow-x: auto;
-    border: 1px solid rgb(var(--c-line));
-    border-radius: 12px;
+    border-radius: var(--m3-shape-lg);
+    border: 1px solid rgb(var(--m3-outline-variant));
 }
 
 code {
