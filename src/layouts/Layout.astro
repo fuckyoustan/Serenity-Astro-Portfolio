@@ -1,377 +1,109 @@
 ---
-import {ClientRouter} from 'astro:transitions';
-
-import '@/styles/globals.css';
-
-import Navbar from "../components/Navbar.astro";
-import Footer from "../components/Footer.astro";
-
-import {SITE} from '@/config';
-import {withBase} from "@/lib/utils";
+import '../styles/globals.css';
+import Navbar from '../components/Navbar.astro';
+import { menu } from '../data/menu';
 
 interface Props {
-    title?: string;
-    description?: string;
-    tags?: string[];
-    author?: string;
-    imageOg?: string;
-    canonicalURL?: URL | string;
-    scrollSmooth?: boolean;
+  title?: string;
+  description?: string;
+  fabHref?: string;
+  fabLabel?: string;
+  fabIcon?: string;
 }
 
 const {
-    title = SITE.title,
-    description = SITE.description,
-    tags = SITE.tags,
-    author = SITE.author,
-    imageOg = withBase(SITE.ogImage),
-    canonicalURL = new URL(Astro.url.pathname, Astro.site),
+  title = 'Astro App',
+  description = 'Built with Astro and Material 3 Expressive',
+  fabHref = '#top',
+  fabLabel = 'Quick Action',
+  fabIcon = 'arrow_upward',
 } = Astro.props;
+
+const currentPath = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang={SITE.lang ?? "en"}>
-<head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="generator" content={Astro.generator}/>
-    <meta name="msapplication-TileColor" content="#FFF8F8"/>
-
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
-    <meta name="title" content={title}/>
-    <meta name="description" content={description}/>
-    <meta name="keywords" content={tags.join(', ')}/>
-    <meta name="author" content={author}/>
-    <link rel="sitemap" href={withBase('/sitemap-index.xml')}/>
-    <link rel="icon" href={withBase(SITE.favicon)}/>
-    <link rel="canonical" href={canonicalURL}/>
+  </head>
+  <body>
+    <Navbar />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website"/>
-    <meta property="og:title" content={title}/>
-    <meta property="og:description" content={description}/>
-    <meta property="og:url" content={canonicalURL}/>
-    <meta property="og:image" content={imageOg}/>
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image"/>
-    <meta property="twitter:url" content={canonicalURL}/>
-    <meta property="twitter:title" content={title}/>
-    <meta property="twitter:description" content={description}/>
-    <meta property="twitter:image" content={imageOg}/>
+    <main id="top">
+      <slot />
+    </main>
 
-    <!-- Browser chrome follows the active M3 surface color -->
-    <meta name="theme-color" content="#FFF8F8"/>
+    <!-- Material 3 Expressive Bottom Dock & Companion FAB -->
+    <div class="m3e-dock-wrapper" aria-label="Bottom navigation dock">
+      <nav class="m3e-bottom-dock" role="navigation">
+        {menu.map((item) => {
+          const isActive =
+            currentPath === item.href ||
+            (item.href !== '/' && currentPath.startsWith(item.href));
 
-    <!-- Theme: applied before first paint to avoid a flash of the wrong mode -->
-    <script is:inline>
-        (() => {
-            const isDark = () => {
-                const stored = localStorage.getItem('theme');
-                return stored === 'dark' ||
-                    (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
-            };
-            const apply = (root) => {
-                root.classList.toggle('dark', isDark());
-                root.classList.add('js');
-            };
-            apply(document.documentElement);
-            // Astro view transitions replace the <html> attributes with the
-            // incoming page's markup, which drops the theme class. Stamp the
-            // theme onto the new document before the swap so dark mode
-            // survives every navigation.
-            document.addEventListener('astro:before-swap', (e) => {
-                apply(e.newDocument.documentElement);
-            });
-        })();
+          return (
+            <a
+              href={item.href}
+              class:list={['m3e-dock-item', { 'is-active': isActive }]}
+              aria-current={isActive ? 'page' : undefined}
+              title={item.label}
+            >
+              {item.icon && <span class="m3e-dock-icon" aria-hidden="true">{item.icon}</span>}
+              <span class="m3e-dock-label">{item.label}</span>
+            </a>
+          );
+        })}
+      </nav>
+
+      <a
+        href={fabHref}
+        class="m3e-companion-fab"
+        aria-label={fabLabel}
+        title={fabLabel}
+      >
+        <span class="m3e-fab-icon" aria-hidden="true">{fabIcon}</span>
+      </a>
+    </div>
+
+    <script>
+      function initTilt() {
+        const tiltElements = document.querySelectorAll<HTMLElement>('[data-tilt], .m3e-tilt');
+
+        tiltElements.forEach((el) => {
+          const onPointerMove = (e: PointerEvent) => {
+            const rect = el.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const gx = Math.max(0, Math.min(100, (x / rect.width) * 100));
+            const gy = Math.max(0, Math.min(100, (y / rect.height) * 100));
+
+            const rotateY = ((gx - 50) / 50) * 6;
+            const rotateX = ((50 - gy) / 50) * 6;
+
+            el.style.setProperty('--gx', `${gx.toFixed(2)}%`);
+            el.style.setProperty('--gy', `${gy.toFixed(2)}%`);
+            el.style.setProperty('--go', '1');
+            el.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+          };
+
+          const onPointerLeave = () => {
+            el.style.setProperty('--go', '0');
+            el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+          };
+
+          el.addEventListener('pointermove', onPointerMove);
+          el.addEventListener('pointerleave', onPointerLeave);
+        });
+      }
+
+      initTilt();
+      document.addEventListener('astro:after-swap', initTilt);
     </script>
-
-    <!-- Fonts: Google Sans Flex (identity, variable wght/opsz/ROND)
-         + IBM Plex Mono (code only) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@1..144,100..900,0..100&family=IBM+Plex+Mono:wght@400;500&display=swap"
-        rel="stylesheet"
-    />
-
-    <ClientRouter/>
-</head>
-<body class="flex min-h-screen flex-col bg-surface text-on-surface">
-<a href="#main"
-   class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-primary">
-    Skip to content
-</a>
-<Navbar/>
-<main id="main" class="container flex-grow pb-16 pt-24 md:pt-32 md:pb-24" role="main">
-    <slot/>
-</main>
-<Footer/>
-
-<script>
-    // ------------------------------------------------------------------
-    // Interaction layer. Delegated listeners survive Astro view
-    // transitions; per-page work re-runs on astro:page-load.
-    // ------------------------------------------------------------------
-
-    // Theme toggle + browser chrome color sync
-    const applyTheme = (dark: boolean) => {
-        document.documentElement.classList.toggle('dark', dark);
-        localStorage.setItem('theme', dark ? 'dark' : 'light');
-        syncThemeButtons();
-        syncChromeColor();
-    };
-
-    // Keep <meta name="theme-color"> on the active M3 surface tone.
-    const syncChromeColor = () => {
-        const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-        if (!meta) return;
-        const dark = document.documentElement.classList.contains('dark');
-        meta.content = dark ? '#171213' : '#FFF8F8';
-    };
-
-    // View transitions swap in a fresh navbar whose toggle button carries
-    // the server default label, so re-sync it after every page load.
-    const syncThemeButtons = () => {
-        const dark = document.documentElement.classList.contains('dark');
-        document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-            btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-        });
-    };
-    document.addEventListener('astro:page-load', () => {
-        syncThemeButtons();
-        syncChromeColor();
-    });
-
-    document.addEventListener('click', (e) => {
-        const btn = (e.target as HTMLElement).closest('[data-theme-toggle]');
-        if (!btn) return;
-        applyTheme(!document.documentElement.classList.contains('dark'));
-    });
-
-    // Mobile menu
-    const closeMenu = () => {
-        document.getElementById('mobile-menu')?.classList.remove('open');
-        document.body.style.overflow = '';
-        const toggle = document.querySelector('[data-menu-toggle]');
-        toggle?.classList.remove('menu-open');
-        toggle?.setAttribute('aria-expanded', 'false');
-    };
-
-    document.addEventListener('click', (e) => {
-        const target = e.target as HTMLElement;
-        if (target.closest('[data-menu-toggle]')) {
-            const menu = document.getElementById('mobile-menu');
-            if (!menu) return;
-            const open = menu.classList.toggle('open');
-            document.body.style.overflow = open ? 'hidden' : '';
-            const toggle = document.querySelector('[data-menu-toggle]');
-            toggle?.classList.toggle('menu-open', open);
-            toggle?.setAttribute('aria-expanded', String(open));
-            return;
-        }
-        // Close the panel after picking any link inside it,
-        // or when tapping anywhere outside the header
-        if (target.closest('#mobile-menu a') || !target.closest('#site-nav')) closeMenu();
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeMenu();
-    });
-
-    // Navbar: switch to the raised container tone once the page scrolls.
-    // The header stays fixed and visible at all times — it never hides.
-    const syncNav = () => {
-        document.getElementById('site-nav')?.classList.toggle('is-scrolled', window.scrollY > 10);
-    };
-    syncNav();
-    window.addEventListener('scroll', syncNav, {passive: true});
-    document.addEventListener('astro:page-load', syncNav);
-
-    // Back to top
-    document.addEventListener('click', (e) => {
-        if (!(e.target as HTMLElement).closest('[data-back-to-top]')) return;
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({top: 0, behavior: reduced ? 'auto' : 'smooth'});
-    });
-
-    // ------------------------------------------------------------------
-    // Per-page: scroll reveals + stat count-up
-    // ------------------------------------------------------------------
-    const initReveals = () => {
-        const els = document.querySelectorAll<HTMLDivElement>(
-            '[data-reveal]:not(.is-revealed):not([data-reveal-bound])'
-        );
-        if (
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-            !('IntersectionObserver' in window)
-        ) {
-            els.forEach((el) => el.classList.add('is-revealed'));
-            return;
-        }
-        const io = new IntersectionObserver(
-            (entries) => {
-                for (const entry of entries) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-revealed');
-                        io.unobserve(entry.target);
-                    }
-                }
-            },
-            {rootMargin: '0px 0px -10% 0px', threshold: 0.05}
-        );
-        els.forEach((el) => {
-            el.setAttribute('data-reveal-bound', '1');
-            io.observe(el);
-        });
-    };
-
-    const initCounters = () => {
-        const els = document.querySelectorAll<HTMLElement>('[data-count]:not([data-count-bound])');
-        if (!els.length) return;
-
-        const animate = (el: HTMLElement) => {
-            const finalValue = Number(el.dataset.count);
-            if (!Number.isFinite(finalValue) || finalValue === 0) return;
-            el.textContent = '0';
-            const startedAt = performance.now();
-            const duration = 900;
-            const step = (now: number) => {
-                const t = Math.min((now - startedAt) / duration, 1);
-                const eased = 1 - Math.pow(1 - t, 3);
-                el.textContent = Math.round(finalValue * eased).toLocaleString('en-US');
-                if (t < 1) requestAnimationFrame(step);
-                else el.textContent = finalValue.toLocaleString('en-US');
-            };
-            requestAnimationFrame(step);
-        };
-
-        if (
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-            !('IntersectionObserver' in window)
-        ) {
-            return; // final values are already rendered in the markup
-        }
-
-        const io = new IntersectionObserver(
-            (entries) => {
-                for (const entry of entries) {
-                    if (entry.isIntersecting) {
-                        io.unobserve(entry.target);
-                        animate(entry.target as HTMLElement);
-                    }
-                }
-            },
-            {threshold: 0.4}
-        );
-        els.forEach((el) => {
-            el.setAttribute('data-count-bound', '1');
-            io.observe(el);
-        });
-    };
-
-    const initPage = () => {
-        try {
-            initReveals();
-            initCounters();
-            initTilt();
-            initParallax();
-        } catch {
-            // If anything fails, show all content immediately
-            document
-                .querySelectorAll('[data-reveal]')
-                .forEach((el) => el.classList.add('is-revealed'));
-        }
-    };
-
-    // ------------------------------------------------------------------
-    // 3D tilt: pointer-tracked rotateX/rotateY on [data-tilt] stages.
-    // Pointer position becomes --rx/--ry CSS vars on .tilt-inner.
-    // Desktop pointers only: touch devices and reduced-motion users
-    // get the static card.
-    // ------------------------------------------------------------------
-    const initTilt = () => {
-        if (
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-            !window.matchMedia('(hover: hover) and (pointer: fine)').matches
-        ) {
-            return;
-        }
-
-        document.querySelectorAll<HTMLElement>('[data-tilt]:not([data-tilt-bound])').forEach((stage) => {
-            stage.setAttribute('data-tilt-bound', '1');
-            const inner = stage.querySelector<HTMLElement>('.tilt-inner');
-            const max = Number(stage.dataset.tilt) || 7; // degrees
-            let raf = 0;
-
-            const onMove = (e: PointerEvent) => {
-                if (raf) return;
-                raf = requestAnimationFrame(() => {
-                    raf = 0;
-                    const rect = stage.getBoundingClientRect();
-                    const x = (e.clientX - rect.left) / rect.width;   // 0..1
-                    const y = (e.clientY - rect.top) / rect.height;   // 0..1
-                    if (inner) {
-                        inner.style.setProperty('--ry', `${(x - 0.5) * 2 * max}deg`);
-                        inner.style.setProperty('--rx', `${(0.5 - y) * 2 * max}deg`);
-                    }
-                });
-            };
-
-            const setActive = (active: boolean) => {
-                stage.classList.toggle('is-tilting', active);
-                if (!active && inner) {
-                    inner.style.setProperty('--rx', '0deg');
-                    inner.style.setProperty('--ry', '0deg');
-                }
-            };
-
-            stage.addEventListener('pointerenter', () => setActive(true));
-            stage.addEventListener('pointermove', onMove);
-            stage.addEventListener('pointerleave', () => setActive(false));
-        });
-    };
-
-    // ------------------------------------------------------------------
-    // Pointer parallax: hero-level mousemove writes normalized --px/--py
-    // (-1..1) on every [data-parallax] layer; each layer picks its own
-    // depth via --parallax-x / --parallax-y. Reduced-motion: no-op.
-    // ------------------------------------------------------------------
-    const initParallax = () => {
-        if (
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-            !window.matchMedia('(hover: hover) and (pointer: fine)').matches
-        ) {
-            return;
-        }
-        const zone = document.querySelector<HTMLElement>('[data-parallax-zone]');
-        if (!zone) return;
-        const layers = zone.querySelectorAll<HTMLElement>('[data-parallax]');
-        if (!layers.length) return;
-
-        let raf = 0;
-        zone.addEventListener('pointermove', (e: PointerEvent) => {
-            if (raf) return;
-            raf = requestAnimationFrame(() => {
-                raf = 0;
-                const rect = zone.getBoundingClientRect();
-                const px = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-                const py = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-                layers.forEach((el) => {
-                    el.style.setProperty('--px', px.toFixed(3));
-                    el.style.setProperty('--py', py.toFixed(3));
-                });
-            });
-        });
-        zone.addEventListener('pointerleave', () => {
-            layers.forEach((el) => {
-                el.style.setProperty('--px', '0');
-                el.style.setProperty('--py', '0');
-            });
-        });
-    };
-
-    initPage();
-    document.addEventListener('astro:page-load', initPage);
-</script>
-</body>
+  </body>
 </html>
