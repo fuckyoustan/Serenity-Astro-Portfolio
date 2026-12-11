@@ -10,14 +10,14 @@ import EduDetail from "./EduDetail.astro";
 
 <section class="pb-20 md:pb-28" id="experience">
     <div class="mx-auto mb-12 flex max-w-2xl flex-col items-center text-center md:mb-16" data-reveal>
-        <p class="label-mono">03 · Experience</p>
-        <h2 class="mt-4 text-balance text-3xl font-extrabold tracking-[-0.03em] md:text-5xl">The road so&nbsp;far.</h2>
+        <p class="label">03 · Experience</p>
+        <h2 class="type-headline mt-4">The road so&nbsp;far.</h2>
     </div>
 
     <div class="grid gap-6 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12">
         <div class="card h-fit p-7 lg:sticky lg:top-24" data-reveal>
-            <h3 class="meta-mono mb-3">Focus areas</h3>
-            <p class="text-sm leading-relaxed text-muted">
+            <h3 class="label mb-3">Focus areas</h3>
+            <p class="text-sm leading-relaxed text-on-surface-variant">
                 Rendering pipelines, thermal policy, network latency, and idle drain — tuned at the
                 Android framework and kernel level, shipped as flashable modules.
             </p>
@@ -33,7 +33,7 @@ import EduDetail from "./EduDetail.astro";
             </div>
 
             <div class="flex flex-col">
-                <h3 class="meta-mono mb-6">Education</h3>
+                <h3 class="label mb-6">Education</h3>
                 {
                     education.map((edu) => (
                         <EduDetail eduData={edu}/>
