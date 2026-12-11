@@ -5,7 +5,6 @@ import '@/styles/globals.css';
 
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-import BananaCat from "../components/BananaCat.astro";
 
 import {SITE} from '@/config';
 import {withBase} from "@/lib/utils";
@@ -36,7 +35,7 @@ const {
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="generator" content={Astro.generator}/>
-    <meta name="msapplication-TileColor" content="#ffffff"/>
+    <meta name="msapplication-TileColor" content="#FFF8F8"/>
 
     <title>{title}</title>
     <meta name="title" content={title}/>
@@ -59,6 +58,9 @@ const {
     <meta property="twitter:title" content={title}/>
     <meta property="twitter:description" content={description}/>
     <meta property="twitter:image" content={imageOg}/>
+
+    <!-- Browser chrome follows the active M3 surface color -->
+    <meta name="theme-color" content="#FFF8F8"/>
 
     <!-- Theme: applied before first paint to avoid a flash of the wrong mode -->
     <script is:inline>
@@ -83,27 +85,27 @@ const {
         })();
     </script>
 
-    <!-- Fonts: Inter (identity) + IBM Plex Mono (micro-labels) -->
+    <!-- Fonts: Google Sans Flex (identity, variable wght/opsz/ROND)
+         + IBM Plex Mono (code only) -->
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link
-        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@1..144,100..900,0..100&family=IBM+Plex+Mono:wght@400;500&display=swap"
         rel="stylesheet"
     />
 
     <ClientRouter/>
 </head>
-<body class="flex min-h-screen flex-col bg-paper text-ink">
+<body class="flex min-h-screen flex-col bg-surface text-on-surface">
 <a href="#main"
-   class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-ink">
+   class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-primary">
     Skip to content
 </a>
 <Navbar/>
-<main id="main" class="container flex-grow pt-24 pb-16 md:pt-32 md:pb-24" role="main">
+<main id="main" class="container flex-grow pb-16 pt-24 md:pt-32 md:pb-24" role="main">
     <slot/>
 </main>
 <Footer/>
-<BananaCat/>
 
 <script>
     // ------------------------------------------------------------------
@@ -111,11 +113,20 @@ const {
     // transitions; per-page work re-runs on astro:page-load.
     // ------------------------------------------------------------------
 
-    // Theme toggle
+    // Theme toggle + browser chrome color sync
     const applyTheme = (dark: boolean) => {
         document.documentElement.classList.toggle('dark', dark);
         localStorage.setItem('theme', dark ? 'dark' : 'light');
         syncThemeButtons();
+        syncChromeColor();
+    };
+
+    // Keep <meta name="theme-color"> on the active M3 surface tone.
+    const syncChromeColor = () => {
+        const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+        if (!meta) return;
+        const dark = document.documentElement.classList.contains('dark');
+        meta.content = dark ? '#171213' : '#FFF8F8';
     };
 
     // View transitions swap in a fresh navbar whose toggle button carries
@@ -126,7 +137,10 @@ const {
             btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
         });
     };
-    document.addEventListener('astro:page-load', syncThemeButtons);
+    document.addEventListener('astro:page-load', () => {
+        syncThemeButtons();
+        syncChromeColor();
+    });
 
     document.addEventListener('click', (e) => {
         const btn = (e.target as HTMLElement).closest('[data-theme-toggle]');
@@ -164,7 +178,7 @@ const {
         if (e.key === 'Escape') closeMenu();
     });
 
-    // Navbar: switch to the deep-glass state once the page scrolls.
+    // Navbar: switch to the raised container tone once the page scrolls.
     // The header stays fixed and visible at all times — it never hides.
     const syncNav = () => {
         document.getElementById('site-nav')?.classList.toggle('is-scrolled', window.scrollY > 10);
@@ -271,9 +285,9 @@ const {
 
     // ------------------------------------------------------------------
     // 3D tilt: pointer-tracked rotateX/rotateY on [data-tilt] stages.
-    // Pointer position becomes --rx/--ry CSS vars on .tilt-inner and a
-    // --gx/--gy glare position on .tilt-glare. Desktop pointers only:
-    // touch devices and reduced-motion users get the static card.
+    // Pointer position becomes --rx/--ry CSS vars on .tilt-inner.
+    // Desktop pointers only: touch devices and reduced-motion users
+    // get the static card.
     // ------------------------------------------------------------------
     const initTilt = () => {
         if (
@@ -286,7 +300,6 @@ const {
         document.querySelectorAll<HTMLElement>('[data-tilt]:not([data-tilt-bound])').forEach((stage) => {
             stage.setAttribute('data-tilt-bound', '1');
             const inner = stage.querySelector<HTMLElement>('.tilt-inner');
-            const glare = stage.querySelector<HTMLElement>('.tilt-glare');
             const max = Number(stage.dataset.tilt) || 7; // degrees
             let raf = 0;
 
@@ -300,10 +313,6 @@ const {
                     if (inner) {
                         inner.style.setProperty('--ry', `${(x - 0.5) * 2 * max}deg`);
                         inner.style.setProperty('--rx', `${(0.5 - y) * 2 * max}deg`);
-                    }
-                    if (glare) {
-                        glare.style.setProperty('--gx', `${x * 100}%`);
-                        glare.style.setProperty('--gy', `${y * 100}%`);
                     }
                 });
             };
