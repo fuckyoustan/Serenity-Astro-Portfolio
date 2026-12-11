@@ -18,13 +18,13 @@ const {id, title, description, publishDate, tags, cover} = Astro.props as Props;
 ---
 
 <a href={withBase(`/blog/${id}`)} aria-label={`Read post: ${title}`}
-   class="group grid grid-cols-1 gap-5 border-t border-line py-8 transition-colors duration-300 last:border-b hover:bg-surface/70 md:grid-cols-[12rem_1fr] md:gap-10 md:py-10">
-    <div class="aspect-[16/10] overflow-hidden rounded-md md:aspect-auto md:h-32">
+   class="group grid grid-cols-1 gap-5 rounded-[24px] border-t border-outline-variant px-2 py-8 transition-colors duration-m3-short ease-m3-standard last:border-b hover:bg-surface-container-low/60 md:grid-cols-[12rem_1fr] md:gap-10 md:px-4 md:py-10">
+    <div class="aspect-[16/10] overflow-hidden rounded-xl md:aspect-auto md:h-32">
         <Image
                 transition:name={`${id}-image`}
                 src={cover.src}
                 alt={cover.alt ?? `Cover preview of ${title}`}
-                class="h-full w-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.05]"
+                class="h-full w-full object-cover transition-transform duration-m3-long ease-m3-emphasized group-hover:scale-[1.05]"
                 loading="lazy"
                 decoding="async"
                 width={320}
@@ -32,16 +32,16 @@ const {id, title, description, publishDate, tags, cover} = Astro.props as Props;
     </div>
 
     <div class="flex min-w-0 flex-col gap-2.5">
-        <p class="meta-mono">
+        <p class="meta">
             <time datetime={publishDate.toISOString()}>
                 {publishDate.toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric'})}
             </time>
-            <span class="mx-2 text-line" aria-hidden="true">·</span>
+            <span class="mx-2 text-outline-variant" aria-hidden="true">·</span>
             {tags.join(' · ')}
         </p>
-        <h2 class="font-bold text-2xl tracking-tight transition-colors duration-300 group-hover:text-ink md:text-3xl">
+        <h2 class="text-2xl font-semibold tracking-tight transition-colors duration-m3-short ease-m3-standard group-hover:text-primary md:text-3xl">
             {title}
         </h2>
-        <p class="max-w-xl text-sm leading-relaxed text-muted">{description}</p>
+        <p class="max-w-xl text-sm leading-relaxed text-on-surface-variant">{description}</p>
     </div>
 </a>
