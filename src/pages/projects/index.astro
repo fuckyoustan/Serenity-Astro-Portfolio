@@ -20,9 +20,9 @@ const allProjects = (await getCollection('projects'))
 
 <Layout title="Projects | Stan" description="Every Magisk and KernelSU module I maintain, with release notes and installation guides." scrollSmooth={true}>
     <header class="pb-10 md:pb-14" data-reveal>
-        <p class="label-mono mb-3">Projects</p>
-        <h1 class="font-extrabold text-4xl tracking-[-0.03em] md:text-6xl">All modules, in one place.</h1>
-        <p class="mt-5 max-w-lg text-base leading-relaxed text-muted">
+        <p class="label mb-3">Projects</p>
+        <h1 class="type-display">All modules, in one place.</h1>
+        <p class="type-body-lg mt-5 max-w-lg text-on-surface-variant">
             {allProjects.length} Magisk and KernelSU modules covering rendering, thermal, network,
             and battery performance. Each page documents what it does and how to install it.
         </p>
@@ -44,9 +44,9 @@ const allProjects = (await getCollection('projects'))
                         />
                 ))
             ) : (
-                <div class="rounded-2xl border border-dashed border-line py-16 text-center">
-                    <p class="font-bold text-2xl">No projects yet</p>
-                    <p class="mt-2 text-sm text-muted">Once a module is released, it appears here.</p>
+                <div class="rounded-[28px] bg-surface-container-low py-16 text-center">
+                    <p class="text-2xl font-semibold">No projects yet</p>
+                    <p class="mt-2 text-sm text-on-surface-variant">Once a module is released, it appears here.</p>
                 </div>
             )
         }

@@ -26,18 +26,18 @@ const {Content} = await render(post);
         <BackBtn/>
 
         <header class="mt-10 flex flex-col items-start gap-5 pb-10 md:pb-14" data-reveal>
-            <h1 class="max-w-3xl font-extrabold text-4xl leading-tight tracking-[-0.03em] md:text-6xl">{title}</h1>
+            <h1 class="type-display max-w-3xl">{title}</h1>
             <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                <p class="meta-mono">
+                <p class="meta">
                     <time datetime={publishDate.toISOString()}>
                         {publishDate.toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric'})}
                     </time>
                 </p>
-                <p class="meta-mono">{tags.join(' · ')}</p>
+                <p class="meta">{tags.join(' · ')}</p>
             </div>
         </header>
 
-        <div class="overflow-hidden rounded-md border border-line" data-reveal style="--reveal-delay: 90ms">
+        <div class="overflow-hidden rounded-[24px]" data-reveal style="--reveal-delay: 90ms">
             <Image transition:name={`${post.id}-image`} class="h-auto w-full object-cover" src={cover.src}
                    alt={cover.alt ?? `Cover image for ${title}`} width={1160} decoding="async"/>
         </div>
