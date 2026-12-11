@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { title, summary, tags, cover, url, startDate, endDate } = post.data;
+const { title, summary, tags, cover, url, website, startDate, endDate } = post.data;
 
 const { Content } = await render(post);
 ---
@@ -43,10 +43,20 @@ const { Content } = await render(post);
 
         <div class="mt-10 flex flex-col gap-6" data-reveal style="--reveal-delay: 120ms">
             <p class="type-body-lg max-w-2xl text-on-surface-variant">{summary}</p>
-            <a href={url} target="_blank" rel="noopener noreferrer" class="btn-tonal w-fit">
-                View on GitHub
-                <Icon name="arrow-right-up-line" class="h-4 w-4" aria-hidden="true"/>
-            </a>
+            <div class="flex flex-wrap items-center gap-3">
+                {
+                    website && (
+                        <a href={website} target="_blank" rel="noopener noreferrer" class="btn-filled w-fit">
+                            More detail
+                            <Icon name="arrow-right-up-line" class="h-4 w-4" aria-hidden="true"/>
+                        </a>
+                    )
+                }
+                <a href={url} target="_blank" rel="noopener noreferrer" class="btn-tonal w-fit">
+                    View on GitHub
+                    <Icon name="arrow-right-up-line" class="h-4 w-4" aria-hidden="true"/>
+                </a>
+            </div>
         </div>
 
         <div class="prose mt-14 max-w-2xl" data-reveal style="--reveal-delay: 150ms">
