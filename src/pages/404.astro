@@ -5,13 +5,13 @@ import {withBase} from "../lib/utils";
 
 <Layout title="Page not found | Stan" description="The page you are looking for does not exist or may have been moved." scrollSmooth={false}>
     <div class="flex flex-col items-center py-16 text-center md:py-24" data-reveal>
-        <p class="text-gradient text-[7rem] font-extrabold leading-none tracking-tight md:text-[11rem]">
-            4<span class="opacity-30">0</span>4
+        <p class="text-[clamp(6rem,4rem+14vw,10rem)] font-semibold leading-none tracking-[-0.02em]">
+            4<span class="text-primary/40">0</span>4
         </p>
-        <p class="meta-mono mt-4">Page not found</p>
-        <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+        <p class="meta mt-4">Page not found</p>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-on-surface-variant">
             The page you are looking for may have been moved, or the address is mistyped.
         </p>
-        <a href={withBase('/')} class="btn-primary mt-8">Back to home</a>
+        <a href={withBase('/')} class="btn-filled mt-8">Back to home</a>
     </div>
 </Layout>
