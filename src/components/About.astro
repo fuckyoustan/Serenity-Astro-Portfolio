@@ -13,25 +13,25 @@ import {ME} from '@/config';
 
 <section class="pb-20 md:pb-28" id="about">
     <div class="mx-auto mb-12 flex max-w-2xl flex-col items-center text-center md:mb-16" data-reveal>
-        <p class="label-mono">02 · About</p>
-        <h2 class="mt-4 text-balance text-3xl font-extrabold tracking-[-0.03em] md:text-5xl">
+        <p class="label">02 · About</p>
+        <h2 class="type-headline mt-4">
             Self-taught, system-obsessed.
         </h2>
     </div>
 
     <div class="grid gap-6 md:grid-cols-2 md:gap-6">
         <div class="card flex flex-col gap-7 p-7 md:p-8" data-reveal>
-            <p class="max-w-md text-base leading-relaxed text-muted">{ME.aboutMe}</p>
+            <p class="type-body-lg max-w-md text-on-surface-variant">{ME.aboutMe}</p>
 
             <div class="mt-auto w-full">
-                <h3 class="meta-mono mb-3">Languages</h3>
+                <h3 class="label mb-3">Languages</h3>
                 <ul class="flex flex-col">
                     {
                         languages.map((lang) => (
                             lang.show && (
-                                <li class="flex items-baseline justify-between gap-4 border-b border-line py-2.5 text-sm last:border-b-0">
+                                <li class="flex items-baseline justify-between gap-4 border-b border-outline-variant py-2.5 text-sm last:border-b-0">
                                     <span class="font-medium">{lang.name}</span>
-                                    <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                                    <span class="text-xs font-medium text-on-surface-variant">
                                         {lang.level}
                                     </span>
                                 </li>
@@ -43,17 +43,17 @@ import {ME} from '@/config';
         </div>
 
         <div class="flex flex-col gap-6">
-            <div class="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2"
+            <div class="grid grid-cols-1 gap-2.5 overflow-hidden rounded-[24px] bg-surface-container-low sm:grid-cols-2"
                  data-reveal style="--reveal-delay: 90ms">
                 {
                     hardSkills.map((skill) => (
-                        <div class="group flex items-start gap-4 bg-surface p-5 transition-colors duration-300 hover:bg-mutes">
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-paper transition-transform duration-300 group-hover:scale-110">
+                        <div class="group flex items-start gap-4 rounded-[20px] p-5 transition-colors duration-m3-short ease-m3-standard hover:bg-surface-container-high">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-primary-container text-on-primary-container transition-transform duration-m3-medium ease-m3-spring group-hover:scale-110">
                                 <Icon name={skill.icon} class="h-5 w-5" aria-hidden="true"/>
                             </span>
                             <div>
                                 <h4 class="text-[15px] font-semibold tracking-tight">{skill.name}</h4>
-                                <p class="mt-1 text-sm leading-relaxed text-muted">{skill.description}</p>
+                                <p class="mt-1 text-sm leading-relaxed text-on-surface-variant">{skill.description}</p>
                             </div>
                         </div>
                     ))
@@ -61,11 +61,11 @@ import {ME} from '@/config';
             </div>
 
             <div class="card p-5" data-reveal style="--reveal-delay: 160ms">
-                <h3 class="meta-mono mb-3.5">Working style</h3>
+                <h3 class="label mb-3.5">Working style</h3>
                 <ul class="flex flex-wrap gap-2">
                     {
                         softSkills.map((skill) => (
-                            <li class="flex items-center gap-2 rounded-full border border-line px-3.5 py-2 text-xs font-medium text-muted transition-colors duration-200 hover:border-ink/25 hover:text-ink dark:hover:border-paper/25">
+                            <li class="chip chip-outline transition-transform duration-m3-short ease-m3-spring hover:-translate-y-0.5">
                                 <Icon name={skill.icon} class="h-3.5 w-3.5" aria-hidden="true"/>
                                 {skill.name}
                             </li>
