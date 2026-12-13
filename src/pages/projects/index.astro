@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import BackToTop from '../../components/BackToTop.astro';
 import { getCollection } from 'astro:content';
 import { withBase } from '@/lib/utils';
 
@@ -7,92 +8,44 @@ const allProjects = (await getCollection('projects')).sort(
   (a, b) => b.data.startDate.getTime() - a.data.startDate.getTime()
 );
 
-const subsystemOf: Record<string, string> = {
-  render: 'render',
-  licking: 'thermal',
-  pingpimp: 'net',
-  lmk: 'mem',
-  anu: 'render',
-  dipslip: 'power',
-  destroy: 'thermal',
-};
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <Layout
   title="Modules | Stan"
   description="Every Magisk and KernelSU module I maintain, with release notes and installation guides."
 >
-  <section class="log-section" aria-label="Module list">
-    <p class="log-head">
-      <span class="ts">[ 0001.0 ]</span> lsmod: {allProjects.length} drivers loaded
-    </p>
-    <h2>All modules, one place.</h2>
-
-    <div class="lsmod" role="table" aria-label="Modules">
-      <div class="lsmod-head" role="row">
-        <span role="columnheader">Module</span>
-        <span role="columnheader">Description</span>
-        <span role="columnheader">Status</span>
-      </div>
-      {allProjects.map((p) => (
-        <a
-          class="lsmod-row"
-          role="row"
-          href={withBase(`/projects/${p.id}`)}
-        >
-          <span class="lsmod-name" role="cell">
-            <span class="tag">{subsystemOf[p.id] ?? 'sys'}:</span> {p.id}
-          </span>
-          <span class="lsmod-desc" role="cell">{p.data.title}</span>
-          <span class="lsmod-status" role="cell" aria-hidden="true">[ OK ]</span>
-        </a>
-      ))}
-    </div>
-
-    <p class="log-note">
+  <section class="section" aria-label="Module list">
+    <h1 class="page-title">All modules, one place.</h1>
+    <p class="page-sub">
       Every module is open source; each page documents what it does and how to install it.
     </p>
+
+    <ol>
+      {allProjects.map((p, i) => (
+        <li>
+          <a class="index-row" href={withBase(`/projects/${p.id}`)}>
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="name">{p.id}</span>
+            <span class="date">{fmt(p.data.endDate ?? p.data.startDate)}</span>
+            <span class="desc">{p.data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
   </section>
+
+  <BackToTop />
 </Layout>
 
 <style>
-  .lsmod {
-    border: 1px solid var(--rule-dim);
-    border-radius: 10px;
-    overflow: hidden;
+  .page-title {
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    margin: 0.9rem 0 1rem;
   }
-  .lsmod-head,
-  .lsmod-row {
-    display: grid;
-    grid-template-columns: minmax(9rem, 22%) 1fr auto;
-    gap: 1.5rem;
-    padding: 0.9rem 1.3rem;
-    align-items: baseline;
-  }
-  .lsmod-head {
+  .page-sub {
     color: var(--ink-dim);
-    font-size: 0.9rem;
-    letter-spacing: 0.08em;
-    border-bottom: 1px solid var(--rule-dim);
-    background: var(--bg-raised);
-  }
-  .lsmod-row {
-    text-decoration: none;
-    border-bottom: 1px solid var(--rule-dim);
-  }
-  .lsmod-row:last-child { border-bottom: 0; }
-  .lsmod-row:hover { background: var(--bg-raised); }
-  .lsmod-name { font-weight: 700; word-break: break-all; }
-  .lsmod-name .tag { color: var(--ok); }
-  .lsmod-desc { color: var(--ink); }
-  .lsmod-status { color: var(--ok); font-weight: 700; white-space: nowrap; }
-  .log-note { color: var(--ink-dim); margin-top: 1.4rem; max-width: 60ch; }
-  @media (max-width: 720px) {
-    .lsmod-head { display: none; }
-    .lsmod-row {
-      grid-template-columns: 1fr auto;
-      gap: 0.6rem;
-    }
-    .lsmod-desc { grid-column: 1 / -1; order: 3; }
+    max-width: 56ch;
+    margin-bottom: 2.6rem;
   }
 </style>

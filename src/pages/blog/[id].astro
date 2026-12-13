@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import BackBtn from '../../components/BackBtn.astro';
+import BackToTop from '../../components/BackToTop.astro';
 import { Image } from 'astro:assets';
 import { withBase } from '@/lib/utils';
 
@@ -23,13 +24,10 @@ const { Content } = await render(post);
     <BackBtn />
 
     <header class="doc-head">
-      <p class="log-head">
-        <span class="ts">[ man 1 ]</span> opening document
-      </p>
-      <h1>{title}</h1>
+      <h1 class="doc-title">{title}</h1>
       <dl class="doc-meta">
-        <div><dt>published</dt><dd><time datetime={publishDate.toISOString()}>{publishDate.toISOString().slice(0, 10)}</time></dd></div>
-        <div><dt>tags</dt><dd>{tags.join(', ')}</dd></div>
+        <div><dt>Published</dt><dd><time datetime={publishDate.toISOString()}>{publishDate.toISOString().slice(0, 10)}</time></dd></div>
+        <div><dt>Tags</dt><dd>{tags.join(', ')}</dd></div>
       </dl>
       <p class="doc-desc">{description}</p>
     </header>
@@ -41,18 +39,17 @@ const { Content } = await render(post);
         width={1160}
         decoding="async"
       />
-      <figcaption>
-        <span class="ts">[ fb0 ]</span> {post.id}: figure registered
-      </figcaption>
     </figure>
 
-    <div class="doc-body">
+    <div class="prose doc-body">
       <Content />
     </div>
 
     <p class="doc-more">
       Read more in <a href={withBase('/blog')}>the docs</a> or inspect <a href={withBase('/projects')}>the modules</a>.
     </p>
+
+    <BackToTop />
   </article>
 </Layout>
 
@@ -62,21 +59,12 @@ const { Content } = await render(post);
     margin: 0 auto;
     padding: 4.5rem 5vw 6rem;
   }
-  .doc-head h1 {
+  .doc-title {
     font-size: clamp(1.9rem, 4.6vw, 3.2rem);
-    margin: 0.5rem 0 1.6rem;
-    letter-spacing: -0.01em;
-    max-width: 22ch;
+    margin: 0 0 1.6rem;
+    letter-spacing: -0.02em;
+    max-width: 24ch;
   }
-  .log-head {
-    display: flex;
-    gap: 1ch;
-    color: var(--ink-dim);
-    font-size: 0.95rem;
-    margin-bottom: 1rem;
-    letter-spacing: 0.06em;
-  }
-  .log-head .ts { font-variant-numeric: tabular-nums; }
 
   .doc-meta {
     display: flex;
@@ -86,31 +74,29 @@ const { Content } = await render(post);
     font-size: 0.95rem;
   }
   .doc-meta div { display: flex; gap: 1.2ch; }
-  .doc-meta dt { color: var(--ok); }
-  .doc-meta dd { margin: 0; color: var(--ink-dim); }
+  .doc-meta dt {
+    color: var(--ink-dim);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .doc-meta dd { margin: 0; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
 
   .doc-desc {
     font-size: 1.15rem;
     line-height: 1.6;
     max-width: 64ch;
-    color: var(--ink);
     margin-bottom: 2rem;
   }
 
   .doc-cover {
     margin: 0 0 2.6rem;
-    border: 1px solid var(--rule-dim);
-    border-radius: 12px;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
     overflow: hidden;
   }
   .doc-cover img { width: 100%; height: auto; }
-  .doc-cover figcaption {
-    padding: 0.6rem 1rem;
-    color: var(--ink-dim);
-    font-size: 0.9rem;
-    border-top: 1px solid var(--rule-dim);
-  }
-  .doc-cover .ts { font-variant-numeric: tabular-nums; }
 
   .doc-body {
     font-size: 1.05rem;
@@ -125,13 +111,13 @@ const { Content } = await render(post);
     font-family: ui-monospace, 'SFMono-Regular', monospace;
     font-size: 0.92em;
     background: var(--bg-raised);
-    border: 1px solid var(--rule-dim);
-    border-radius: 5px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
     padding: 0.08em 0.4em;
   }
   .doc-body pre {
     background: var(--bg-raised);
-    border: 1px solid var(--rule-dim);
+    border: 1px solid var(--rule);
     border-radius: 10px;
     padding: 1.1rem 1.2rem;
     overflow-x: auto;
@@ -139,14 +125,13 @@ const { Content } = await render(post);
     line-height: 1.6;
   }
   .doc-body pre code { background: none; border: 0; padding: 0; }
-  .doc-body a { color: var(--ok); }
+  .doc-body a { color: var(--lime-text); }
   .doc-body img { border-radius: 10px; margin: 1.2rem 0; }
   .doc-body blockquote {
-    border-left: 2px solid var(--ok);
+    border-left: 3px solid var(--lime-text);
     padding-left: 1rem;
     color: var(--ink-dim);
     margin: 0 0 1.2rem;
   }
   .doc-more { margin-top: 2.6rem; color: var(--ink-dim); }
-  .doc-more a { color: var(--ok); }
 </style>

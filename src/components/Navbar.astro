@@ -1,67 +1,30 @@
 ---
 import { menu } from '../data/menu';
 
-interface Props {
-  /** 'frame' places the bar inside the boot frame at measured boxes (home);
-      'bar' renders it as a static top bar for other pages. */
-  mode?: 'frame' | 'bar';
-}
-
-const { mode = 'bar' } = Astro.props;
 const currentPath = Astro.url.pathname;
 ---
 
-{mode === 'frame' ? (
-  <>
-    <header class="console-bar">
-      <p class="brand-mark" aria-hidden="true">
-        <span class="dash-long"></span>
-        <span class="dash-run">· — · — · —</span>
-        <span class="brand-word">Stan.</span>
-      </p>
-      <nav class="nav-links" aria-label="Primary">
-        {menu.map((item) => {
-          const isActive =
-            currentPath === item.href ||
-            (item.href !== '/' && currentPath.startsWith(item.href));
-          return (
-            <a href={item.href} aria-current={isActive ? 'page' : undefined}>
-              {item.label}
-            </a>
-          );
-        })}
-      </nav>
-      <button type="button" class="theme-toggle" data-theme-toggle>
-        switch
-        <span class="visually-hidden">: toggle light and dark theme</span>
-      </button>
-    </header>
-    <div class="header-rule" aria-hidden="true"></div>
-  </>
-) : (
-  <header class="page-bar">
-    <p class="page-bar-brand" aria-hidden="true">
-      <span class="dash-run">— · — · — · · —</span>
-      <span class="word">Stan.</span>
-    </p>
-    <nav class="page-bar-links" aria-label="Primary">
-      {menu.map((item) => {
-        const isActive =
-          currentPath === item.href ||
-          (item.href !== '/' && currentPath.startsWith(item.href));
-        return (
-          <a href={item.href} aria-current={isActive ? 'page' : undefined}>
-            {item.label}
-          </a>
-        );
-      })}
-    </nav>
-    <button type="button" class="page-bar-toggle" data-theme-toggle>
-      <span aria-hidden="true">switch</span>
-      <span class="visually-hidden">Toggle light and dark theme</span>
-    </button>
-  </header>
-)}
+<header class="site-nav">
+  <a class="nav-brand wordmark" href="/" aria-label="Stan, home">
+    Stan<span class="dot">.</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    {menu.map((item) => {
+      const isActive =
+        currentPath === item.href ||
+        (item.href !== '/' && currentPath.startsWith(item.href));
+      return (
+        <a href={item.href} aria-current={isActive ? 'page' : undefined}>
+          {item.label}
+        </a>
+      );
+    })}
+  </nav>
+  <button type="button" class="theme-toggle" data-theme-toggle>
+    <span class="toggle-dot" aria-hidden="true"></span>
+    <span class="visually-hidden">Toggle light and dark theme</span>
+  </button>
+</header>
 
 <style>
   .visually-hidden {
@@ -73,71 +36,66 @@ const currentPath = Astro.url.pathname;
     white-space: nowrap;
   }
 
-  .page-bar {
+  .site-nav {
     display: flex;
     align-items: center;
-    gap: 1.4rem;
-    padding: 1.1rem 5vw 1rem;
-    border-bottom: 2px solid var(--rule);
+    gap: 1.6rem;
+    padding: 1.2rem 5vw;
+    border-bottom: 1px solid var(--rule);
     flex-wrap: wrap;
   }
-  .page-bar-mark {
-    margin: 0;
-    color: var(--ink-dim);
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    font-size: 0.95rem;
+  .nav-brand {
+    text-decoration: none;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
     white-space: nowrap;
   }
-  .page-bar-brand {
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .page-bar-brand .dash-run { color: var(--ink-dim); letter-spacing: 0.12em; }
-  .page-bar-brand .word {
-    font-family: 'Zen Kaku Gothic Antique', system-ui, sans-serif;
-    font-size: 1.35rem;
-  }
-  .page-bar-links {
+  .nav-links {
     margin-left: auto;
     display: flex;
     gap: 1.6rem;
+    font-size: 0.85rem;
     font-weight: 700;
-    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
-  .page-bar-links a { text-decoration: none; padding: 0.3em 0; }
-  .page-bar-links a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-  .page-bar-links a[aria-current='page'] { color: var(--ok); }
-  .page-bar-toggle {
-    display: flex;
+  .nav-links a { text-decoration: none; padding: 0.35em 0.2em; }
+  .nav-links a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .nav-links a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--lime-text);
+  }
+  .theme-toggle {
+    display: inline-flex;
     align-items: center;
-    gap: 0.5em;
-    padding: 0.42em 1.05em;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
     border-radius: 99px;
-    border: 0;
-    background: var(--toggle-fill);
-    color: var(--ink);
-    font-family: inherit;
-    font-size: 0.92rem;
+    border: 1px solid var(--ink-faint);
+    background: var(--bg-raised);
     cursor: pointer;
+    transition: border-color 160ms ease;
   }
-  .page-bar-toggle::after {
-    content: '';
-    width: 9px;
-    height: 9px;
+  .theme-toggle:hover { border-color: var(--lime-text); }
+  .toggle-dot {
+    width: 0.62rem;
+    height: 0.62rem;
     border-radius: 50%;
-    background: var(--bg);
-    box-shadow: inset 0 0 0 1px var(--ink-faint);
+    background: var(--lime);
   }
-  .page-bar-toggle:hover { filter: brightness(1.15); }
+
+  /* small screens: brand and toggle on the first row, links below */
+  @media (max-width: 640px) {
+    .site-nav { flex-wrap: wrap; row-gap: 0.4rem; }
+    .theme-toggle { margin-left: auto; }
+    .nav-links { order: 3; width: 100%; margin-left: 0; }
+  }
 </style>
 
 <script>
-  // Theme toggle: the log's light/dark printout, persisted across pages.
+  // Theme toggle: studio dark and paper light, persisted across pages.
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
   const root = document.documentElement;
   buttons.forEach((btn) => {

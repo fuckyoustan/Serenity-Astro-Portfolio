@@ -1,46 +1,45 @@
 ---
-// A log-flavored back-to-top control: follow the log back to the buffer start.
+// Back-to-top: a quiet stadium that appears after the fold.
 ---
 
-<button type="button" class="dmesg-top" aria-label="Back to top">
-  <span aria-hidden="true">dmesg --follow</span>
+<button type="button" class="to-top" aria-label="Back to top">
   <span class="arrow" aria-hidden="true">↑</span>
 </button>
 
 <style>
-  .dmesg-top {
+  .to-top {
     position: fixed;
     right: 1.4rem;
     bottom: 1.4rem;
     display: inline-flex;
     align-items: center;
-    gap: 0.7ch;
-    padding: 0.6em 1.2em;
-    border: 1px solid var(--rule-dim);
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid var(--ink-faint);
     border-radius: 99px;
     background: var(--bg);
     color: var(--ink-dim);
     font-family: inherit;
-    font-size: 0.9rem;
-    font-variant-numeric: tabular-nums;
+    font-size: 1rem;
     cursor: pointer;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 200ms ease, color 150ms ease, border-color 150ms ease;
+    transition: opacity 200ms ease, color 160ms ease, border-color 160ms ease;
   }
-  .dmesg-top.is-visible {
+  .to-top.is-visible {
     opacity: 1;
     pointer-events: auto;
   }
-  .dmesg-top:hover {
-    color: var(--ok);
-    border-color: var(--ok);
+  .to-top:hover,
+  .to-top:focus-visible {
+    color: var(--lime-text);
+    border-color: var(--lime-text);
   }
-  .arrow { color: inherit; }
 </style>
 
 <script>
-  const btns = document.querySelectorAll<HTMLButtonElement>('.dmesg-top');
+  const btns = document.querySelectorAll<HTMLButtonElement>('.to-top');
   const onScroll = () => {
     const visible = window.scrollY > 480;
     btns.forEach((b) => b.classList.toggle('is-visible', visible));

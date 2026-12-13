@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import BackBtn from '../../components/BackBtn.astro';
+import BackToTop from '../../components/BackToTop.astro';
 import { withBase } from '@/lib/utils';
 
 export async function getStaticPaths() {
@@ -21,164 +22,159 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <Layout title={`${title} | Stan`} description={summary}>
-  <article class="probe">
-    <header class="probe-head">
-      <p class="log-head">
-        <span class="ts">[ modprobe ]</span> loading driver <span class="tag">{post.id}</span> — probe follows
-      </p>
-      <h1>{title}</h1>
+  <article class="case">
+    <BackBtn />
 
-      <dl class="module-prop">
-        <div><dt>name</dt><dd>{post.id}</dd></div>
-        <div><dt>author</dt><dd>Stan (@fuckyoustan)</dd></div>
-        <div><dt>since</dt><dd>{fmt(startDate)}</dd></div>
-        {endDate && <div><dt>updated</dt><dd>{fmt(endDate)}</dd></div>}
-        <div><dt>source</dt><dd><a href={url} target="_blank" rel="noopener">github.com/fuckyoustan</a></dd></div>
+    <header class="case-head">
+      <h1 class="case-title">{title}</h1>
+
+      <dl class="case-meta">
+        <div><dt>Author</dt><dd>Stan (@fuckyoustan)</dd></div>
+        <div><dt>Since</dt><dd>{fmt(startDate)}</dd></div>
+        {endDate && <div><dt>Updated</dt><dd>{fmt(endDate)}</dd></div>}
+        <div><dt>Source</dt><dd><a href={url} target="_blank" rel="noopener">github.com/fuckyoustan <span aria-hidden="true">↗</span></a></dd></div>
       </dl>
 
-      <p class="probe-summary">{summary}</p>
+      <p class="case-summary">{summary}</p>
 
-      <ul class="config-row" aria-label="Module tags">
+      <ul class="tag-row" aria-label="Module tags">
         {tags.map((t) => (
-          <li class="config-flag">CONFIG_{t.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}=y</li>
+          <li>{t}</li>
         ))}
       </ul>
     </header>
 
-    <figure class="probe-cover">
+    <figure class="case-cover">
       <Image
         src={cover}
         alt={`Main image for ${title}`}
         width={1160}
         decoding="async"
       />
-      <figcaption>
-        <span class="ts">[ fb0 ]</span> {post.id}: cover registered
-      </figcaption>
     </figure>
 
     {website && (
-      <p class="probe-links">
-        <a href={website} target="_blank" rel="noopener">module website</a> ·
-        <a href={url} target="_blank" rel="noopener">source on GitHub</a>
+      <p class="case-links">
+        <a class="ghost-link" href={website} target="_blank" rel="noopener">Module website <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="ghost-link" href={url} target="_blank" rel="noopener">Source on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
       </p>
     )}
 
-    <div class="probe-body">
+    <div class="prose case-body">
       <Content />
     </div>
 
-    <BackBtn />
+    <BackToTop />
   </article>
 </Layout>
 
 <style>
-  .probe {
+  .case {
     max-width: 880px;
     margin: 0 auto;
     padding: 4.5rem 5vw 6rem;
   }
-  .probe-head h1 {
+  .case-title {
     font-size: clamp(2rem, 5vw, 3.4rem);
-    margin: 0.5rem 0 1.8rem;
-    letter-spacing: -0.01em;
+    margin: 0 0 1.8rem;
+    letter-spacing: -0.02em;
   }
-  .log-head {
-    display: flex;
-    gap: 1ch;
-    color: var(--ink-dim);
-    font-size: 0.95rem;
-    margin-bottom: 1rem;
-    letter-spacing: 0.06em;
-    flex-wrap: wrap;
-  }
-  .log-head .ts { font-variant-numeric: tabular-nums; }
-  .log-head .tag { color: var(--ok); font-weight: 700; }
 
-  .module-prop {
+  .case-meta {
     display: grid;
-    gap: 0.4rem;
+    gap: 0.55rem;
     margin: 0 0 2rem;
-    border: 1px solid var(--rule-dim);
-    border-radius: 10px;
-    padding: 1.1rem 1.3rem;
-    font-size: 0.98rem;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 1.1rem 0.4rem;
+    font-size: 0.95rem;
   }
-  .module-prop div { display: flex; gap: 1.4ch; }
-  .module-prop dt { color: var(--ok); min-width: 7ch; }
-  .module-prop dd { margin: 0; }
+  .case-meta div { display: flex; gap: 1.4ch; }
+  .case-meta dt {
+    color: var(--ink-dim);
+    min-width: 7ch;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .case-meta dd { margin: 0; }
+  .case-meta a { color: var(--lime-text); }
 
-  .probe-summary {
+  .case-summary {
     font-size: 1.2rem;
     line-height: 1.55;
     max-width: 62ch;
     margin-bottom: 1.6rem;
   }
 
-  .config-row {
-    list-style: none;
+  .tag-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.4rem;
+    gap: 0.4rem 1.4rem;
     margin: 0 0 2.6rem;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: var(--ink-dim);
+    font-weight: 700;
+    letter-spacing: 0.04em;
   }
-  .config-flag { font-variant-numeric: tabular-nums; }
+  .tag-row li { display: inline-flex; align-items: center; }
+  .tag-row li::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--lime-text);
+    margin-right: 0.55em;
+  }
 
-  .probe-cover {
-    margin: 0 0 2rem;
-    border: 1px solid var(--rule-dim);
-    border-radius: 12px;
+  .case-cover {
+    margin: 0 0 2.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
     overflow: hidden;
   }
-  .probe-cover img { width: 100%; height: auto; }
-  .probe-cover figcaption {
-    padding: 0.6rem 1rem;
-    color: var(--ink-dim);
-    font-size: 0.9rem;
-    border-top: 1px solid var(--rule-dim);
+  .case-cover img { width: 100%; height: auto; }
+
+  .case-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin: 0 0 2.6rem;
   }
-  .probe-cover .ts { font-variant-numeric: tabular-nums; }
 
-  .probe-links { margin: 0 0 2.6rem; }
-  .probe-links a { color: var(--ok); }
-
-  .probe-body {
+  .case-body {
     font-size: 1.05rem;
     line-height: 1.75;
     max-width: 70ch;
   }
-  .probe-body h2 {
-    font-size: 1.5rem;
-    margin: 2.6rem 0 1rem;
-  }
-  .probe-body h3 { font-size: 1.2rem; margin: 2rem 0 0.8rem; }
-  .probe-body p { margin: 0 0 1.1rem; }
-  .probe-body ul,
-  .probe-body ol { margin: 0 0 1.2rem 1.4rem; list-style: revert; }
-  .probe-body code {
+  .case-body h2 { font-size: 1.5rem; margin: 2.6rem 0 1rem; }
+  .case-body h3 { font-size: 1.2rem; margin: 2rem 0 0.8rem; }
+  .case-body p { margin: 0 0 1.1rem; }
+  .case-body ul,
+  .case-body ol { margin: 0 0 1.2rem 1.4rem; list-style: revert; }
+  .case-body code {
     font-family: ui-monospace, 'SFMono-Regular', monospace;
     font-size: 0.92em;
     background: var(--bg-raised);
-    border: 1px solid var(--rule-dim);
-    border-radius: 5px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
     padding: 0.08em 0.4em;
   }
-  .probe-body pre {
+  .case-body pre {
     background: var(--bg-raised);
-    border: 1px solid var(--rule-dim);
+    border: 1px solid var(--rule);
     border-radius: 10px;
     padding: 1.1rem 1.2rem;
     overflow-x: auto;
     font-size: 0.9rem;
     line-height: 1.6;
   }
-  .probe-body pre code { background: none; border: 0; padding: 0; }
-  .probe-body a { color: var(--ok); }
-  .probe-body img { border-radius: 10px; margin: 1.2rem 0; }
-  .probe-body blockquote {
-    border-left: 2px solid var(--ok);
+  .case-body pre code { background: none; border: 0; padding: 0; }
+  .case-body a { color: var(--lime-text); }
+  .case-body img { border-radius: 10px; margin: 1.2rem 0; }
+  .case-body blockquote {
+    border-left: 3px solid var(--lime-text);
     padding-left: 1rem;
     color: var(--ink-dim);
     margin: 0 0 1.2rem;

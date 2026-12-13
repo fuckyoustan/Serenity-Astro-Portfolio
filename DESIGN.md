@@ -1,267 +1,282 @@
 ---
-name: Stan — The Kernel Log World
-description: A portfolio that boots as a kernel log — near-black ground, light-green OK markers, ruled log rows, one green action per viewport.
+name: Stan — Studio Lime
+description: A clean product-studio portfolio — near-black or paper ground, one lime accent that marks real shipped work, numbered module index, statement typography, flat hairline surfaces.
 colors:
-  kernel-ground: "#030406"
-  raised-carbon: "#0b0d0e"
-  terminal-ink: "#f5f5f5"
-  dim-ash: "#9fa19c"
-  faint-ash: "#7e817c"
-  ok-green: "#bcf5a3"
-  ok-green-strong: "#c0ffb2"
-  ok-ink: "#061806"
-  warn-amber: "#ffcf6b"
-  panic-red: "#ff6d6d"
-  boot-panel: "#252726"
-  panel-frame: "#f9f9f7"
-  bright-rule: "#fdfffc"
-  dim-rule: "#3a3d3c"
-  switch-fill: "#565759"
-  row-rule: "#a5a8a4"
+  lime: "#DBFF00"
+  lime-ink: "#0A0A08"
+  lime-text: "#547000"
+  ground: "#0A0A08"
+  ground-raised: "#12120E"
+  ink: "#F2F2EA"
+  ink-dim: "#A6A69C"
+  ink-faint: "#8C8C82"
+  hairline: "#26261F"
+  hairline-strong: "#3A3A32"
+  paper: "#FAFAF2"
+  paper-raised: "#F1F1E4"
+  paper-ink: "#14140F"
+  paper-dim: "#51514B"
+  paper-faint: "#6E6E66"
+  paper-hairline: "#E2E2D6"
+  paper-hairline-strong: "#C9C9BA"
+  focus: "#DBFF00"
 typography:
   display:
-    fontFamily: "Zen Kaku Gothic Antique, Miriam Libre, system-ui, sans-serif"
-    fontSize: "15.1vh"
+    fontFamily: "Bricolage Grotesque, Manrope, system-ui, sans-serif"
+    fontSize: "clamp(2.6rem, 7vw, 4.6rem)"
     fontWeight: 700
-    lineHeight: 1.06
+    lineHeight: 1.02
+    letterSpacing: "-0.02em"
+  headline:
+    fontFamily: "Bricolage Grotesque, Manrope, system-ui, sans-serif"
+    fontSize: "clamp(1.6rem, 3.4vw, 2.4rem)"
+    fontWeight: 700
+    lineHeight: 1.1
     letterSpacing: "-0.01em"
   wordmark:
-    fontFamily: "Fredoka, Zen Kaku Gothic Antique, sans-serif"
-    fontSize: "6.2vh"
+    fontFamily: "Bricolage Grotesque, Manrope, system-ui, sans-serif"
+    fontSize: "1.25rem"
     fontWeight: 700
-    letterSpacing: "0.08em"
-  headline:
-    fontFamily: "Zen Kaku Gothic Antique, Miriam Libre, system-ui, sans-serif"
-    fontSize: "clamp(1.9rem, 4vw, 3.1rem)"
-    fontWeight: 700
-    lineHeight: 1.06
     letterSpacing: "-0.01em"
-  title:
-    fontFamily: "Zen Kaku Gothic Antique, Miriam Libre, system-ui, sans-serif"
-    fontSize: "1.2rem"
-    fontWeight: 700
-    lineHeight: 1.06
   body:
-    fontFamily: "Miriam Libre, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Manrope, Segoe UI, system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
-    lineHeight: 1.62
+    lineHeight: 1.65
   label:
-    fontFamily: "Miriam Libre, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "0.85rem"
+    fontWeight: 700
+    letterSpacing: "0.1em"
+    textTransform: "uppercase"
+  num:
+    fontFamily: "Bricolage Grotesque, Manrope, sans-serif"
+    fontSize: "0.9rem"
+    fontWeight: 700
+    fontVariantNumeric: "tabular-nums"
+  tag:
+    fontFamily: "Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "0.78rem"
+    fontWeight: 700
+    letterSpacing: "0.1em"
+    textTransform: "uppercase"
+  meta:
+    fontFamily: "Manrope, Segoe UI, system-ui, sans-serif"
     fontSize: "0.95rem"
     fontWeight: 400
-    letterSpacing: "0.06em"
-  log-row:
-    fontFamily: "Roboto Condensed, Miriam Libre, sans-serif"
-    fontSize: "4.3vh"
+  name:
+    fontFamily: "Bricolage Grotesque, Manrope, sans-serif"
+    fontSize: "1.15rem"
     fontWeight: 700
-    lineHeight: 1.5
-    letterSpacing: "0.005em"
+  summary:
+    fontFamily: "Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "1.2rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  prose-h2:
+    fontFamily: "Bricolage Grotesque, Manrope, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+  prose-h3:
+    fontFamily: "Bricolage Grotesque, Manrope, system-ui, sans-serif"
+    fontSize: "1.2rem"
+    fontWeight: 700
+  prose-body:
+    fontFamily: "Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "1.05rem"
+    fontWeight: 400
+    lineHeight: 1.75
   code:
     fontFamily: "ui-monospace, SFMono-Regular, monospace"
     fontSize: "0.92em"
+  case-title:
+    fontFamily: "Bricolage Grotesque, Manrope, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 5vw, 3.4rem)"
+    fontWeight: 700
+  page-title:
+    fontFamily: "Bricolage Grotesque, Manrope, system-ui, sans-serif"
+    fontSize: "clamp(1.9rem, 4vw, 3rem)"
+    fontWeight: 700
+  doc-title:
+    fontFamily: "Bricolage Grotesque, Manrope, system-ui, sans-serif"
+    fontSize: "clamp(1.9rem, 4.6vw, 3.2rem)"
+    fontWeight: 700
+  error-title:
+    fontFamily: "Bricolage Grotesque, Manrope, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 6vw, 3.4rem)"
+    fontWeight: 700
+  stat:
+    fontFamily: "Bricolage Grotesque, Manrope, sans-serif"
+    fontSize: "clamp(1.5rem, 3vw, 2.1rem)"
+    fontWeight: 700
+  glyph:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
 rounded:
-  pill: "99px"
-  cta: "1.4vh"
-  boot-panel: "3.2vh"
-  container: "10px"
-  cover: "12px"
-  code: "5px"
+  cta: "99px"
+  card: "14px"
+  input: "10px"
+  chip: "8px"
+  focus-ring: "4px"
 spacing:
-  content-width: "880px"
-  panic-width: "760px"
+  content-width: "1080px"
+  reading-width: "72ch"
   gutter: "5vw"
-  section-pad: "9vh 5vw 7vh"
-  detail-pad: "4.5rem 5vw 6rem"
-  row-pad: "0.42em 0"
-  row-gap: "1.1ch"
-  grid-gap: "1.5rem"
+  section-pad: "7.5rem 5vw"
+  card-pad: "1.6rem"
+  row-pad: "1.05rem 0.4rem"
+  grid-gap: "1.1rem"
+  hero-top: "9vh"
 components:
   cta-pill:
-    backgroundColor: "{colors.ok-green-strong}"
-    textColor: "{colors.ok-ink}"
-    typography: "{typography.log-row}"
+    backgroundColor: "{colors.lime}"
+    textColor: "{colors.lime-ink}"
+    typography: "{typography.label}"
     rounded: "{rounded.cta}"
-    height: "4.3vh"
-  switch-pill:
-    backgroundColor: "{colors.switch-fill}"
-    textColor: "{colors.terminal-ink}"
-    rounded: "{rounded.pill}"
-    height: "6.25vh"
-    padding: "0.42em 1.05em"
-  log-row:
-    typography: "{typography.log-row}"
-    textColor: "{colors.terminal-ink}"
-    padding: "0.42em 0.3em"
-  log-row-hover:
-    backgroundColor: "{colors.raised-carbon}"
-  lsmod-row:
-    textColor: "{colors.terminal-ink}"
-    padding: "0.9rem 1.3rem"
-  back-btn:
-    textColor: "{colors.dim-ash}"
-    rounded: "{rounded.pill}"
-    padding: "0.5em 1.1em"
-  back-btn-hover:
-    textColor: "{colors.ok-green}"
-  config-flag:
-    textColor: "{colors.dim-ash}"
-  annotation:
-    textColor: "{colors.dim-ash}"
-    padding: "0.15rem 0 0.15rem 1.1rem"
+    padding: "0.9em 1.6em"
+  ghost-link:
+    textColor: "{colors.ink}"
+    hoverUnderline: "2px solid {colors.lime}"
+  index-row:
+    gridColumns: "3.2rem 1fr auto"
+    padding: "{spacing.row-pad}"
+    numberColor: "{colors.lime}"
+  card:
+    border: "1px solid {colors.hairline}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.card-pad}"
+    hoverBorder: "{colors.hairline-strong}"
+  theme-toggle:
+    backgroundColor: "{colors.ground-raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.cta}"
 ---
 
-# Design System: Stan — The Kernel Log World
+# Design System: Stan — Studio Lime
 
 ## Overview
 
-**Creative North Star: "The Kernel Boot Log"**
+**Creative North Star: "The Clean Studio, Measured"**
 
-The portfolio opens as a kernel boot log: the person is the kernel, and each shipped module is a driver subsystem that registers with an OK marker. Every surface speaks the same grammar — a faint bracketed timestamp, a light-green `tag:` subsystem name, white message text, and a green confirmation — so the world stays recognizable even with the content removed. The seven modules are the hero content; the chrome recedes into the log. Facts stay verifiable: every driver line links to a real repo, and the `/proc` readout states the owner-supplied numbers (2 years modding, 7 projects released, 2683 happy users).
+The reference is atlasuiuxdesign.com — a digital product studio whose site reads as one calm, confident page: a statement hero ("From idea to launch"), a numbered index of what the studio does, case-study cards, a plain-spoken founder section, and a direct call to action. Stan's portfolio borrows that *grammar* — statement typography, a numbered module index, hairline surfaces, one accent that always means something — and fills it with Stan's verifiable content: seven shipped Magisk/KernelSU modules, real user counts, open repos.
 
-The world has two screens. Dark is the native screen: near-black ground (#030406) with the log's severity palette — dim timestamps, white set text, light-green confirmations, gray panels and hairline rules. Light is the same log printed on paper: warm off-white ground with dark ink and deeper greens, toggled by the stadium `switch` pill and persisted in `localStorage`. The world refuses two defaults it was born against: the centered-hero-plus-card-grid portfolio and the neon "hacker terminal" costume — no glows, no scanlines, no faux CRT. This world replaced the incumbent Material 3 rose world outright; that palette and its Tailwind/M3 token files remain in the repo only as inert history and are not part of this system.
+The accent is measured, not invented: the reference site's own brand mark is a neon lime rounded square (#DBFF00 measured ±) with a black pinwheel emblem, and its founder states his philosophy as "Clean UI · Smooth UX · Real Results." Lime on near-black (or lime on paper) is the one deliberate accent of this system. **The One Lime Rule:** lime marks *real and shipped* — module index numbers, links into real repos, the primary action, focus rings, and the period in the "Stan." wordmark. It is never decorative fill, never a gradient, never a glow.
 
-Motion is one orchestrated moment: on load the boot cascade appends the banner, then the driver rows in order, then the one green action — older lines settling upward like a ring buffer — and then the world is still. After boot, the only motion is the warm lamp: a hovered entry lights from within (row tint plus an amber description). `prefers-reduced-motion` zeroes the cascade, the smooth scroll, and every transition. Recorded deviation from the approved comp: the comp's CTA lettering carried a spelling defect ("View the moolhries"); the build ships the corrected words "View the modules OK" under the comp's own concession, and the finish review closed it as SHIP.
+The world has two screens that share every rule: **near-black studio dark** (default — the brand mark is lime-on-black, and the previous world was dark) and **warm paper light** (off-white with the same lime and near-black inks). The toggle stays in the navbar and persists in `localStorage`.
+
+Motion is deliberately quiet (MOTION 1): 150–200ms eases on hover and a fading back-to-top button; nothing cascades, nothing floats, `prefers-reduced-motion` zeroes every transition. Depth is flat: hairlines and tonal steps, no drop shadows anywhere. The numbered index (01…07) is the identity motif — the editorial spine that runs from the home module list through the projects page to the docs.
+
+**Design Read:** a personal engineering portfolio for an Android module developer, in a clean product-studio language; dial ENERGY 2 / RHYTHM 2 / MOTION 1.
 
 **Key Characteristics:**
 
-- Log grammar everywhere: `[ timestamp ]` `tag:` message — tabular numerals, faint timestamps, green subsystem tags, white set text.
-- Light green is the only accent, and it always means "confirmed" — OK markers, tags, links, the one action pill.
-- Ruled rows, not cards: hairline-separated entries; hover tints the row (the warm lamp), never a shadow.
-- Flat tonal depth: ground (#030406) → raised (#0b0d0e) → panel (#252726); no drop shadows.
-- Two screens, one grammar: dark native log, light printout on paper.
-- One boot cascade per load; stillness after.
-- Fredoka wordmark, Zen Kaku Antique display, Roboto Condensed log rows, Miriam Libre body — the four faces load from the fontsource CDN (jsDelivr) at the exact declared weights and weight ranges, so the repository carries no binary font assets.
+- Statement typography: Bricolage Grotesque display at clamp(2.6rem, 7vw, 4.6rem), tight leading, sentence-case headlines that read like a studio, not a dashboard.
+- One lime accent with one meaning (real and shipped); zero decorative color.
+- Numbered index rows (01…07) as the recurring motif; case-study cards for selected work.
+- Flat hairline surfaces: 1px borders and tonal steps, never shadows, never glows.
+- Two screens, one grammar: dark studio and paper light, both AA+ everywhere.
+- Both faces (Bricolage Grotesque, Manrope) load as variable fonts from the fontsource CDN (jsDelivr); the repo carries zero binary font assets.
 
 ## Colors
 
-A kernel console palette: near-black ground, grays for chrome, one light green that means "confirmed", amber and red reserved as severity levels.
+A studio palette measured against the reference's own brand mark: near-black ground, warm paper alternate, one neon lime that always means "real shipped work."
 
 ### Primary
-- **Boot Green** (#bcf5a3, `--ok`): the world's confirmation. Module names, log `tag:` prefixes, `[ OK ]` markers, in-content links, active nav item, the `.val` in annotations, dt keys in `/proc` and module-property readouts, blockquote rails.
-- **Boot Green Strong** (#c0ffb2, `--ok-strong`): the one action — CTA pill fill, the 404 `reboot` pill, text selection background, skip-link. Also the dark focus color (`--focus`).
-- **OK Ink** (#061806, `--ok-ink`): near-black green text on light-green fills.
+- **Signal Lime** (#DBFF00, `--lime`): the one accent, as a fill. CTA pill fill, selection background, the toggle dot, and as text/border accent in the dark theme (17.3:1 on near-black).
+- **Lime Ink** (#0A0A08, `--lime-ink`): near-black text on lime fills (17.3:1 on lime).
+- **Read Lime** (#547000, `--lime-text`, light theme only): the lime family darkened to olive for text and borders on paper (5.4:1 on paper); dark theme sets `--lime-text` to Signal Lime. Every lime-colored *text* or *border* uses `--lime-text`, never raw lime, so the accent stays legible on both screens.
 
-### Neutral
-- **Kernel Black** (#030406, `--bg`): the ground; dark theme's native screen.
-- **Raised Carbon** (#0b0d0e, `--bg-raised`): one step up — hovered log rows, lsmod header, code and pre fills, toggle dot.
-- **Terminal White** (#f5f5f5, `--ink`): set text and driver-row descriptions.
-- **Dim Ash** (#9fa19c, `--ink-dim`): secondary text — log heads, dashes, footers, annotations, call traces.
-- **Faint Ash** (#7e817c, `--ink-faint`): timestamps, scrollbar thumb.
-- **Boot Panel** (#252726, `--panel`) with **Panel Frame** (#f9f9f7, `--panel-border`): the first viewport's dark-gray banner panel and its bright frame.
-- **Bright Rule** (#fdfffc, `--rule`): the header-closing rule and the 2px page-bar border.
-- **Dim Rule** (#3a3d3c, `--rule-dim`): all hairline borders and separators below the fold.
-- **Row Rule** (#a5a8a4, `--row-rule`): the first viewport's driver-row hairlines.
-- **Switch Fill** (#565759, `--toggle-fill`): the dark-gray stadium theme pill.
+### Neutral (dark, default)
+- **Studio Black** (#0A0A08, `--bg`): the ground.
+- **Studio Raised** (#12120E, `--bg-raised`): hover tints, code fills, the toggle pill fill.
+- **Warm Ink** (#F2F2EA, `--ink`): primary text (17.6:1).
+- **Dim Ink** (#A6A69C, `--ink-dim`): secondary text (8.1:1) — meta rows, descriptions, footer.
+- **Quiet Ink** (#8C8C82, `--ink-faint`): tertiary text (5.8:1) and dates.
+- **Hairline** (#26261F, `--rule`): card and row borders (decorative; functional borders use `--rule-strong`).
+- **Hairline Strong** (#3A3A32, `--rule-strong`): borders that must be seen: inputs, hover-state cards.
 
-Severity levels, not decoration: **Warn Amber** (#ffcf6b, `--warn`) appears only as the warm-lamp hover on row descriptions and the 404 fault address; **Panic Red** (#ff6d6d, `--err`) only in the kernel-panic 404. Declared but dormant in the built pages: `--info` and `--link-underline`.
-
-The light theme (the printout) re-tokens the same roles: ground #f4f4f1, raised #ecebe6, ink #141513, ink-dim #5c5f5a, ink-faint #9a9c96, ok #1e7d1e, ok-strong #2a8f2a, ok-ink #061806, warn #9a6a00, err #c62828, panel #e7e6e0, panel-border #1a1c1a, rule #141513, rule-dim #cfcec7, toggle-fill #dedcd4, row-rule #8c8f8a, focus #1e7d1e.
+### Neutral (light)
+- **Paper** (#FAFAF2, `--bg`): warm off-white ground.
+- **Paper Raised** (#F1F1E4, `--bg-raised`): hover tints and code fills.
+- **Paper Ink** (#14140F, `--ink`), **Paper Dim** (#51514B, `--ink-dim`, 7.6:1), **Paper Faint** (#6E6E66, `--ink-faint`, 4.9:1), **Paper Hairline** (#E2E2D6, `--rule`), **Paper Hairline Strong** (#C9C9BA, `--rule-strong`). Focus shifts to near-black outlines on paper (lime rings fail contrast on paper).
 
 ### Named Rules
-**The One Green Rule.** Light green is the only accent and it always means "confirmed": a module name, a tag, an OK marker, a link to verifiable work, the single action pill. A surface earns green only by confirming something real; green is never fill, chrome, or decoration.
+**The One Lime Rule.** Lime is the only accent, and it always marks something real and verifiable: a module number in the shipped index, a link into a real repo, the single primary action, the brand period. Lime never fills a decorative surface, never grades, never glows.
 
-**The Severity Rule.** Color is information, exactly as dmesg prints it: faint gray timestamps, white message text, green confirmation; amber is the hover lamp and the fault address; red exists only in a panic. No second accent, no gradients, no color that doesn't say something.
+**The Flat Screen Rule.** No drop shadows, no blurs, no glows; surfaces separate by 1px hairlines and tonal steps (ground → raised). An audit test: remove all text from a screenshot — only rectangles, rules, and one lime action should remain.
 
 ## Typography
 
-**Display:** Zen Kaku Gothic Antique (fontsource CDN, 400/700) — headings h1–h4, all at weight 700, line-height 1.06; a quiet rounded-antique face that reads like etched console labels, not a costume.
-**Wordmark:** Fredoka (fontsource CDN variable 300–700, used at 700) — the "Stan." word in the boot-frame console bar only, letter-spacing 0.08em.
-**Log-row:** Roboto Condensed (fontsource CDN variable 100–900, used at 700/500) — the driver stream and ruled rows: dense, measured, the closest obtainable face to the comp's glyphs.
-**Body:** Miriam Libre (fontsource CDN variable 400–700) — 17px at line-height 1.62, the world's prose voice.
-**Code:** ui-monospace, SFMono-Regular, monospace — inline code and pre blocks in article bodies, 0.92em with a 5px chip treatment.
+**Display/Headline:** Bricolage Grotesque (fontsource CDN variable, wght 200–800, used at 700) — a geometric grotesk with engineered terminals: it reads like instrumentation, matching an Android systems developer with studio-grade presentation. h1 at clamp(2.6rem, 7vw, 4.6rem), lh 1.02, ls −0.02em; section h2 at clamp(1.6rem, 3.4vw, 2.4rem).
+**Body:** Manrope (fontsource CDN variable, wght 200–800, used at 400/500/700) — 17px at 1.65; a modern grotesk with human warmth, chosen over the AI-default Inter/Roboto pairing. Article bodies 1.05rem/1.75 capped at 70ch.
+**Label:** Manrope 700 at 0.85rem, uppercase, ls 0.1em — used sparingly: nav links, CTA text, and the theme-toggle surface only: no kicker text sits above any heading.
+**Number:** Bricolage Grotesque 700 at 0.9rem with `font-variant-numeric: tabular-nums` — the index digits 01–07, dates, and counts.
+**Code:** ui-monospace stack, 0.92em, on raised ground with an 8px chip radius. Article code blocks highlight with shiki's `github-dark-default` theme (its dimmest text, comments, passes 4.5:1 on its ground), which stays dark in both themes.
 
 ### Hierarchy
-- **Display** (Zen Kaku 700, 15.1vh in the boot frame; `clamp(2.2rem, 11vw, 3.4rem)` below 720px, letter-spacing −0.01em): the boot headline "Stan. kernel 2.0".
-- **Headline** (Zen Kaku 700, `clamp(1.9rem, 4vw, 3.1rem)`, ls −0.01em): section h2 below the fold; detail pages use `clamp(2rem, 5vw, 3.4rem)` (project) and `clamp(1.9rem, 4.6vw, 3.2rem)` (post), the latter capped at 22ch.
-- **Title** (Zen Kaku 700, 1.2rem, plus body-prose h2 at 1.5rem): sub-sections in article bodies.
-- **Body** (Miriam Libre 400, 17px/1.62; article bodies 1.05rem/1.75 capped at 70ch): everything that reads as prose.
-- **Label** (Miriam Libre 400, 0.95rem, ls 0.06em): log heads, footer, meta rows, halt lines; nav links run Miriam Libre 700 at 3.3vh with ls −0.045em (frame) / 1rem (bar).
-- **Log row** (Roboto Condensed 700/500, 4.16–4.56vh per measured row on desktop, 1rem on mobile, ls 0.005em, lh 1.5): the signature type — module word bold green, description at weight 500 in white, OK marker green.
-- **Wordmark** (Fredoka 700, 6.2vh, ls 0.08em): "Stan." in the console bar.
+1. **Display** (Bricolage Grotesque 700): the home hero statement "From idea to installed."
+2. **Headline** (Bricolage Grotesque 700): section headings and page titles ("All modules", "Notes from the workshop").
+3. **Title** (Bricolage Grotesque 700, 1.15rem): card titles and article h3.
+4. **Body** (Manrope 400): prose.
+5. **Label** (Manrope 700 caps 0.85rem): nav links and CTAs.
+6. **Number** (Bricolage Grotesque 700 tabular): index digits and dates.
 
 ### Named Rules
-**The Tabular Time Rule.** Every timestamp, date, address, and measured value sets `font-variant-numeric: tabular-nums` so the log's columns stay monospaced in place and the grammar reads as machine output.
+**The Tabular Figure Rule.** Every digit sets `font-variant-numeric: tabular-nums` — index columns and date rows stay aligned like an instrument readout.
 
 ## Layout
 
-The first viewport is the boot frame: a fixed 100vh/100svh stage whose region boxes are measured percentages of the frame, so the approved comp scales with any viewport. Console bar at top 4.3% (height 8.72%) — wordmark left, nav (`boot / modules / docs`) and `switch` pill right — closed by the bright rule at 13.02% (0.62vh, min 3px). The dark-gray boot panel sits at left 10.64%, top 17.45%, 79.02% wide, 29.69% high, framed by a 0.26vh `--panel-border` stroke; the headline, subtitle ("Indonesia"), and tagline set at their measured boxes (21.58%/24.74%, 52.68%/37.63%, 20.68%/48.96%). Below them the driver stream: rows at left 20.24%, width 64.81%, on measured tops from 55.86% to 92.06%, separated by `--row-rule` hairlines; the CTA pill lands inline at 64.29%/92.06% (21.35% × 4.3%).
+A single centered studio column, `max-width: 1080px` with 5vw gutters; sections pad 7.5rem vertically (rhythm with a few deliberate breaks: the hero's tall top margin, the CTA band's asymmetric lime rule). Home order: **hero** (statement + sub + two CTAs) → **facts strip** (three real numbers on a hairline row) → **selected work** (three case cards) → **module index** (numbered 01–07 rows) → **about + timeline** → **contact band** → footer. Reading measures: 70ch prose, 62ch descriptions, 30ch card titles wrap naturally.
 
-Below the fold every page is one centered log column: `max-width: 880px` with 5vw gutters; log sections pad `9vh 5vw 7vh`, detail pages `4.5rem 5vw 6rem`, the 404 panic column caps at 760px. Reading measures: 70ch article bodies, 68ch about line, 62–64ch summaries, 58ch annotations, 22ch post headlines. Content containers (lsmod table, docs list, module properties, `/proc` readout, pre blocks) are full-column rectangles with 1px `--rule-dim` borders and 10px corners.
-
-The single breakpoint is **720px** (`max-width`): the boot frame restacks from absolute stage to a flex reading column (panel hidden, rules hidden, rows become bottom-bordered list items, CTA widens to `min(100%, 340px)`, nav wraps), and footer/about links gain 44px touch targets. Density is a console's: rows at `0.42em` vertical padding, grid gaps 1.4–1.5rem, tight `1ch`–`1.4ch` log-line gaps.
-
-### Named Rules
-**The Ruled Row Rule.** Entries are separated by hairlines (`--row-rule`, `--rule-dim`), never boxed into cards; a hover tints the row's background, never lifts it.
-
-**The Frame-to-Flow Rule.** Below 720px the measured boot frame yields its geometry but not its grammar: the same timestamped, tagged, OK-marked lines flow as a single reading column.
+**Breakpoints:** 900px (grids collapse to two columns, hero scale relaxes) and 640px (single column, facts stack, index rows keep number+name+arrow). Touch targets ≥44px on mobile. No horizontal overflow anywhere; no fixed widths on body.
 
 ## Elevation & Depth
 
-Flat, by declaration: the world sets no drop shadows anywhere. Depth is tonal layering on one axis — ground (#030406) → raised (#0b0d0e) → panel (#252726) — plus the bright panel frame and hairline rules that read as drawn structure, not cast light. The single exception is functional: the switch pill's 9px indicator dot carries `box-shadow: inset 0 0 0 1px var(--ink-faint)` as its ring.
-
-**Shadow Vocabulary**
-- `inset 0 0 0 1px var(--ink-faint)` — the only box-shadow in the world; the 9px switch-dot ring in the page-bar toggle.
-- Hover "elevation" is the warm lamp: background shifts to `--bg-raised` and the row description turns amber (#ffcf6b) over a 160ms color ease. Nothing moves, nothing floats.
-
-### Named Rules
-**The Flat Screen Rule.** No drop shadows, no glows, no blur; if a surface needs to separate, it gets a hairline or a tonal step. An audit test: a page screenshot with all text removed should show rectangles and rules only — no cast shadows at any zoom.
+Flat by declaration. Ground → raised is the only depth. The one functional outline is the theme toggle dot's inset ring. Hovers tint or strengthen a border; nothing translates more than a color ease.
 
 ## Shapes
 
-The form language is console geometry: stadiums for actions, hairline rectangles for data, one framed panel. Action pills are full stadiums (`border-radius: 99px`) — the theme `switch`, the `dmesg: back` and `dmesg --follow` controls, the 404 `reboot` pill. The first-viewport CTA pill rounds at 1.4vh (≈ its half-height); the boot panel at 3.2vh with its 0.26vh bright frame. Below the fold, data containers round at 10px (lsmod, docs list, module properties, `/proc`, pre blocks), covers at 12px, inline code chips at 5px, and the focus ring rounds its 2px outline at 2px. Borders are 1px hairlines (`--rule-dim`) except the page bar's 2px `--rule` and the boot panel's vh-scaled frame. Nothing is clipped, nothing is skewed, no decorative shape exists beyond the dash patterns in the brand mark (`· — · — · —`).
-
-### Named Rules
-**The Stadium-for-Action Rule.** The only fully-rounded form in the world is an interactive control the visitor can press; data is always rectangular with hairlines. If it's a stadium, it does something; if it just says something, it's ruled.
+Action pills are full stadiums (CTA, theme toggle, back-to-top, back button): **if it is a stadium, it does something**. Content is rectangular: cards at 14px, code chips at 8px, inputs at 10px, focus outline rounds at 4px. No clipped corners, no skew, no decorative shapes — the only glyph ornament is the wordmark's lime period and functional arrows: `→` for internal flow, `↗` for external links (never both, never decorative).
 
 ## Components
 
-**Log line** — the atom of the world. Anatomy: `<span class="ts">[ 0007.1 ]</span> <span class="tag">anu:</span> <span class="msg">…</span>`; ts in Faint Ash tabular, tag in Boot Green 700, msg in Terminal White; padding 0.42em 0, lh 1.5, 1.1ch gaps. Linked variant wraps the line in a block link: hover/focus tints the row `--bg-raised`; tags underline via the log's own green.
+**CTA pill** — "See the modules": Signal Lime fill, Lime Ink label (Manrope 700 caps), radius 99px, padding 0.9em 1.6em; hover: brightness(1.04) plus label underline; focus: 2px outline at 3px offset. One per viewport.
 
-**Driver row** — the first viewport's ruled stream: Roboto Condensed, module word green 700, description white 500, `OK` marker right-aligned green (`margin-left: auto`), sizes 4.16–4.56vh per measured row. Hover/focus (the warm lamp): description turns amber over 160ms, the module word underlines. On mobile the rows become bottom-bordered list items with inline OK markers.
+**Ghost link** — the secondary action ("Read the docs"): Warm Ink text, 2px lime underline on hover, `→` arrow that nudges 3px right on hover.
 
-**CTA pill** — the world's one action: "View the modules OK". Boot Green Strong fill (#c0ffb2), OK Ink text (#061806), Roboto Condensed 700, radius 1.4vh, hover `brightness(1.06)`. One per viewport; the 404's `reboot → home` pill is the same construction at `0.6em 1.3em` padding.
+**Index row** — the signature motif: grid `3.2rem 1fr auto`, number ("01") in Signal Lime tabular, name in Bricolage Grotesque 700, one-line description in Dim Ink, optional status date; whole row is a link; hover raises background and underlines the name. Used for the module index (home and /projects) and the docs list.
 
-**Switch pill** — the theme toggle: stadium, Switch Fill (#565759), Terminal White 700 label "switch", hover `brightness(1.15)`. Bar-mode variant adds a 9px indicator dot (ground fill, inset faint ring). Clicking swaps `data-theme` on the root and persists to `localStorage('stan-theme')`; an inline head script restores it before first paint.
+**Case card** — selected work: 1px hairline border, 14px radius, Bricolage Grotesque title, Manrope description, subsystem label in caps lime; hover strengthens border and underlines title. No image treatment beyond the real cover photo at its natural aspect.
 
-**Console bar / page bar** — navigation in two modes. Frame mode (home): measured boxes inside the boot frame — dash pattern + Fredoka "Stan.", nav in Miriam 700 at 3.3vh, active link Boot Green, hover underline 2px. Bar mode (all other pages): static flex bar, 1.1rem 5vw padding, 2px `--rule` bottom border, Zen Kaku "Stan." word at 1.35rem, same active/hover grammar.
+**Facts strip** — three real numbers (from the owner-confirmed config: 2 years, 7 modules, 2683 users) on a hairline-separated row: number in Bricolage Grotesque 700, label in Dim Ink caps.
 
-**lsmod table** — the projects index as `/proc/modules`: `role="table"`, header row on Raised Carbon (0.9rem, ls 0.08em, Dim Ash), rows as grid links `minmax(9rem, 22%) 1fr auto` (0.9rem 1.3rem padding), subsystem `tag:` green + module name 700, description white, `[ OK ]` status green 700. Hairline row separators; hover tints the row; header collapses on mobile.
+**Navbar** — "Stan." wordmark (lime period) left; nav links (Home / Modules / Docs) center-right; theme toggle pill far right; 1px hairline bottom. Active link: lime underline 2px. Mobile: links wrap, targets 44px.
 
-**Man-page docs list** — the blog index: entries `name(1)` in Boot Green 700, description white 0.98rem, publish date Dim Ash tabular; hairline container at 10px; hover tint.
+**Footer** — brand + one-line bio, nav links, socials with `↗`, source link to the repository, plain copyright. No four-column template; a single flexible row that wraps.
 
-**Modprobe header** — the project detail's front matter: `[ modprobe ]` log head, then a definition list (name / author / since / source) in a 10px hairline box, dt in Boot Green; followed by `CONFIG_X=y` flag chips (Dim Ash, 0.9rem, tabular) and the `[ fb0 ]` cover with its ruled figcaption.
+**Back button** — "← back" stadium outline (hairline-strong border, transparent fill); hover: lime text and border.
 
-**`/proc` readout** — the home facts block: uptime / drivers / users as a dt/dd grid in a 10px hairline box, dt Boot Green tabular, dd white.
+**Back-to-top** — fixed bottom-right stadium, appears after 480px scroll, smooth-scrolls unless reduced motion.
 
-**Annotation** — the engineering-annotation leader line: 1px `--rule-dim` left border at 3ch indent, 0.92rem Dim Ash, max 58ch; measured values (`.val`) in Boot Green 700 tabular — "2683 happy users", "2 years".
+**404** — plain statement: "Page not found." + one line + three real links (home, modules, docs). No theatrics.
 
-**Back button** — `← dmesg: back`: stadium outline pill, 1px `--rule-dim`, transparent fill, Dim Ash text at 0.95rem; hover/focus turns text and border Boot Green.
+**Focus & selection** — dark: 2px `--lime` outline at 3px offset; light: 2px near-black outline. Selection: lime background with lime-ink text. Skip link stadium.
 
-**Back-to-top** — `dmesg --follow ↑`: fixed at 1.4rem right/bottom, stadium outline on ground fill, Dim Ash; fades in (`opacity` 200ms ease) after 480px of scroll; hover turns Boot Green; smooth-scrolls to buffer start unless reduced motion is set.
-
-**Kernel panic 404** — the world's error state: `[ 0.000000]` line, "BUG: unable to handle kernel paging request" in Panic Red, the fault address `0000000000000404` in Warn Amber, a Dim Ash call trace, "— end of panic —", then the reboot pill and two ink links (hover Boot Green). All tabular numerals.
-
-**Footer halt block** — every page ends the log: `[ 0000 ] system ready — 7 drivers registered, log complete.` (ts in Boot Green tabular), repository line, social links in Terminal White with 44px targets on mobile.
-
-**Focus & selection** — focus-visible everywhere is `outline: 2px solid var(--focus)` at 3px offset (focus = #c0ffb2 dark / #1e7d1e light); selection inverts to Boot Green Strong on OK Ink; the skip link is a Boot Green Strong stadium on focus; the scrollbar pairs Faint Ash on ground.
-
-**Motion grammar** — boot-append: 180ms `cubic-bezier(0.2, 0, 0, 1)` translateY(0.8vh → 0), staggered panel 0ms → headline 30 → subtitle 50 → tagline 70 → driver rows 100–275ms (35ms steps) → CTA 310ms, hairline rules at 98–273ms. Warm lamp: 160ms color ease. Toggle/CTA/reboot hovers: `brightness()` filters (1.15 / 1.06). Back-to-top: 200ms opacity. `prefers-reduced-motion: reduce` zeroes every animation and transition (0.001ms, iteration 1), disables smooth scroll, and the back-to-top scroll becomes instant.
+**Motion grammar** — 150–200ms eases for color/border/underline; back-to-top opacity fade; the hero enters with one 240ms rise on load only (respecting reduced motion). Nothing else moves.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** write every entry in the log grammar: faint bracketed timestamp, green `tag:`, white message, tabular numerals — `[ 0007.1 ] anu: … — OK`.
-- **Do** reserve Boot Green (#bcf5a3 dark / #1e7d1e light) for confirmation: module names, tags, OK markers, links, the single action pill, focus rings.
-- **Do** separate entries with hairlines (`--row-rule` / `--rule-dim`) and tint hovered rows to #0b0d0e (the warm lamp) instead of lifting them.
-- **Do** position the boot frame's regions in percentages of the viewport so the measured comp scales; keep the CTA inline at the last driver row.
-- **Do** ship both screens from the same token roles — dark native, light printout — and persist the choice in `stan-theme`.
-- **Do** zero all motion under `prefers-reduced-motion: reduce` and keep a 2px `--focus` ring at 3px offset on every interactive element.
+- **Do** write headlines as plain sentences in sentence case — "From idea to installed." — the studio voice.
+- **Do** number every module list 01…07 in lime tabular digits; the index is the identity motif.
+- **Do** keep one primary action per viewport; make every link point at real content.
+- **Do** set both screens (studio dark, paper light) from the same roles and verify AA contrast in each.
+- **Do** carry both faces from the fontsource CDN as two variable files with preloads.
 
 ### Don't:
-- **Don't** reuse the replaced Material 3 rose world: its Tailwind config (`tailwind.config.mjs`), `scripts/gen-m3-tokens.cjs`, and M3 role utilities are dead weight, not this system.
-- **Don't** add drop shadows, glows, gradients, or blur — depth is tonal (ground → raised → panel) plus hairlines.
-- **Don't** introduce a second accent or decorative color; amber and red are severity meanings (hover lamp, fault address, panic) only.
-- **Don't** animate beyond the single boot cascade; after boot the world is still (hovers are 150–200ms eases).
-- **Don't** set prose in the display faces: Fredoka is the wordmark only, Roboto Condensed is log rows, Zen Kaku is headings.
-- **Don't** box log entries in cards or rounded containers where a ruled row is the pattern; stadiums are for actions only.
+- **Don't** add a second accent, gradients, glows, or shadows — hairlines and tonal steps only.
+- **Don't** fabricate testimonials, stats, or badges; only the three owner-supplied numbers appear.
+- **Don't** reuse the retired kernel-log world (bracketed timestamps, `tag:` prefixes, `[ OK ]` markers, boot cascade) or its rose Material 3 predecessor; both are inert history.
+- **Don't** set prose in Bricolage Grotesque, and don't set labels in lowercase tracking; prose is Manrope, labels are Manrope 700 caps.
+- **Don't** stack animations or choreograph scroll; motion is hover-ease only.

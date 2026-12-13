@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import BackToTop from '../../components/BackToTop.astro';
 import { getCollection } from 'astro:content';
 import { withBase } from '@/lib/utils';
 
@@ -14,19 +15,17 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
   title="Docs | Stan"
   description="Writing about Android tuning and module development."
 >
-  <section class="log-section" aria-label="Documentation">
-    <p class="log-head">
-      <span class="ts">[ 0002.0 ]</span> man: {allPosts.length} documents found
-    </p>
-    <h2>Notes from the workshop.</h2>
+  <section class="section" aria-label="Documentation">
+    <h1 class="page-title">Notes from the workshop.</h1>
+    <p class="page-sub">Rooting explained, module anatomy, and how the shipped modules actually work.</p>
 
-    <ol class="docs-list">
+    <ol>
       {allPosts.map((post) => (
         <li>
-          <a class="doc-entry" href={withBase(`/blog/${post.id}`)}>
-            <span class="doc-name">{post.id.replace(/-/g, '-')}(1)</span>
-            <span class="doc-desc">{post.data.description}</span>
-            <span class="doc-date">{fmt(post.data.publishDate)}</span>
+          <a class="index-row" href={withBase(`/blog/${post.id}`)}>
+            <span class="date">{fmt(post.data.publishDate)}</span>
+            <span class="name">{post.data.title}</span>
+            <span class="desc">{post.data.description}</span>
           </a>
         </li>
       ))}
@@ -34,46 +33,33 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
 
     {
       allPosts.length === 0 && (
-        <p class="log-note">No posts yet. Until the first one lands, the modules page tells the full story.</p>
+        <p class="empty-note">No posts yet. Until the first one lands, the modules page tells the full story.</p>
       )
     }
   </section>
+
+  <BackToTop />
 </Layout>
 
 <style>
-  .docs-list {
-    list-style: none;
-    border: 1px solid var(--rule-dim);
-    border-radius: 10px;
-    overflow: hidden;
+  .page-title {
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    margin: 0.9rem 0 1rem;
   }
-  .doc-entry {
-    display: grid;
-    grid-template-columns: minmax(14rem, 34%) 1fr auto;
-    gap: 1.4rem;
-    padding: 1rem 1.3rem;
-    border-bottom: 1px solid var(--rule-dim);
-    text-decoration: none;
-    align-items: baseline;
-  }
-  li:last-child .doc-entry { border-bottom: 0; }
-  .doc-entry:hover { background: var(--bg-raised); }
-  .doc-name {
-    color: var(--ok);
-    font-weight: 700;
-    word-break: break-all;
-  }
-  .doc-desc { color: var(--ink); font-size: 0.98rem; line-height: 1.5; }
-  .doc-date {
+  .page-sub {
     color: var(--ink-dim);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    font-size: 0.9rem;
+    max-width: 56ch;
+    margin-bottom: 2.6rem;
   }
-  @media (max-width: 720px) {
-    .doc-entry {
-      grid-template-columns: 1fr auto;
-    }
-    .doc-desc { grid-column: 1 / -1; }
+  /* the docs index reads date-first: newest note on top */
+  .index-row { grid-template-columns: 7.5rem 1fr; }
+  .index-row .date { grid-row: 1; grid-column: 1; color: var(--lime-text); }
+  .index-row .name { grid-row: 1; grid-column: 2; }
+  .index-row .desc { grid-row: 2; grid-column: 2; }
+  @media (max-width: 640px) {
+    .index-row { grid-template-columns: 1fr; gap: 0.1rem 0.8rem; }
+    .index-row .date { grid-row: 1; grid-column: 1; }
+    .index-row .name { grid-row: 2; grid-column: 1; }
+    .index-row .desc { grid-row: 3; grid-column: 1; }
   }
 </style>

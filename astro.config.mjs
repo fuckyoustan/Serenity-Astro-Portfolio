@@ -29,7 +29,7 @@ export default defineConfig({
     ],
     markdown: {
         shikiConfig: {
-            theme: 'plastic',
+            theme: 'github-dark-default',
             wrap: true,
         },
     },
