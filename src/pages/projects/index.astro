@@ -1,54 +1,98 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import ProjectCardList from '@/components/ProjectCardList.astro';
-import {getCollection} from 'astro:content';
+import { getCollection } from 'astro:content';
+import { withBase } from '@/lib/utils';
 
-interface Project {
-    id: string;
-    data: {
-        title: string;
-        summary: string;
-        tags: string[];
-        cover: ImageMetadata;
-        startDate: Date;
-    };
-}
+const allProjects = (await getCollection('projects')).sort(
+  (a, b) => b.data.startDate.getTime() - a.data.startDate.getTime()
+);
 
-const allProjects = (await getCollection('projects'))
-    .sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime());
+const subsystemOf: Record<string, string> = {
+  render: 'render',
+  licking: 'thermal',
+  pingpimp: 'net',
+  lmk: 'mem',
+  anu: 'render',
+  dipslip: 'power',
+  destroy: 'thermal',
+};
 ---
 
-<Layout title="Projects | Stan" description="Every Magisk and KernelSU module I maintain, with release notes and installation guides." scrollSmooth={true}>
-    <header class="pb-10 md:pb-14" data-reveal>
-        <p class="label mb-3">Projects</p>
-        <h1 class="type-display">All modules, in one place.</h1>
-        <p class="type-body-lg mt-5 max-w-lg text-on-surface-variant">
-            {allProjects.length} Magisk and KernelSU modules covering rendering, thermal, network,
-            memory, and battery performance. Each page documents what it does and how to install it.
-        </p>
-    </header>
+<Layout
+  title="Modules | Stan"
+  description="Every Magisk and KernelSU module I maintain, with release notes and installation guides."
+>
+  <section class="log-section" aria-label="Module list">
+    <p class="log-head">
+      <span class="ts">[ 0001.0 ]</span> lsmod: {allProjects.length} drivers loaded
+    </p>
+    <h2>All modules, one place.</h2>
 
-    <section aria-label="Project list">
-        {
-            allProjects.length > 0 ? (
-                allProjects.map((project: Project, i: number) => (
-                        <ProjectCardList
-                                id={project.id}
-                                title={project.data.title}
-                                summary={project.data.summary}
-                                tags={project.data.tags}
-                                cover={project.data.cover}
-                                index={i + 1}
-                                data-reveal
-                                style={`--reveal-delay: ${(i % 2) * 60}ms`}
-                        />
-                ))
-            ) : (
-                <div class="rounded-[28px] bg-surface-container-low py-16 text-center">
-                    <p class="text-2xl font-semibold">No projects yet</p>
-                    <p class="mt-2 text-sm text-on-surface-variant">Once a module is released, it appears here.</p>
-                </div>
-            )
-        }
-    </section>
+    <div class="lsmod" role="table" aria-label="Modules">
+      <div class="lsmod-head" role="row">
+        <span role="columnheader">Module</span>
+        <span role="columnheader">Description</span>
+        <span role="columnheader">Status</span>
+      </div>
+      {allProjects.map((p) => (
+        <a
+          class="lsmod-row"
+          role="row"
+          href={withBase(`/projects/${p.id}`)}
+        >
+          <span class="lsmod-name" role="cell">
+            <span class="tag">{subsystemOf[p.id] ?? 'sys'}:</span> {p.id}
+          </span>
+          <span class="lsmod-desc" role="cell">{p.data.title}</span>
+          <span class="lsmod-status" role="cell" aria-hidden="true">[ OK ]</span>
+        </a>
+      ))}
+    </div>
+
+    <p class="log-note">
+      Every module is open source; each page documents what it does and how to install it.
+    </p>
+  </section>
 </Layout>
+
+<style>
+  .lsmod {
+    border: 1px solid var(--rule-dim);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .lsmod-head,
+  .lsmod-row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 22%) 1fr auto;
+    gap: 1.5rem;
+    padding: 0.9rem 1.3rem;
+    align-items: baseline;
+  }
+  .lsmod-head {
+    color: var(--ink-dim);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--rule-dim);
+    background: var(--bg-raised);
+  }
+  .lsmod-row {
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule-dim);
+  }
+  .lsmod-row:last-child { border-bottom: 0; }
+  .lsmod-row:hover { background: var(--bg-raised); }
+  .lsmod-name { font-weight: 700; word-break: break-all; }
+  .lsmod-name .tag { color: var(--ok); }
+  .lsmod-desc { color: var(--ink); }
+  .lsmod-status { color: var(--ok); font-weight: 700; white-space: nowrap; }
+  .log-note { color: var(--ink-dim); margin-top: 1.4rem; max-width: 60ch; }
+  @media (max-width: 720px) {
+    .lsmod-head { display: none; }
+    .lsmod-row {
+      grid-template-columns: 1fr auto;
+      gap: 0.6rem;
+    }
+    .lsmod-desc { grid-column: 1 / -1; order: 3; }
+  }
+</style>

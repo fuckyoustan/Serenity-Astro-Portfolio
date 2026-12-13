@@ -1,68 +1,186 @@
 ---
-import { getCollection, render } from "astro:content";
-import { Image } from "astro:assets";
-import { Icon } from "astro-icon/components";
-import Layout from "../../layouts/Layout.astro";
-import BackToTop from "../../components/BackToTop.astro";
-import { formatDatetime, withBase } from "@/lib/utils";
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import BackBtn from '../../components/BackBtn.astro';
+import { withBase } from '@/lib/utils';
 
 export async function getStaticPaths() {
-    const posts = await getCollection('projects');
-    return posts.map(post => ({
-        params: { id: post.id },
-        props: { post },
-    }));
+  const posts = await getCollection('projects');
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
 }
 
 const { post } = Astro.props;
 const { title, summary, tags, cover, url, website, startDate, endDate } = post.data;
-
 const { Content } = await render(post);
+
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
-<Layout title={`${title} | Stan`} description={summary} imageOg={withBase(cover.src)} scrollSmooth={true}>
-    <article class="flex flex-col">
-        <header class="flex flex-col items-start gap-5 pb-10 md:pb-14" data-reveal>
-            <a href={withBase('/projects')}
-               class="link-line text-xs font-medium text-on-surface-variant hover:text-on-surface">
-                All projects
-            </a>
-            <h1 class="type-display max-w-3xl">{title}</h1>
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                <p class="meta">{tags.join(' · ')}</p>
-                <p class="meta" aria-label="Active development period">
-                    {formatDatetime(startDate)} – {formatDatetime(endDate)}
-                </p>
-            </div>
-        </header>
+<Layout title={`${title} | Stan`} description={summary}>
+  <article class="probe">
+    <header class="probe-head">
+      <p class="log-head">
+        <span class="ts">[ modprobe ]</span> loading driver <span class="tag">{post.id}</span> — probe follows
+      </p>
+      <h1>{title}</h1>
 
-        <div class="overflow-hidden rounded-[24px]" data-reveal style="--reveal-delay: 90ms">
-            <Image transition:name={`${post.id}-image`} class="h-auto w-full object-cover" src={cover}
-                   alt={`Main image for ${title}`} width={1160} decoding="async"/>
-        </div>
+      <dl class="module-prop">
+        <div><dt>name</dt><dd>{post.id}</dd></div>
+        <div><dt>author</dt><dd>Stan (@fuckyoustan)</dd></div>
+        <div><dt>since</dt><dd>{fmt(startDate)}</dd></div>
+        {endDate && <div><dt>updated</dt><dd>{fmt(endDate)}</dd></div>}
+        <div><dt>source</dt><dd><a href={url} target="_blank" rel="noopener">github.com/fuckyoustan</a></dd></div>
+      </dl>
 
-        <div class="mt-10 flex flex-col gap-6" data-reveal style="--reveal-delay: 120ms">
-            <p class="type-body-lg max-w-2xl text-on-surface-variant">{summary}</p>
-            <div class="flex flex-wrap items-center gap-3">
-                {
-                    website && (
-                        <a href={website} target="_blank" rel="noopener noreferrer" class="btn-filled w-fit">
-                            More detail
-                            <Icon name="arrow-right-up-line" class="h-4 w-4" aria-hidden="true"/>
-                        </a>
-                    )
-                }
-                <a href={url} target="_blank" rel="noopener noreferrer" class="btn-tonal w-fit">
-                    View on GitHub
-                    <Icon name="arrow-right-up-line" class="h-4 w-4" aria-hidden="true"/>
-                </a>
-            </div>
-        </div>
+      <p class="probe-summary">{summary}</p>
 
-        <div class="prose mt-14 max-w-2xl" data-reveal style="--reveal-delay: 150ms">
-            <Content/>
-        </div>
+      <ul class="config-row" aria-label="Module tags">
+        {tags.map((t) => (
+          <li class="config-flag">CONFIG_{t.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}=y</li>
+        ))}
+      </ul>
+    </header>
 
-        <BackToTop/>
-    </article>
+    <figure class="probe-cover">
+      <Image
+        src={cover}
+        alt={`Main image for ${title}`}
+        width={1160}
+        decoding="async"
+      />
+      <figcaption>
+        <span class="ts">[ fb0 ]</span> {post.id}: cover registered
+      </figcaption>
+    </figure>
+
+    {website && (
+      <p class="probe-links">
+        <a href={website} target="_blank" rel="noopener">module website</a> ·
+        <a href={url} target="_blank" rel="noopener">source on GitHub</a>
+      </p>
+    )}
+
+    <div class="probe-body">
+      <Content />
+    </div>
+
+    <BackBtn />
+  </article>
 </Layout>
+
+<style>
+  .probe {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 4.5rem 5vw 6rem;
+  }
+  .probe-head h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    margin: 0.5rem 0 1.8rem;
+    letter-spacing: -0.01em;
+  }
+  .log-head {
+    display: flex;
+    gap: 1ch;
+    color: var(--ink-dim);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.06em;
+    flex-wrap: wrap;
+  }
+  .log-head .ts { font-variant-numeric: tabular-nums; }
+  .log-head .tag { color: var(--ok); font-weight: 700; }
+
+  .module-prop {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0 0 2rem;
+    border: 1px solid var(--rule-dim);
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+    font-size: 0.98rem;
+  }
+  .module-prop div { display: flex; gap: 1.4ch; }
+  .module-prop dt { color: var(--ok); min-width: 7ch; }
+  .module-prop dd { margin: 0; }
+
+  .probe-summary {
+    font-size: 1.2rem;
+    line-height: 1.55;
+    max-width: 62ch;
+    margin-bottom: 1.6rem;
+  }
+
+  .config-row {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+    margin: 0 0 2.6rem;
+    font-size: 0.9rem;
+    color: var(--ink-dim);
+  }
+  .config-flag { font-variant-numeric: tabular-nums; }
+
+  .probe-cover {
+    margin: 0 0 2rem;
+    border: 1px solid var(--rule-dim);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .probe-cover img { width: 100%; height: auto; }
+  .probe-cover figcaption {
+    padding: 0.6rem 1rem;
+    color: var(--ink-dim);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--rule-dim);
+  }
+  .probe-cover .ts { font-variant-numeric: tabular-nums; }
+
+  .probe-links { margin: 0 0 2.6rem; }
+  .probe-links a { color: var(--ok); }
+
+  .probe-body {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    max-width: 70ch;
+  }
+  .probe-body h2 {
+    font-size: 1.5rem;
+    margin: 2.6rem 0 1rem;
+  }
+  .probe-body h3 { font-size: 1.2rem; margin: 2rem 0 0.8rem; }
+  .probe-body p { margin: 0 0 1.1rem; }
+  .probe-body ul,
+  .probe-body ol { margin: 0 0 1.2rem 1.4rem; list-style: revert; }
+  .probe-body code {
+    font-family: ui-monospace, 'SFMono-Regular', monospace;
+    font-size: 0.92em;
+    background: var(--bg-raised);
+    border: 1px solid var(--rule-dim);
+    border-radius: 5px;
+    padding: 0.08em 0.4em;
+  }
+  .probe-body pre {
+    background: var(--bg-raised);
+    border: 1px solid var(--rule-dim);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .probe-body pre code { background: none; border: 0; padding: 0; }
+  .probe-body a { color: var(--ok); }
+  .probe-body img { border-radius: 10px; margin: 1.2rem 0; }
+  .probe-body blockquote {
+    border-left: 2px solid var(--ok);
+    padding-left: 1rem;
+    color: var(--ink-dim);
+    margin: 0 0 1.2rem;
+  }
+</style>
