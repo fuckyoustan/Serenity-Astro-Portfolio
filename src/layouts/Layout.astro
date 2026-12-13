@@ -7,14 +7,11 @@ import { SITE } from '@/config';
 interface Props {
   title?: string;
   description?: string;
-  /** 'frame' renders the navbar inside the boot frame (home page). */
-  navbarMode?: 'frame' | 'bar';
 }
 
 const {
   title = SITE.title,
   description = SITE.description,
-  navbarMode = 'bar',
 } = Astro.props;
 ---
 
@@ -31,11 +28,8 @@ const {
     <meta property="og:url" content={SITE.website} />
     <meta property="og:image" content={SITE.ogImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/zen-kaku-gothic-antique@latest/latin-400-normal.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/zen-kaku-gothic-antique@latest/latin-700-normal.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/miriam-libre:vf@latest/latin-wght-normal.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/fredoka:vf@latest/latin-wght-normal.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/roboto-condensed:vf@latest/latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/bricolage-grotesque:vf@latest/latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/manrope:vf@latest/latin-wght-normal.woff2" crossorigin />
     <link rel="canonical" href={SITE.website} />
     <title>{title}</title>
     <script is:inline>
@@ -52,11 +46,10 @@ const {
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
-    <Navbar mode={navbarMode} />
+    <Navbar />
     <main id="top">
       <slot />
     </main>
     <Footer />
-
   </body>
 </html>

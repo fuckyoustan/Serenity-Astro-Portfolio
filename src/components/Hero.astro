@@ -1,83 +1,47 @@
 ---
-// The first viewport: the portfolio boots as a kernel log.
-// Region boxes are measured from the approved comp (see globals.css).
+// The studio statement: what Stan ships, in one sentence.
 import { withBase } from '../lib/utils';
-
-// The driver stream, words from the approved comp (module facts as shipped).
-const drivers = [
-  {
-    row: 'm1',
-    slug: 'render',
-    name: 'render:',
-    desc: 'Ultimate Rendering Optimization, threaded Skia',
-    ok: 'OK',
-  },
-  {
-    row: 'm2',
-    slug: 'licking',
-    name: 'licking:',
-    desc: 'Licking Thermal, game-only throttle lift',
-    ok: 'OK',
-  },
-  {
-    row: 'm3',
-    slug: 'pingpimp',
-    name: 'pingpimp:',
-    desc: 'PingPimp, network latency tuning',
-    ok: 'OK',
-  },
-  {
-    row: 'm4',
-    slug: 'lmk',
-    name: 'lmk:',
-    desc: 'low memory killer engine, pure C daemon',
-    ok: 'OK',
-  },
-  {
-    row: 'm5',
-    slug: 'dipslip',
-    name: 'dipslip:',
-    desc: 'Force DeepSleep, idle battery drain',
-    ok: 'OK',
-  },
-];
 ---
 
-<section class="boot-frame" aria-label="Boot log: who I am and what shipped">
-  <!-- the console bar and its closing rule are injected by the layout in frame mode -->
-
-  <div class="boot-panel" aria-hidden="true"></div>
-  <h1 class="boot-headline">Stan. kernel 2.0</h1>
-  <p class="hero-subtitle">Indonesia</p>
-  <p class="boot-tagline">Fine-tuning Android at the system level.</p>
-
-  <ol class="driver-stream" aria-label="Driver modules registered at boot">
-    <div class="driver-rule" data-rule="r1" aria-hidden="true"></div>
-    <div class="driver-rule" data-rule="r2" aria-hidden="true"></div>
-    <div class="driver-rule" data-rule="r3" aria-hidden="true"></div>
-    <div class="driver-rule" data-rule="r4" aria-hidden="true"></div>
-    <div class="driver-rule" data-rule="r5" aria-hidden="true"></div>
-    <div class="driver-rule" data-rule="r6" aria-hidden="true"></div>
-    <div class="driver-rule" data-rule="r7" aria-hidden="true"></div>
-    {drivers.map((d) => (
-      <li class="driver-row" data-row={d.row}>
-        <a class="row-link" href={withBase(`/projects/${d.slug}`)}>
-          <span class="drv">{d.name}</span>
-          <span class="desc">{d.desc}</span>
-          <span class="ok-marker" aria-hidden="true">{d.ok}</span>
-        </a>
-      </li>
-    ))}
-    <li class="driver-row" data-row="m6">
-      <a class="row-link" href={withBase('/projects/destroy')}>
-        <span class="drv">destroy:</span>
-        <span class="desc">Ultimate Thermal Destroyer</span>
-      </a>
-    </li>
-    <li>
-      <a class="cta-pill" href={withBase('/projects')}>
-        View the modules <span class="cta-ok">OK</span>
-      </a>
-    </li>
-  </ol>
+<section class="hero" aria-label="Introduction">
+  <h1 class="hero-title hero-rise">From idea<br />to installed<span class="dot">.</span></h1>
+  <p class="hero-sub hero-rise">
+    I'm Stan, a self-taught developer and university student from Indonesia. I build Magisk and KernelSU modules that tune Android at the system level: rendering performance, thermal behavior, network latency, memory management, and idle battery drain.
+  </p>
+  <div class="hero-actions hero-rise" data-delay="1">
+    <a class="btn-pill" href={withBase('/projects')}>See the modules</a>
+    <a class="ghost-link" href={withBase('/blog')}>Read the docs <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
 </section>
+
+<style>
+  .hero {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14vh 5vw 7vh;
+  }
+  .hero-title {
+    font-size: clamp(2.6rem, 7vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.4rem;
+  }
+  .hero-title .dot { color: var(--lime-text); }
+  .hero-sub {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--ink-dim);
+    max-width: 56ch;
+    margin-bottom: 2.2rem;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem 2rem;
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 9vh 5vw 4.5rem; }
+    .hero-sub { font-size: 1.02rem; }
+  }
+</style>

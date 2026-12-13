@@ -8,26 +8,26 @@ const year = new Date().getFullYear();
 <footer class="site-foot">
   <div class="foot-grid">
     <div>
-      <p class="halt-line">
-        <span class="halt-ts">[{String(year - 2024).padStart(4, '0')}]</span>
-        system ready — 7 drivers registered, log complete.
+      <p class="wordmark foot-brand">Stan<span class="dot">.</span></p>
+      <p class="foot-line">
+        Magisk and KernelSU modules for Android rendering, thermal, network, memory, and battery performance. Everything ships open source from <a href={SITE.repository}>the repository</a>.
       </p>
-      <p>{SITE.title}. Everything on this site ships from <a href={SITE.repository}>the repository</a>.</p>
     </div>
     <ul class="foot-socials">
       {visibleSocials.map((s) => (
         <li>
-          <a href={s.url} rel="me noopener">{s.name}</a>
+          <a href={s.url} target="_blank" rel="me noopener">{s.name} <span aria-hidden="true">↗</span></a>
         </li>
       ))}
       <li><a href={`mailto:${ME.contactInfo.email}`}>Email</a></li>
     </ul>
   </div>
+  <p class="foot-legal">© {year} Stan. Built with the same hands that build the modules.</p>
 </footer>
 
 <style>
-  .halt-line { margin-bottom: 0.6rem; }
-  .halt-ts { color: var(--ok); font-variant-numeric: tabular-nums; }
+  .foot-brand { font-size: 1.25rem; margin-bottom: 0.5rem; }
+  .foot-line { max-width: 44ch; }
   .foot-socials {
     list-style: none;
     margin: 0;
@@ -37,5 +37,6 @@ const year = new Date().getFullYear();
     gap: 0.6rem 1.6rem;
   }
   .foot-socials a { text-decoration: none; }
-  .foot-socials a:hover { text-decoration: underline; }
+  .foot-socials a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--lime-text); }
+  .foot-legal { margin-top: 2rem; color: var(--ink-faint); font-size: 0.85rem; }
 </style>
