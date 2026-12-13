@@ -1,51 +1,152 @@
 ---
-import {getCollection, render} from "astro:content";
-import Layout from "../../layouts/Layout.astro";
-import BackBtn from "../../components/BackBtn.astro";
-import {Image} from "astro:assets";
-import BackToTop from "../../components/BackToTop.astro";
-import {withBase} from "@/lib/utils";
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import BackBtn from '../../components/BackBtn.astro';
+import { Image } from 'astro:assets';
+import { withBase } from '@/lib/utils';
 
 export async function getStaticPaths() {
-    const posts = await getCollection('posts');
-    return posts.map(post => ({
-        params: {id: post.id},
-        props: {post},
-    }));
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
 }
 
-const {post} = Astro.props;
-
-const {title, description, publishDate, tags, cover} = post.data;
-
-const {Content} = await render(post);
+const { post } = Astro.props;
+const { title, description, publishDate, tags, cover } = post.data;
+const { Content } = await render(post);
 ---
 
-<Layout title={`${title} | Stan`} description={description} imageOg={withBase(cover.src.src)} scrollSmooth={true}>
-    <article class="flex flex-col">
-        <BackBtn/>
+<Layout title={`${title} | Stan`} description={description}>
+  <article class="doc">
+    <BackBtn />
 
-        <header class="mt-10 flex flex-col items-start gap-5 pb-10 md:pb-14" data-reveal>
-            <h1 class="type-display max-w-3xl">{title}</h1>
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                <p class="meta">
-                    <time datetime={publishDate.toISOString()}>
-                        {publishDate.toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric'})}
-                    </time>
-                </p>
-                <p class="meta">{tags.join(' · ')}</p>
-            </div>
-        </header>
+    <header class="doc-head">
+      <p class="log-head">
+        <span class="ts">[ man 1 ]</span> opening document
+      </p>
+      <h1>{title}</h1>
+      <dl class="doc-meta">
+        <div><dt>published</dt><dd><time datetime={publishDate.toISOString()}>{publishDate.toISOString().slice(0, 10)}</time></dd></div>
+        <div><dt>tags</dt><dd>{tags.join(', ')}</dd></div>
+      </dl>
+      <p class="doc-desc">{description}</p>
+    </header>
 
-        <div class="overflow-hidden rounded-[24px]" data-reveal style="--reveal-delay: 90ms">
-            <Image transition:name={`${post.id}-image`} class="h-auto w-full object-cover" src={cover.src}
-                   alt={cover.alt ?? `Cover image for ${title}`} width={1160} decoding="async"/>
-        </div>
+    <figure class="doc-cover">
+      <Image
+        src={cover.src}
+        alt={cover.alt ?? `Cover image for ${title}`}
+        width={1160}
+        decoding="async"
+      />
+      <figcaption>
+        <span class="ts">[ fb0 ]</span> {post.id}: figure registered
+      </figcaption>
+    </figure>
 
-        <div class="prose mt-14 max-w-2xl" data-reveal style="--reveal-delay: 120ms">
-            <Content/>
-        </div>
+    <div class="doc-body">
+      <Content />
+    </div>
 
-        <BackToTop/>
-    </article>
+    <p class="doc-more">
+      Read more in <a href={withBase('/blog')}>the docs</a> or inspect <a href={withBase('/projects')}>the modules</a>.
+    </p>
+  </article>
 </Layout>
+
+<style>
+  .doc {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 4.5rem 5vw 6rem;
+  }
+  .doc-head h1 {
+    font-size: clamp(1.9rem, 4.6vw, 3.2rem);
+    margin: 0.5rem 0 1.6rem;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+  }
+  .log-head {
+    display: flex;
+    gap: 1ch;
+    color: var(--ink-dim);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.06em;
+  }
+  .log-head .ts { font-variant-numeric: tabular-nums; }
+
+  .doc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 2rem;
+    margin: 0 0 1.6rem;
+    font-size: 0.95rem;
+  }
+  .doc-meta div { display: flex; gap: 1.2ch; }
+  .doc-meta dt { color: var(--ok); }
+  .doc-meta dd { margin: 0; color: var(--ink-dim); }
+
+  .doc-desc {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    max-width: 64ch;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  .doc-cover {
+    margin: 0 0 2.6rem;
+    border: 1px solid var(--rule-dim);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .doc-cover img { width: 100%; height: auto; }
+  .doc-cover figcaption {
+    padding: 0.6rem 1rem;
+    color: var(--ink-dim);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--rule-dim);
+  }
+  .doc-cover .ts { font-variant-numeric: tabular-nums; }
+
+  .doc-body {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    max-width: 70ch;
+  }
+  .doc-body h2 { font-size: 1.5rem; margin: 2.6rem 0 1rem; }
+  .doc-body h3 { font-size: 1.2rem; margin: 2rem 0 0.8rem; }
+  .doc-body p { margin: 0 0 1.1rem; }
+  .doc-body ul, .doc-body ol { margin: 0 0 1.2rem 1.4rem; list-style: revert; }
+  .doc-body code {
+    font-family: ui-monospace, 'SFMono-Regular', monospace;
+    font-size: 0.92em;
+    background: var(--bg-raised);
+    border: 1px solid var(--rule-dim);
+    border-radius: 5px;
+    padding: 0.08em 0.4em;
+  }
+  .doc-body pre {
+    background: var(--bg-raised);
+    border: 1px solid var(--rule-dim);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .doc-body pre code { background: none; border: 0; padding: 0; }
+  .doc-body a { color: var(--ok); }
+  .doc-body img { border-radius: 10px; margin: 1.2rem 0; }
+  .doc-body blockquote {
+    border-left: 2px solid var(--ok);
+    padding-left: 1rem;
+    color: var(--ink-dim);
+    margin: 0 0 1.2rem;
+  }
+  .doc-more { margin-top: 2.6rem; color: var(--ink-dim); }
+  .doc-more a { color: var(--ok); }
+</style>
