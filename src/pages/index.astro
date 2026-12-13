@@ -1,168 +1,191 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
+import BackToTop from '../components/BackToTop.astro';
 import { withBase } from '../lib/utils';
+import { getCollection } from 'astro:content';
 import { ME, SOCIALS, SITE } from '@/config';
 import workExperience from '../data/Jobs';
 import education from '../data/education';
 
-// The log continues below the first viewport: the seventh driver,
-// the /proc readout of real facts, and the person behind the kernel.
+// Every number on this page comes from the owner-confirmed config.
+const facts = ME.profileFacts;
 const visibleSocials = SOCIALS.filter((s) => s.show);
-const fmt = (d: string) => d.slice(0, 10);
+const telegram = visibleSocials.find((s) => s.name === 'Telegram');
 
-// one commit history, newest first
-type Entry = { date: string; tag: string; msg: string; ok?: boolean };
+// Selected work: the three flagship modules, cards link to case pages.
+const subsystemOf: Record<string, string> = {
+  render: 'Rendering',
+  licking: 'Thermal',
+  pingpimp: 'Network',
+  lmk: 'Memory',
+  anu: 'Rendering',
+  dipslip: 'Power',
+  destroy: 'Thermal',
+};
+
+const allProjects = (await getCollection('projects')).sort(
+  (a, b) => b.data.startDate.getTime() - a.data.startDate.getTime()
+);
+const selected = ['render', 'licking', 'pingpimp']
+  .map((id) => allProjects.find((p) => p.id === id))
+  .filter((p): p is (typeof allProjects)[number] => Boolean(p));
+
+// One timeline, newest first: work and education from the data files.
+type Entry = { date: string; title: string; place: string; current?: boolean };
 const entries: Entry[] = [];
 for (const j of workExperience) {
   entries.push({
-    date: fmt(j.startDate),
-    tag: 'work:',
-    msg: `${j.title} — ${j.company}, ${j.location}`,
-    ok: j.currentJob,
+    date: j.startDate.slice(0, 4),
+    title: j.title,
+    place: `${j.company}, ${j.location}`,
+    current: j.currentJob,
   });
 }
 for (const e of education) {
   entries.push({
-    date: fmt(e.startDate),
-    tag: 'edu:',
-    msg: `${e.title} — ${e.school}, ${e.location}`,
-    ok: e.currentUni,
+    date: e.startDate.slice(0, 4),
+    title: e.title,
+    place: `${e.school}, ${e.location}`,
+    current: e.currentUni,
   });
 }
 entries.sort((a, b) => (a.date < b.date ? 1 : -1));
+
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
-<Layout
-  title={SITE.title}
-  description={SITE.description}
-  navbarMode="frame"
->
+<Layout title={SITE.title} description={SITE.description}>
   <Hero />
 
-  <section class="log-section" aria-label="The log continues">
-    <p class="log-head"><span class="ts">[ 0007.1 ]</span> drivers: one more registered</p>
-    <ol>
-      <li class="log-line linked">
-        <a href={withBase('/projects/anu')}>
-          <span class="ts">[ 0007.1 ]</span>
-          <span class="tag">anu:</span>
-          <span class="msg">Acceleration N Utility, SurfaceFlinger pipeline — OK</span>
+  <section class="section" aria-label="Facts">
+    <div class="facts-strip">
+      {facts.map((f) => (
+        <div class="fact">
+          <p class="fact-value">{f.value.toLocaleString('en-US')}</p>
+          <p class="fact-label">{f.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-label="Selected work">
+    <h2>Three modules, three subsystems.</h2>
+    <div class="work-grid">
+      {selected.map((p) => (
+        <a class="card" href={withBase(`/projects/${p.id}`)}>
+          <p class="card-tag">{subsystemOf[p.id] ?? 'System'}</p>
+          <h3>{p.data.title}</h3>
+          <p>{p.data.summary}</p>
         </a>
-      </li>
-      <li class="log-line">
-        <span class="ts">[ 0007.2 ]</span>
-        <span class="tag">dmesg:</span>
-        <span class="msg">7 drivers registered, log complete</span>
-      </li>
-    </ol>
-
-    <p class="annotation">
-      <span class="val">2683</span> happy users across the seven drivers — the repos stay open on GitHub.
-    </p>
-
-    <p class="log-head"><span class="ts">[ 0008.0 ]</span> proc: uptime readout</p>
-    <dl class="proc-readout">
-      <div><dt>uptime</dt><dd>2 years of modding</dd></div>
-      <div><dt>drivers</dt><dd>7 projects released</dd></div>
-      <div><dt>users</dt><dd>2683 happy users</dd></div>
-    </dl>
-
-    <p class="annotation">
-      <span class="val">2</span> years from first flash to shipping pure-C daemons — self-taught, no shortcuts.
-    </p>
-
-    <h2>Who is behind the kernel</h2>
-    <p class="about-line">{ME.aboutMe}</p>
-    <p class="about-links">
-      <a href={withBase('/projects')}>view the modules</a> ·
-      <a href={withBase('/blog')}>read the docs</a> ·
-      <a href={`mailto:${ME.contactInfo.email}`}>email me</a>
+      ))}
+    </div>
+    <p class="work-more">
+      <a class="ghost-link" href={withBase('/projects')}>View all modules <span class="arrow" aria-hidden="true">→</span></a>
     </p>
   </section>
 
-  <section class="log-section" aria-label="Timeline">
-    <p class="log-head"><span class="ts">[ 0009.0 ]</span> timeline: what ran before</p>
-    <h2>The commit history</h2>
+  <section class="section" aria-label="Module index">
+    <h2>Everything shipped, one index.</h2>
+    <ol>
+      {allProjects.map((p, i) => (
+        <li>
+          <a class="index-row" href={withBase(`/projects/${p.id}`)}>
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="name">{p.id}</span>
+            <span class="date">{fmt(p.data.endDate ?? p.data.startDate)}</span>
+            <span class="desc">{p.data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section" aria-label="About">
+    <h2>The person behind the modules.</h2>
+    <p class="about-line">{ME.aboutMe}</p>
     <ol class="timeline">
       {entries.map((e) => (
-        <li class="log-line">
-          <span class="ts">[{e.date}]</span>
-          <span class="tag">{e.tag}</span>
-          <span class="msg">
-            {e.msg}
-            {e.ok && <span class="ok-inline"> [ OK ]</span>}
+        <li class="tl-row">
+          <span class="tl-date">{e.date}</span>
+          <span class="tl-body">
+            {e.title}, {e.place}{e.current && <span class="tl-now"> now</span>}
           </span>
         </li>
       ))}
     </ol>
   </section>
 
-  <section class="log-section" aria-label="Network and contact">
-    <p class="log-head"><span class="ts">[ 0010.0 ]</span> net: links up</p>
-    <p class="annotation">
-      <span class="val">4</span> channels stay up: GitHub for source, Telegram for support, X and Instagram for the daily grind.
+  <section class="section contact" aria-label="Contact">
+    <h2>Have a module in mind?</h2>
+    <p class="contact-line">
+      Bug reports, feature ideas, or a stubborn thermal problem: the inbox is open and the repos take issues.
     </p>
-
-    <h2>Where the signal goes</h2>
-    <ol class="netdev">
-      {visibleSocials.map((s) => (
-        <li class="log-line linked">
-          <a href={s.url} target="_blank" rel="me noopener">
-            <span class="ts">[ link ]</span>
-            <span class="tag">{s.name.toLowerCase()}0:</span>
-            <span class="msg">link becomes ready</span>
-          </a>
-        </li>
-      ))}
-      <li class="log-line linked">
-        <a href={`mailto:${ME.contactInfo.email}`}>
-          <span class="ts">[ mail ]</span>
-          <span class="tag">smtp:</span>
-          <span class="msg">{ME.contactInfo.email}</span>
+    <div class="hero-actions">
+      <a class="btn-pill" href={`mailto:${ME.contactInfo.email}`}>Email me</a>
+      {telegram && (
+        <a class="ghost-link" href={telegram.url} target="_blank" rel="me noopener">
+          Chat on Telegram <span class="arrow" aria-hidden="true">↗</span>
         </a>
-      </li>
-    </ol>
-
-    <p class="halt-block">
-      <span class="ok-inline">[ OK ]</span> end of boot log — follow the work.
-    </p>
+      )}
+    </div>
   </section>
+
+  <BackToTop />
 </Layout>
 
 <style>
-  .log-line a {
-    display: flex;
-    gap: 1.1ch;
-    text-decoration: none;
-    padding: 0.42em 0.3em;
-    flex-wrap: wrap;
+  .section h2 {
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    margin: 0.9rem 0 2.4rem;
   }
-  .log-line a:hover { background: var(--bg-raised); }
-  .log-line .ts { color: var(--ink-faint); font-variant-numeric: tabular-nums; flex: none; }
-  .log-line .tag { color: var(--ok); font-weight: 700; flex: none; }
-  .ok-inline { color: var(--ok); font-weight: 700; }
+  .section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
 
-  .proc-readout {
+  .work-grid {
     display: grid;
-    gap: 0.6rem;
-    margin: 0 0 2.6rem;
-    border: 1px solid var(--rule-dim);
-    border-radius: 10px;
-    padding: 1.2rem 1.4rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
   }
-  .proc-readout div { display: flex; gap: 1.4ch; }
-  .proc-readout dt { color: var(--ok); min-width: 8ch; font-variant-numeric: tabular-nums; }
-  .proc-readout dd { margin: 0; color: var(--ink); }
+  .work-grid .card p { line-height: 1.5; }
+  .work-more { margin-top: 2.2rem; }
 
-  .about-line { max-width: 68ch; margin-bottom: 1.4rem; }
-  .about-links a { color: var(--ok); }
+  .about-line {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    max-width: 68ch;
+    margin-bottom: 2.4rem;
+  }
 
-  .timeline { display: grid; gap: 0.3rem; }
+  .timeline {
+    border-top: 1px solid var(--rule);
+  }
+  .tl-row {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 0 1.2rem;
+    padding: 0.9rem 0.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tl-date {
+    color: var(--lime-text);
+    font-family: 'Bricolage Grotesque', 'Manrope', sans-serif;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+  }
+  .tl-body { color: var(--ink-dim); }
+  .tl-now {
+    color: var(--lime-text);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-left: 0.4em;
+  }
 
-  .netdev { display: grid; gap: 0.2rem; }
-  .halt-block {
-    margin-top: 2.8rem;
-    color: var(--ink-dim);
+  .contact-line { max-width: 56ch; margin-bottom: 2rem; color: var(--ink-dim); }
+
+  @media (max-width: 900px) {
+    .work-grid { grid-template-columns: 1fr; }
   }
 </style>
