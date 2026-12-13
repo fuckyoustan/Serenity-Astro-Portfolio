@@ -1,17 +1,70 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import {withBase} from "../lib/utils";
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../lib/utils';
 ---
 
-<Layout title="Page not found | Stan" description="The page you are looking for does not exist or may have been moved." scrollSmooth={false}>
-    <div class="flex flex-col items-center py-16 text-center md:py-24" data-reveal>
-        <p class="text-[clamp(6rem,4rem+14vw,10rem)] font-semibold leading-none tracking-[-0.02em]">
-            4<span class="text-primary/40">0</span>4
-        </p>
-        <p class="meta mt-4">Page not found</p>
-        <p class="mt-4 max-w-sm text-sm leading-relaxed text-on-surface-variant">
-            The page you are looking for may have been moved, or the address is mistyped.
-        </p>
-        <a href={withBase('/')} class="btn-filled mt-8">Back to home</a>
+<Layout title="404 | Stan" description="Page not found.">
+  <section class="panic" aria-label="Page not found">
+    <p class="panic-line" aria-hidden="true">[ &nbsp;&nbsp;&nbsp;0.000000] </p>
+    <h1 class="panic-title">BUG: unable to handle kernel paging request</h1>
+    <p class="panic-line"><span class="addr">0000000000000404</span> — this page never booted.</p>
+    <p class="panic-line">Call Trace:</p>
+    <ol class="panic-trace" aria-hidden="true">
+      <li>stan_get_page+0x404/0x404</li>
+      <li>serve_request+0x88/0x1c0</li>
+      <li>httpd_main+0x2f/0x80</li>
+    </ol>
+    <p class="panic-line dim">— end of panic —</p>
+    <div class="panic-actions">
+      <a class="reboot" href={withBase('/')}>reboot → home</a>
+      <a class="panic-link" href={withBase('/projects')}>inspect modules</a>
+      <a class="panic-link" href={withBase('/blog')}>read the docs</a>
     </div>
+  </section>
 </Layout>
+
+<style>
+  .panic {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 5.5rem 5vw 7rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .panic-title {
+    font-size: clamp(1.5rem, 4vw, 2.6rem);
+    margin: 0.6rem 0 1.6rem;
+    letter-spacing: -0.01em;
+  }
+  .panic-line {
+    margin: 0 0 0.6rem;
+    color: var(--err);
+  }
+  .panic-line.dim { color: var(--ink-dim); margin-top: 1.2rem; }
+  .addr { color: var(--warn); }
+  .panic-trace {
+    list-style: none;
+    margin: 0.6rem 0 0 2ch;
+    color: var(--ink-dim);
+    font-size: 0.95rem;
+  }
+  .panic-trace li { padding: 0.15rem 0; }
+  .panic-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.6rem;
+    margin-top: 2.4rem;
+    align-items: center;
+  }
+  .reboot {
+    display: inline-flex;
+    padding: 0.6em 1.3em;
+    border-radius: 99px;
+    background: var(--ok-strong);
+    color: var(--ok-ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .reboot:hover { filter: brightness(1.06); }
+  .panic-link { color: var(--ink); }
+  .panic-link:hover { color: var(--ok); }
+</style>

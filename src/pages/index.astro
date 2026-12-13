@@ -1,18 +1,168 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from "../components/Hero.astro";
-import Stats from "../components/Stats.astro";
-import SelectedWork from "../components/SelectedWork.astro";
-import About from "../components/About.astro";
-import Experience from "../components/Experience.astro";
-import Contact from "../components/Contact.astro";
+import Hero from '../components/Hero.astro';
+import { withBase } from '../lib/utils';
+import { ME, SOCIALS, SITE } from '@/config';
+import workExperience from '../data/Jobs';
+import education from '../data/education';
+
+// The log continues below the first viewport: the seventh driver,
+// the /proc readout of real facts, and the person behind the kernel.
+const visibleSocials = SOCIALS.filter((s) => s.show);
+const fmt = (d: string) => d.slice(0, 10);
+
+// one commit history, newest first
+type Entry = { date: string; tag: string; msg: string; ok?: boolean };
+const entries: Entry[] = [];
+for (const j of workExperience) {
+  entries.push({
+    date: fmt(j.startDate),
+    tag: 'work:',
+    msg: `${j.title} — ${j.company}, ${j.location}`,
+    ok: j.currentJob,
+  });
+}
+for (const e of education) {
+  entries.push({
+    date: fmt(e.startDate),
+    tag: 'edu:',
+    msg: `${e.title} — ${e.school}, ${e.location}`,
+    ok: e.currentUni,
+  });
+}
+entries.sort((a, b) => (a.date < b.date ? 1 : -1));
 ---
 
-<Layout title="Stan | Android Module Developer" description="Magisk and KernelSU modules for Android rendering, thermal, network, memory, and battery performance. Portfolio of Stan, a self-taught developer from Indonesia." scrollSmooth={true}>
-    <Hero/>
-    <Stats/>
-    <SelectedWork/>
-    <About/>
-    <Experience/>
-    <Contact/>
+<Layout
+  title={SITE.title}
+  description={SITE.description}
+  navbarMode="frame"
+>
+  <Hero />
+
+  <section class="log-section" aria-label="The log continues">
+    <p class="log-head"><span class="ts">[ 0007.1 ]</span> drivers: one more registered</p>
+    <ol>
+      <li class="log-line linked">
+        <a href={withBase('/projects/anu')}>
+          <span class="ts">[ 0007.1 ]</span>
+          <span class="tag">anu:</span>
+          <span class="msg">Acceleration N Utility, SurfaceFlinger pipeline — OK</span>
+        </a>
+      </li>
+      <li class="log-line">
+        <span class="ts">[ 0007.2 ]</span>
+        <span class="tag">dmesg:</span>
+        <span class="msg">7 drivers registered, log complete</span>
+      </li>
+    </ol>
+
+    <p class="annotation">
+      <span class="val">2683</span> happy users across the seven drivers — the repos stay open on GitHub.
+    </p>
+
+    <p class="log-head"><span class="ts">[ 0008.0 ]</span> proc: uptime readout</p>
+    <dl class="proc-readout">
+      <div><dt>uptime</dt><dd>2 years of modding</dd></div>
+      <div><dt>drivers</dt><dd>7 projects released</dd></div>
+      <div><dt>users</dt><dd>2683 happy users</dd></div>
+    </dl>
+
+    <p class="annotation">
+      <span class="val">2</span> years from first flash to shipping pure-C daemons — self-taught, no shortcuts.
+    </p>
+
+    <h2>Who is behind the kernel</h2>
+    <p class="about-line">{ME.aboutMe}</p>
+    <p class="about-links">
+      <a href={withBase('/projects')}>view the modules</a> ·
+      <a href={withBase('/blog')}>read the docs</a> ·
+      <a href={`mailto:${ME.contactInfo.email}`}>email me</a>
+    </p>
+  </section>
+
+  <section class="log-section" aria-label="Timeline">
+    <p class="log-head"><span class="ts">[ 0009.0 ]</span> timeline: what ran before</p>
+    <h2>The commit history</h2>
+    <ol class="timeline">
+      {entries.map((e) => (
+        <li class="log-line">
+          <span class="ts">[{e.date}]</span>
+          <span class="tag">{e.tag}</span>
+          <span class="msg">
+            {e.msg}
+            {e.ok && <span class="ok-inline"> [ OK ]</span>}
+          </span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="log-section" aria-label="Network and contact">
+    <p class="log-head"><span class="ts">[ 0010.0 ]</span> net: links up</p>
+    <p class="annotation">
+      <span class="val">4</span> channels stay up: GitHub for source, Telegram for support, X and Instagram for the daily grind.
+    </p>
+
+    <h2>Where the signal goes</h2>
+    <ol class="netdev">
+      {visibleSocials.map((s) => (
+        <li class="log-line linked">
+          <a href={s.url} target="_blank" rel="me noopener">
+            <span class="ts">[ link ]</span>
+            <span class="tag">{s.name.toLowerCase()}0:</span>
+            <span class="msg">link becomes ready</span>
+          </a>
+        </li>
+      ))}
+      <li class="log-line linked">
+        <a href={`mailto:${ME.contactInfo.email}`}>
+          <span class="ts">[ mail ]</span>
+          <span class="tag">smtp:</span>
+          <span class="msg">{ME.contactInfo.email}</span>
+        </a>
+      </li>
+    </ol>
+
+    <p class="halt-block">
+      <span class="ok-inline">[ OK ]</span> end of boot log — follow the work.
+    </p>
+  </section>
 </Layout>
+
+<style>
+  .log-line a {
+    display: flex;
+    gap: 1.1ch;
+    text-decoration: none;
+    padding: 0.42em 0.3em;
+    flex-wrap: wrap;
+  }
+  .log-line a:hover { background: var(--bg-raised); }
+  .log-line .ts { color: var(--ink-faint); font-variant-numeric: tabular-nums; flex: none; }
+  .log-line .tag { color: var(--ok); font-weight: 700; flex: none; }
+  .ok-inline { color: var(--ok); font-weight: 700; }
+
+  .proc-readout {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0 0 2.6rem;
+    border: 1px solid var(--rule-dim);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+  }
+  .proc-readout div { display: flex; gap: 1.4ch; }
+  .proc-readout dt { color: var(--ok); min-width: 8ch; font-variant-numeric: tabular-nums; }
+  .proc-readout dd { margin: 0; color: var(--ink); }
+
+  .about-line { max-width: 68ch; margin-bottom: 1.4rem; }
+  .about-links a { color: var(--ok); }
+
+  .timeline { display: grid; gap: 0.3rem; }
+
+  .netdev { display: grid; gap: 0.2rem; }
+  .halt-block {
+    margin-top: 2.8rem;
+    color: var(--ink-dim);
+  }
+</style>
