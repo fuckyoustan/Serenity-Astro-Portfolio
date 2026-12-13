@@ -128,6 +128,8 @@ SITE_URL=https://example.com ASTRO_BASE=/repo-name npm run build
 
 `withBase()` in `src/lib/utils.ts` prefixes internal links with `ASTRO_BASE`, so the same build works from any path. Any static host can serve the `dist/` folder.
 
+Fonts load from the fontsource CDN (jsDelivr) at the exact faces and weights declared in `src/styles/globals.css`, so the repository carries no binary font assets.
+
 ## Contributing
 
 Issues and pull requests are welcome at [github.com/fuckyoustan/Serenity-Astro-Portfolio](https://github.com/fuckyoustan/Serenity-Astro-Portfolio).

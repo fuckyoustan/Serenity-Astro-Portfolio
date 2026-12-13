@@ -1,42 +1,83 @@
 ---
-// components imports
-import Social from "./Social.astro";
-import {Icon} from "astro-icon/components";
+// The first viewport: the portfolio boots as a kernel log.
+// Region boxes are measured from the approved comp (see globals.css).
+import { withBase } from '../lib/utils';
 
-// lib imports
-import {withBase} from "../lib/utils";
-
-// config import
-import {ME} from '@/config';
-
-const {email} = ME.contactInfo;
+// The driver stream, words from the approved comp (module facts as shipped).
+const drivers = [
+  {
+    row: 'm1',
+    slug: 'render',
+    name: 'render:',
+    desc: 'Ultimate Rendering Optimization, threaded Skia',
+    ok: 'OK',
+  },
+  {
+    row: 'm2',
+    slug: 'licking',
+    name: 'licking:',
+    desc: 'Licking Thermal, game-only throttle lift',
+    ok: 'OK',
+  },
+  {
+    row: 'm3',
+    slug: 'pingpimp',
+    name: 'pingpimp:',
+    desc: 'PingPimp, network latency tuning',
+    ok: 'OK',
+  },
+  {
+    row: 'm4',
+    slug: 'lmk',
+    name: 'lmk:',
+    desc: 'low memory killer engine, pure C daemon',
+    ok: 'OK',
+  },
+  {
+    row: 'm5',
+    slug: 'dipslip',
+    name: 'dipslip:',
+    desc: 'Force DeepSleep, idle battery drain',
+    ok: 'OK',
+  },
+];
 ---
 
-<section class="relative pb-16 pt-4 md:pb-20 md:pt-8">
-    <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
-        <p class="label" data-reveal>{ME.profession}</p>
+<section class="boot-frame" aria-label="Boot log: who I am and what shipped">
+  <!-- the console bar and its closing rule are injected by the layout in frame mode -->
 
-        <h1 class="type-display mt-5" data-reveal style="--reveal-delay: 70ms">
-            Fine-tuning Android at the <span class="text-primary">system&nbsp;level</span>.
-        </h1>
+  <div class="boot-panel" aria-hidden="true"></div>
+  <h1 class="boot-headline">Stan. kernel 2.0</h1>
+  <p class="hero-subtitle">Indonesia</p>
+  <p class="boot-tagline">Fine-tuning Android at the system level.</p>
 
-        <p class="type-body-lg mt-6 max-w-xl text-pretty text-on-surface-variant" data-reveal
-           style="--reveal-delay: 140ms">
-            I'm Stan, a self-taught developer and university student from Indonesia. My Magisk and
-            KernelSU modules cover rendering performance, thermal behavior, network latency, and
-            idle battery drain.
-        </p>
-
-        <div class="mt-9 flex flex-wrap items-center justify-center gap-3" data-reveal style="--reveal-delay: 210ms">
-            <a href={withBase('/projects')} class="btn-filled">
-                View projects
-                <Icon name="arrow-right-up-line" class="h-4 w-4" aria-hidden="true"/>
-            </a>
-            <a href={`mailto:${email}`} class="btn-tonal">Email me</a>
-        </div>
-
-        <div class="mt-9" data-reveal style="--reveal-delay: 280ms">
-            <Social/>
-        </div>
-    </div>
+  <ol class="driver-stream" aria-label="Driver modules registered at boot">
+    <div class="driver-rule" data-rule="r1" aria-hidden="true"></div>
+    <div class="driver-rule" data-rule="r2" aria-hidden="true"></div>
+    <div class="driver-rule" data-rule="r3" aria-hidden="true"></div>
+    <div class="driver-rule" data-rule="r4" aria-hidden="true"></div>
+    <div class="driver-rule" data-rule="r5" aria-hidden="true"></div>
+    <div class="driver-rule" data-rule="r6" aria-hidden="true"></div>
+    <div class="driver-rule" data-rule="r7" aria-hidden="true"></div>
+    {drivers.map((d) => (
+      <li class="driver-row" data-row={d.row}>
+        <a class="row-link" href={withBase(`/projects/${d.slug}`)}>
+          <span class="drv">{d.name}</span>
+          <span class="desc">{d.desc}</span>
+          <span class="ok-marker" aria-hidden="true">{d.ok}</span>
+        </a>
+      </li>
+    ))}
+    <li class="driver-row" data-row="m6">
+      <a class="row-link" href={withBase('/projects/destroy')}>
+        <span class="drv">destroy:</span>
+        <span class="desc">Ultimate Thermal Destroyer</span>
+      </a>
+    </li>
+    <li>
+      <a class="cta-pill" href={withBase('/projects')}>
+        View the modules <span class="cta-ok">OK</span>
+      </a>
+    </li>
+  </ol>
 </section>

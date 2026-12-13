@@ -1,109 +1,62 @@
 ---
 import '../styles/globals.css';
 import Navbar from '../components/Navbar.astro';
-import { menu } from '../data/menu';
+import Footer from '../components/Footer.astro';
+import { SITE } from '@/config';
 
 interface Props {
   title?: string;
   description?: string;
-  fabHref?: string;
-  fabLabel?: string;
-  fabIcon?: string;
+  /** 'frame' renders the navbar inside the boot frame (home page). */
+  navbarMode?: 'frame' | 'bar';
 }
 
 const {
-  title = 'Astro App',
-  description = 'Built with Astro and Material 3 Expressive',
-  fabHref = '#top',
-  fabLabel = 'Quick Action',
-  fabIcon = 'arrow_upward',
+  title = SITE.title,
+  description = SITE.description,
+  navbarMode = 'bar',
 } = Astro.props;
-
-const currentPath = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={SITE.website} />
+    <meta property="og:image" content={SITE.ogImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/zen-kaku-gothic-antique@latest/latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/zen-kaku-gothic-antique@latest/latin-700-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/miriam-libre:vf@latest/latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/fredoka:vf@latest/latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/roboto-condensed:vf@latest/latin-wght-normal.woff2" crossorigin />
+    <link rel="canonical" href={SITE.website} />
     <title>{title}</title>
+    <script is:inline>
+      // The theme the visitor picked survives navigation.
+      (function () {
+        try {
+          var t = localStorage.getItem('stan-theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.dataset.theme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <Navbar />
-
+    <a class="skip-link" href="#top">Skip to content</a>
+    <Navbar mode={navbarMode} />
     <main id="top">
       <slot />
     </main>
+    <Footer />
 
-    <!-- Material 3 Expressive Bottom Dock & Companion FAB -->
-    <div class="m3e-dock-wrapper" aria-label="Bottom navigation dock">
-      <nav class="m3e-bottom-dock" role="navigation">
-        {menu.map((item) => {
-          const isActive =
-            currentPath === item.href ||
-            (item.href !== '/' && currentPath.startsWith(item.href));
-
-          return (
-            <a
-              href={item.href}
-              class:list={['m3e-dock-item', { 'is-active': isActive }]}
-              aria-current={isActive ? 'page' : undefined}
-              title={item.label}
-            >
-              {item.icon && <span class="m3e-dock-icon" aria-hidden="true">{item.icon}</span>}
-              <span class="m3e-dock-label">{item.label}</span>
-            </a>
-          );
-        })}
-      </nav>
-
-      <a
-        href={fabHref}
-        class="m3e-companion-fab"
-        aria-label={fabLabel}
-        title={fabLabel}
-      >
-        <span class="m3e-fab-icon" aria-hidden="true">{fabIcon}</span>
-      </a>
-    </div>
-
-    <script>
-      function initTilt() {
-        const tiltElements = document.querySelectorAll<HTMLElement>('[data-tilt], .m3e-tilt');
-
-        tiltElements.forEach((el) => {
-          const onPointerMove = (e: PointerEvent) => {
-            const rect = el.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            const gx = Math.max(0, Math.min(100, (x / rect.width) * 100));
-            const gy = Math.max(0, Math.min(100, (y / rect.height) * 100));
-
-            const rotateY = ((gx - 50) / 50) * 6;
-            const rotateX = ((50 - gy) / 50) * 6;
-
-            el.style.setProperty('--gx', `${gx.toFixed(2)}%`);
-            el.style.setProperty('--gy', `${gy.toFixed(2)}%`);
-            el.style.setProperty('--go', '1');
-            el.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-          };
-
-          const onPointerLeave = () => {
-            el.style.setProperty('--go', '0');
-            el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
-          };
-
-          el.addEventListener('pointermove', onPointerMove);
-          el.addEventListener('pointerleave', onPointerLeave);
-        });
-      }
-
-      initTilt();
-      document.addEventListener('astro:after-swap', initTilt);
-    </script>
   </body>
 </html>
