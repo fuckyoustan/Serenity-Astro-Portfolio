@@ -1,14 +1,14 @@
 export const menu = [
     {
         href: '/',
-        label: 'Home',
+        label: 'boot',
     },
     {
         href: '/projects',
-        label: 'Projects',
+        label: 'modules',
     },
     {
         href: '/blog',
-        label: 'Blog',
+        label: 'docs',
     },
-]
+];
