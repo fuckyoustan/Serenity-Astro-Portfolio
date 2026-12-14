@@ -16,7 +16,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,17 +28,49 @@ const {
     <meta property="og:url" content={SITE.website} />
     <meta property="og:image" content={SITE.ogImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/bricolage-grotesque:vf@latest/latin-wght-normal.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/manrope:vf@latest/latin-wght-normal.woff2" crossorigin />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="canonical" href={SITE.website} />
+
+    <!-- Fraunces + Roboto Flex, variable, from the fontsource CDN -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/full.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/full-italic.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/roboto-flex@5/index.css"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/files/fraunces-latin-full-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/roboto-flex@5/files/roboto-flex-latin-wght-normal.woff2"
+      crossorigin
+    />
+
     <title>{title}</title>
     <script is:inline>
-      // The theme the visitor picked survives navigation.
+      // The theme the visitor picked survives navigation; first-time
+      // visitors follow their system preference. Light is the default.
       (function () {
         try {
           var t = localStorage.getItem('stan-theme');
           if (t === 'light' || t === 'dark') {
             document.documentElement.dataset.theme = t;
+          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.dataset.theme = 'dark';
           }
         } catch (e) {}
       })();
@@ -51,5 +83,35 @@ const {
       <slot />
     </main>
     <Footer />
+    <script>
+      // One reveal per section: content rises in with the spring curve.
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-revealed'));
+      } else {
+        document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((group) => {
+          const children = group.querySelectorAll<HTMLElement>('[data-reveal]');
+          children.forEach((child, i) => {
+            child.style.transitionDelay = `${Math.min(i * 70, 280)}ms`;
+          });
+        });
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          // threshold 0: a tall block reveals as soon as its top crosses
+          // the lower margin, instead of waiting for 12% of its height.
+          { threshold: 0, rootMargin: '0px 0px -8% 0px' }
+        );
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
   </body>
 </html>

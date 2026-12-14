@@ -1,110 +1,268 @@
 ---
 import { menu } from '../data/menu';
+import { withBase, normalizePath } from '../lib/utils';
 
-const currentPath = Astro.url.pathname;
+const current = normalizePath(Astro.url.pathname);
+const isActive = (href: string) =>
+  current === href || (href !== '/' && current.startsWith(href));
 ---
 
-<header class="site-nav">
-  <a class="nav-brand wordmark" href="/" aria-label="Stan, home">
-    Stan<span class="dot">.</span>
-  </a>
-  <nav class="nav-links" aria-label="Primary">
-    {menu.map((item) => {
-      const isActive =
-        currentPath === item.href ||
-        (item.href !== '/' && currentPath.startsWith(item.href));
-      return (
-        <a href={item.href} aria-current={isActive ? 'page' : undefined}>
+<header class="app-bar" data-app-bar>
+  <div class="wrap bar-inner">
+    <a class="wordmark brand" href={withBase('/')} aria-label="Stan, home">
+      Stan<span class="dot">.</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      {menu.map((item) => (
+        <a
+          class="nav-link"
+          href={withBase(item.href)}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
           {item.label}
         </a>
-      );
-    })}
+      ))}
+    </nav>
+
+    <div class="bar-actions">
+      <button
+        type="button"
+        class="icon-btn"
+        data-theme-toggle
+        aria-label="Toggle light and dark theme"
+      >
+        <svg
+          class="icon-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4.1" />
+          <path
+            d="M12 3v2.3M12 18.7V21M3 12h2.3M18.7 12H21M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"
+          />
+        </svg>
+        <svg
+          class="icon-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.4 14.2A8.6 8.6 0 1 1 9.8 3.6a7 7 0 0 0 10.6 10.6z" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn menu-btn"
+        data-menu-btn
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open navigation menu"
+      >
+        <svg
+          class="menu-lines"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <line class="line-a" x1="4" y1="9.2" x2="20" y2="9.2" />
+          <line class="line-b" x1="4" y1="14.8" x2="20" y2="14.8" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Primary, mobile">
+    {menu.map((item) => (
+      <a
+        class="menu-link"
+        href={withBase(item.href)}
+        aria-current={isActive(item.href) ? 'page' : undefined}
+      >
+        {item.label}
+      </a>
+    ))}
   </nav>
-  <button type="button" class="theme-toggle" data-theme-toggle>
-    <span class="toggle-dot" aria-hidden="true"></span>
-    <span class="visually-hidden">Toggle light and dark theme</span>
-  </button>
+
+  <div class="wave" aria-hidden="true">
+    <span class="wave-track"></span>
+    <span class="wave-fill" data-wave-fill></span>
+  </div>
 </header>
 
 <style>
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
+  .app-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--md-surface);
+    padding-bottom: 10px;
+    transition: background-color var(--dur-1) var(--ease-standard);
+  }
+  .app-bar.is-scrolled {
+    background: var(--md-surface-container-low);
+  }
+
+  .bar-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 62px;
+  }
+  .brand {
+    font-size: 1.32rem;
+    color: var(--md-on-surface);
+    text-decoration: none;
     white-space: nowrap;
   }
 
-  .site-nav {
-    display: flex;
-    align-items: center;
-    gap: 1.6rem;
-    padding: 1.2rem 5vw;
-    border-bottom: 1px solid var(--rule);
-    flex-wrap: wrap;
-  }
-  .nav-brand {
-    text-decoration: none;
-    font-size: 1.25rem;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
   .nav-links {
-    margin-left: auto;
     display: flex;
-    gap: 1.6rem;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    gap: 0.3rem;
+    margin-left: clamp(0.75rem, 3vw, 2rem);
   }
-  .nav-links a { text-decoration: none; padding: 0.35em 0.2em; }
-  .nav-links a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-  .nav-links a[aria-current='page'] {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-decoration-color: var(--lime-text);
-  }
-  .theme-toggle {
+  .nav-link {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 2.4rem;
-    height: 2.4rem;
-    border-radius: 99px;
-    border: 1px solid var(--ink-faint);
-    background: var(--bg-raised);
-    cursor: pointer;
-    transition: border-color 160ms ease;
+    min-height: 40px;
+    padding: 0 0.95em;
+    border-radius: 999px;
+    color: var(--md-on-surface-variant);
+    font-size: 0.9rem;
+    font-weight: 550;
+    text-decoration: none;
+    transition:
+      background-color var(--dur-1) var(--ease-standard),
+      color var(--dur-1) var(--ease-standard);
   }
-  .theme-toggle:hover { border-color: var(--lime-text); }
-  .toggle-dot {
-    width: 0.62rem;
-    height: 0.62rem;
-    border-radius: 50%;
-    background: var(--lime);
+  .nav-link:hover {
+    background: var(--md-surface-container-high);
+    color: var(--md-on-surface);
+  }
+  .nav-link[aria-current='page'] {
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
   }
 
-  /* small screens: brand and toggle on the first row, links below */
-  @media (max-width: 640px) {
-    .site-nav { flex-wrap: wrap; row-gap: 0.4rem; }
-    .theme-toggle { margin-left: auto; }
-    .nav-links { order: 3; width: 100%; margin-left: 0; }
+  .bar-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+  }
+
+  .mobile-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: var(--gutter);
+    right: var(--gutter);
+    padding: 0.5rem;
+    border-radius: var(--r-xl);
+    background: var(--md-surface-container);
+    box-shadow: var(--elev-2);
+  }
+  .menu-link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 1rem;
+    border-radius: var(--r-md);
+    color: var(--md-on-surface);
+    font-weight: 550;
+    text-decoration: none;
+    transition: background-color var(--dur-1) var(--ease-standard);
+  }
+  .menu-link:hover,
+  .menu-link[aria-current='page'] {
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+  }
+
+  /* the menu button is mobile-only; desktop shows the links */
+  .menu-btn { display: none; }
+
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .menu-btn { display: inline-grid; }
+    .brand { margin-right: auto; }
+    .bar-actions { margin-left: 0; }
   }
 </style>
 
+<style is:global>
+  /* the sun/moon pair swaps with the theme */
+  .icon-moon { display: none; }
+  :root[data-theme='dark'] .icon-sun { display: none; }
+  :root[data-theme='dark'] .icon-moon { display: block; }
+</style>
+
 <script>
-  // Theme toggle: studio dark and paper light, persisted across pages.
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+  // Theme toggle: light and dark from the same M3 roles, persisted.
   const root = document.documentElement;
-  buttons.forEach((btn) => {
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
       root.dataset.theme = next;
       try {
         localStorage.setItem('stan-theme', next);
       } catch {}
     });
+  });
+
+  // The app bar steps to a tonal surface once the page moves, and the
+  // wave under it reports reading progress (user-driven, no loop).
+  const bar = document.querySelector<HTMLElement>('[data-app-bar]');
+  const waveFill = document.querySelector<HTMLElement>('[data-wave-fill]');
+
+  const onScroll = () => {
+    if (bar) bar.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (waveFill) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      waveFill.style.width = `${(progress * 100).toFixed(2)}%`;
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu: a disclosure that closes on Escape, outside click,
+  // and link choice.
+  const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+  const menu = document.getElementById('mobile-menu');
+
+  const closeMenu = () => {
+    menuBtn?.setAttribute('aria-expanded', 'false');
+    menu?.setAttribute('hidden', '');
+  };
+  const openMenu = () => {
+    menuBtn?.setAttribute('aria-expanded', 'true');
+    menu?.removeAttribute('hidden');
+  };
+
+  menuBtn?.addEventListener('click', () => {
+    if (menuBtn.getAttribute('aria-expanded') === 'true') closeMenu();
+    else openMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+  document.addEventListener('click', (e) => {
+    if (!menu || !menuBtn) return;
+    const target = e.target as Node;
+    if (!menu.contains(target) && !menuBtn.contains(target)) closeMenu();
+  });
+  menu?.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', closeMenu);
   });
 </script>
