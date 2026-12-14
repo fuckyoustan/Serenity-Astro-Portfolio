@@ -1,19 +1,20 @@
----
 interface Props {
     title: string;
     description: string;
     date: string;
-    tags: string[];
+    tags?: string[];
     href: string;
+    index?: number;
 }
-const { title, description, date, tags, href } = Astro.props;
+
+const { title, description, date, tags = [], href, index = 0 } = Astro.props;
 ---
 
-<a class="index-row" href={href}>
-    <span class="row-num">{date}</span>
-    <span class="row-body">
-        <span class="row-title">{title}</span>
-        <span class="row-summary">{description}</span>
-        <span class="row-tags">{tags.join(' · ')}</span>
-    </span>
+<a class="post-row reveal" data-reveal-delay={index % 3} href={href}>
+    <h3>{title}</h3>
+    <p class="post-desc md-typescale-body-medium">{description}</p>
+    <p class="post-meta">
+        <time>{date}</time>
+        {tags.length > 0 && <span>{tags.slice(0, 3).join(' · ')}</span>}
+    </p>
 </a>

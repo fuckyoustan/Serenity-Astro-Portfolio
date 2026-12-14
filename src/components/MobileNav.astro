@@ -1,0 +1,56 @@
+---
+import { withBase, normalizePath } from '@/lib/utils';
+
+const current = normalizePath(Astro.url.pathname);
+
+// Bottom navigation items (mobile only): home, work, about, writing, contact.
+const navItems = [
+    { href: '/', label: 'Home', icon: 'home' },
+    { href: '/work', label: 'Work', icon: 'work' },
+    { href: '/about', label: 'About', icon: 'person' },
+    { href: '/writing', label: 'Writing', icon: 'article' },
+    { href: '/contact', label: 'Contact', icon: 'mail' },
+].map((item) => {
+    const href = normalizePath(withBase(item.href));
+    const active =
+        item.href === '/'
+            ? current === '/'
+            : current === href || current.startsWith(`${href}/`);
+    return { ...item, active };
+});
+---
+
+<nav class="bottom-nav" aria-label="Primary">
+    <md-navigation-bar>
+        {
+            navItems.map((item) => (
+                <md-navigation-tab
+                    data-href={withBase(item.href)}
+                    label={item.label}
+                    active={item.active}
+                >
+                    <span class="msr" slot="inactive-icon" aria-hidden="true">
+                        {item.icon}
+                    </span>
+                    <span class="msr msr--fill" slot="active-icon" aria-hidden="true">
+                        {item.icon}
+                    </span>
+                </md-navigation-tab>
+            ))
+        }
+    </md-navigation-bar>
+</nav>
+
+<script>
+    // md-navigation-tab renders buttons, so route on click ourselves.
+    document
+        .querySelectorAll<HTMLElement>('md-navigation-tab[data-href]')
+        .forEach((tab) => {
+            tab.addEventListener('click', () => {
+                const href = tab.getAttribute('data-href');
+                if (href && href !== window.location.pathname) {
+                    window.location.assign(href);
+                }
+            });
+        });
+</script>

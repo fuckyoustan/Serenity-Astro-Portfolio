@@ -1,0 +1,27 @@
+---
+---
+
+<md-fab class="to-top" id="toTop" size="small" aria-label="Back to top">
+    <span class="msr" aria-hidden="true">arrow_upward</span>
+</md-fab>
+
+<script>
+    const fab = document.getElementById('toTop');
+    const update = () => {
+        if (window.scrollY > 480) {
+            fab?.setAttribute('data-visible', '');
+        } else {
+            fab?.removeAttribute('data-visible');
+        }
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    fab?.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 'auto'
+                : 'smooth',
+        });
+    });
+</script>
