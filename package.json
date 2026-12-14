@@ -2,7 +2,7 @@
   "name": "serenity-astro-portfolio",
   "type": "module",
   "version": "3.0.0",
-  "description": "Portfolio of Stan, Android module developer. Astro 5, MDX, hand-written design system.",
+  "description": "Portfolio of Stan, Android module developer. Astro 5, Material 3 Expressive via @material/web, hand-written design system.",
   "license": "MIT",
   "private": true,
   "author": {
@@ -18,12 +18,14 @@
     "start": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "theme": "node scripts/generate-theme.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
     "@astrojs/mdx": "^4.0.2",
     "@astrojs/sitemap": "^3.2.1",
+    "@material/web": "^2.5.0",
     "astro": "^5.0.9",
     "typescript": "^5.6.3"
   }
