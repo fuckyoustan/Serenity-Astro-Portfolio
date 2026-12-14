@@ -1,113 +1,139 @@
-# DESIGN.md - Stan Portfolio, "Editorial Atelier" direction
+# DESIGN.md - Stan Portfolio, "Material 3 Expressive atelier" direction (v4)
 
-Owner: Stan (@fuckyoustan), Android Module Developer. Audience: companies and
-recruiters evaluating a system-level Android engineer. The site must read as a
-formal, quietly luxurious printed document, not as a startup landing page.
+Owner: Stan (@fuckyoustan), Android module developer. Audience: companies and
+recruiters evaluating a system-level Android engineer. Direction supplied by
+the owner: a full redesign in the Material 3 Expressive theme, built under the
+antislop filter.
 
-Reading this as: an executive engineering portfolio for company audiences, in a
-luxury-editorial visual language, dial ENERGY 2 / RHYTHM 3 / MOTION 1.
+Reading this as: an engineering portfolio for company audiences, in a Material 3
+Expressive visual language, dial ENERGY 2 / RHYTHM 3 / MOTION 2.
 
-## Dials (declared, hold from first section to last)
+Why this language fits: Stan tunes Android for a living, and Material 3 is
+Android's own design system. The portfolio speaking the platform's language is
+identity, not decoration. The execution stays editorial: tonal surfaces, hairline
+dividers, expressive type, and one signature shape, never an M3 demo page.
 
-- ENERGY 2: composed confidence. One strong serif voice per screen; no shouting.
-- RHYTHM 3: each section uses a visibly different composition (statement hero,
-  editorial index rows, asymmetric split, definition lists, timeline, dark
-  closing band). No two consecutive sections share the same skeleton.
-- MOTION 1: hover and focus transitions only. No scroll animation, no loops,
-  no parallax. Everything static respects prefers-reduced-motion trivially.
+## Dials (declared, held from first section to last)
 
-## Palette (verified by scripts/contrast_audit.py)
+- ENERGY 2: composed confidence. One strong expanded-width statement per
+  screen; no shouting, no neon.
+- RHYTHM 3: every section uses a visibly different composition (split hero
+  with portrait plate, index rows, tonal note cards, definition lists,
+  timeline rows, one closing band). No two consecutive sections share a
+  skeleton.
+- MOTION 2: hover and focus transitions, app bar tonal elevation on scroll,
+  one signature shape morph on hover, FAB appearing after scroll. No
+  scroll-reveal fades, no count-ups, no idle loops, nothing longer than 5
+  seconds.
 
-Core: ink navy + pearl white (two cores) + electric coral (the one accent).
+## Palette (M3 roles from seed #FF5A4E, generated tokens in m3-tokens.css)
 
-| Token | Value | Role | Verified contrast |
-|---|---|---|---|
-| --ink | #141B2D | text on pearl, dark surfaces | 15.20:1 on pearl |
-| --pearl | #F4F1EA | page ground, text on ink | 15.20:1 on ink |
-| --coral | #FF5A4E | decorative marks on light; accent text on ink; hover fill | 5.57:1 as text on ink; 5.57:1 with ink text on coral fill |
-| --coral-text | #C43A2F | coral-family accent text on pearl | 4.66:1 on pearl (AA) |
-| --ink-muted | #4A5468 | secondary text on pearl | 6.75:1 |
-| --pearl-muted | rgba(244,241,234,.78) | secondary text on ink | 9.64:1 |
-| --hairline | rgba(20,27,45,.16) | rules, borders on light | decorative |
-| --hairline-ink | rgba(244,241,234,.16) | rules on ink | decorative |
-| --pearl-deep | #EAE5DB | quiet fills on pearl (code, table heads) | surface only |
-| --ink-raised | #1D2740 | raised surfaces on ink | surface only |
+The seed is Stan's brand coral. All color is consumed through Material semantic
+roles; no raw hex values in pages.
+
+- surface / onSurface / onSurfaceVariant: the neutral core (warm paper light,
+  warm charcoal dark). Reading is the job of these three.
+- primary / onPrimary: the one accent. Reserved for the primary action, body
+  links, active navigation, and the wordmark's period.
+- tertiaryContainer / onTertiaryContainer: the closing contact band, exactly
+  once per page. It is the same seed's complement family, used for one
+  controlled contrast moment instead of a second accent scattered around.
+- outlineVariant: hairline dividers only. outline: never used as decoration.
 
 Reasons (one line each, R-31):
-- Pearl ground, not white: warm paper tone is the luxury cue; white reads clinical.
-- Ink navy text and dark band: the deepest neutral in the brief carries all body
-  copy, giving the formality of printed ink.
-- Coral reserved for one moment per screen (the tick rule, one number, one
-  underline, one hover state). Coral everywhere stops being an accent.
-- No gradients, no glows, no shadows. Elevation is done with hairlines and the
-  ink band, which is why the page needs none (R-01, R-12, R-13).
 
-## Typography
+- Coral seed, not a new hue: the brand color already exists; regenerating
+  identity would erase it.
+- Tonal containers for hierarchy, no gradients, no glows, no shadows on
+  stationary content: elevation is expressed as surface-container steps
+  (M3 tonal elevation).
+- Tertiary band once per page: one deliberate accent at the key moment; an
+  accent everywhere stops being an accent (R-29 dose).
 
-- Display: Fraunces (variable, served from the Fontsource CDN), weights around
-  500-600, optical sizing on. Reason: a high-contrast old-style serif with soft
-  bracket serifs; reads like engraved print, the luxury register the brief asks
-  for, and it is not an AI-default face (R-06).
-- Body and UI: Instrument Sans (400/500/600 + 400 italic, Fontsource CDN).
-  Reason: an editorial grotesque built for professional publications, crisp at
-  14-17px, neutral without being Inter (R-06).
-- No monospace anywhere in the interface. Formal portfolio, not a terminal (R-06).
+## Typography (the expressive move)
+
+- Brand: Roboto Flex, variable opsz 8-144 / wdth 25-151 / wght 100-1000,
+  loaded from Google Fonts with full axes.
+- Display and headlines set expanded: font-stretch 120-140% with weight
+  600-700. Flexible width is Material 3 Expressive's own typographic
+  mechanism, and for an Android developer it is thematically his voice.
+- Body: Roboto 400. UI labels: Roboto 500. Roboto Mono only inside article
+  code blocks.
+- No uppercase-wide-tracked labels, no monospace interface (R-06).
 
 Scale:
-- Display XL (hero, project titles): Fraunces clamp(2.6rem, 5.2vw, 4.25rem),
-  line-height 1.06, letter-spacing -0.01em, weight 560.
-- H2 (section titles): Fraunces clamp(1.75rem, 3vw, 2.4rem), weight 500.
-- H3: Fraunces 1.3125rem.
-- Body: Instrument Sans 1.0625rem/1.65, color ink.
-- Micro label: Instrument Sans 0.72rem, uppercase, tracking 0.14em,
-  color ink-muted; the section label format is "01 / Selected work".
-- Big numerals: Fraunces, oversized, used once per page at most.
 
-## Layout system
+- Display (home H1): brand 700, clamp(2.6rem, 6vw, 4.35rem), line-height 1.04,
+  letter-spacing -0.01em, font-stretch 140%.
+- Page H1: brand 650, clamp(2.1rem, 4.5vw, 3rem), stretch 130%.
+- H2: brand 600, clamp(1.55rem, 3vw, 2rem), stretch 120%.
+- H3: brand 600, 1.3rem, stretch 112%.
+- Lead: Roboto 400, clamp(1.05rem, 1.6vw, 1.2rem)/1.65.
+- Body: Roboto 400, 1rem/1.7.
+- Label: Roboto 500, 0.8125rem, onSurfaceVariant, sentence case.
 
-- Container: max-width 1180px, side padding 24px (mobile) / 48px.
-- 12-column grid at desktop; sections choose their own spans (asymmetry on
-  purpose: 5/7 splits, 4/8 splits), single column under 720px.
-- Vertical rhythm: sections separated by 88-128px and a hairline rule with the
-  section label sitting on it.
-- Header: static masthead. Wordmark "Stan." in Fraunces; nav in Instrument Sans
-  500. Hairline under the full header. Mobile: menu button opening a panel
-  (closable with Escape, focus returned to the button).
-- Footer: the one ink band per page (identity moment), wordmark, nav, socials
-  as text links, copyright. The dark closing CTA sits above it on some pages.
+## Shape system (M3E, disciplined)
 
-## Component specs
+- Corner scale from M3 tokens: 4 / 8 / 12 / 16 / 28.
+- Signature "plate" silhouette: border-radius 28px 28px 28px 0px, one square
+  tucked corner. Applied to exactly two surfaces: the portrait and the contact
+  band. It is the identity motif, and it morphs to a full 28px squircle on
+  hover, which is the one expressive shape interaction.
+- Buttons: 20px radius (M3 Expressive button shape, deliberately not pill).
+  Cards (writing notes): 16px. Images and code blocks: 12px.
+- Everything else is a rectangle divided by hairlines. Not pill-everything
+  (R-11).
 
-- Link: ink text, coral-text on hover with a 1px underline sweep. Never coral
-  at rest on pearl (fails 4.5:1).
-- Button, primary: ink fill, pearl text, no radius. Hover: coral fill, ink text
-  (5.57:1). Active: coral-deep fill. Focus: 2px coral outline offset 3px.
-- Button, secondary: hairline border, ink text. Hover: ink fill, pearl text.
-- Project index row: number (Instrument Sans, ink-muted), title (Fraunces),
-  summary line, tags as plain text separated by interpuncts, year right-aligned.
-  Hover: title underline in coral; no card, no shadow (editorial index, R-14).
-- Meta table on project pages: definition rows with hairline separators.
-- Images: hairline border, zero radius, aspect-ratio reserved, loading=lazy
-  except never in hero (no hero photo exists; text hero).
-- Code blocks (posts): pearl-deep ground for inline, ink ground for blocks, no
-  rounded window dressing.
+## Layout
 
-## Copy rules (antislop-copywriting, binding)
+- Container 1120px, gutters clamp(20px, 4vw, 48px).
+- Top app bar: wordmark "stan." (brand 800, stretch 150%, coral period), nav,
+  theme icon button. Sticky; tonal elevation (surfaceContainer) and hairline
+  appear on scroll, the M3 top-app-bar behavior.
+- Compact screens: top bar keeps wordmark and toggle; navigation moves to the
+  bottom md-navigation-bar, the M3 pattern for compact top-level destinations.
+- Footer: one quiet hairline row of nav links plus the note. No column grid.
 
-- Formal English, first person where natural. Precise, specific, quiet.
-- No em dash, anywhere (R-02). Commas, colons, parentheses only.
-- No buzzwords (R-16), no invented numbers (R-17), no testimonials (R-18).
-- Only real facts from the repository data: 7 open-source modules, active since
-  2024, the two real roles, the real university, the four real languages.
-- CTAs state their action: "View the seven modules", "Write to Stan",
-  "Read the walkthrough".
+## Components
+
+- Index rows (modules, notes): number in expanded flex type, title, summary,
+  plain-text tags with interpuncts, year, repository icon link. Hairline
+  dividers, hover raises the row to surfaceContainerLow and underlines the
+  title. Dense homogeneous content is a list, not a card per row.
+- Note cards on home (2 latest): surfaceContainerLow, 16px radius, for
+  discrete items.
+- Timeline (about): hairline-separated rows, no rail, no dots.
+- Meta lists: definition rows with hairlines.
+- Arrows: only on the two list-footer "view all" links and the back buttons,
+  where direction is the information (R-08 reason).
+- Social icons: real brand marks drawn as inline SVG (GitHub, Telegram, X,
+  Instagram), never Material Symbols approximations.
+
+## Motion (M3 schemes)
+
+- Utility (hover, focus, row fills): easing-standard, 150ms.
+- Emphasis moments (portrait morph, app bar elevation, FAB): easing-emphasized
+  250-300ms.
+- Everything is interruptible, state-driven, and fully disabled under
+  prefers-reduced-motion.
+
+## Copy rules (binding)
+
+- Quiet formal English, first person where natural. Specific numbers only from
+  the repository data (module count computed from the collection, dates from
+  data files). No em dash anywhere in agent copy (R-02); ranges read
+  "Mar 2024 to present". No buzzwords, no invented stats, no testimonials
+  (R-16, R-17, R-18). CTAs name their action: "See the modules",
+  "Write to Stan", "View on GitHub".
 
 ## Accessibility locks (R-25, R-32, R-39, R-40)
 
-- All text pairs use the verified table above; never coral-on-pearl as text.
-- Keyboard: full tab order, visible 2px coral focus ring, Escape closes the
-  mobile menu, skip-to-content link first.
-- Every control is a real link or button with cursor: pointer and real
-  destination; images carry alt text from the repository's real captions.
-- No render-blocking third-party scripts; fonts served as CSS links from the
-  Fontsource CDN with font-display: swap.
+- All text uses M3 role pairs (generated scheme, AA-safe); the final pairs are
+  re-audited by script before delivery.
+- Keyboard: full tab order, 2px primary focus ring at 3px offset, skip link,
+  visible focus on every control; reduced motion honored globally.
+- Every control is a real link or button with a real destination; images carry
+  alt text; icon-only controls carry aria-labels.
+- Fonts: Google Fonts with font-display: swap, preconnects, no render-blocking
+  third-party script; the home portrait is an eager img with
+  fetchpriority="high" and reserved aspect ratio.

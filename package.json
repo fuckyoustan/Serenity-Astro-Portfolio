@@ -1,8 +1,8 @@
 {
   "name": "serenity-astro-portfolio",
   "type": "module",
-  "version": "3.0.0",
-  "description": "Portfolio of Stan, Android module developer. Astro 5, Material 3 Expressive via @material/web, hand-written design system.",
+  "version": "4.0.0",
+  "description": "Portfolio of Stan, Android module developer. Astro 5, Material 3 Expressive via @material/web and generated M3 tokens, expressive-width typography.",
   "license": "MIT",
   "private": true,
   "author": {
@@ -28,5 +28,8 @@
     "@material/web": "^2.5.0",
     "astro": "^5.0.9",
     "typescript": "^5.6.3"
+  },
+  "devDependencies": {
+    "@material/material-color-utilities": "^0.3.0"
   }
 }
