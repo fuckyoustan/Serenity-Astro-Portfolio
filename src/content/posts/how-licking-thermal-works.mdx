@@ -10,9 +10,9 @@ cover:
 
 import {withBase} from "@/lib/utils";
 
-<a href={withBase('/projects/licking')}>Licking Thermal</a> is my per-app thermal module. Most thermal modules turn throttling off permanently and leave your phone cooking 24/7. This one watches what is on screen, lifts the limits only while a game from your list is in the foreground, and puts every knob back the moment you leave. This post walks through how that actually works, straight from the source on <a href="https://github.com/fuckyoustan/Licking-Thermal" target="_blank" rel="noopener noreferrer">GitHub</a>.
+<a href={withBase('/work/licking')}>Licking Thermal</a> is my per-app thermal module. Most thermal modules turn throttling off permanently and leave your phone cooking 24/7. This one watches what is on screen, lifts the limits only while a game from your list is in the foreground, and puts every knob back the moment you leave. This post walks through how that actually works, straight from the source on <a href="https://github.com/fuckyoustan/Licking-Thermal" target="_blank" rel="noopener noreferrer">GitHub</a>.
 
-If you are not familiar with how a Magisk module is put together, read <a href={withBase('/blog/magisk-module-anatomy/')}>Anatomy of a Magisk module</a> first. The short version: `customize.sh` runs at install, `service.sh` runs at boot in the late_start stage, and everything lives under `/data/adb/modules/LickingT/`.
+If you are not familiar with how a Magisk module is put together, read <a href={withBase('/writing/magisk-module-anatomy/')}>Anatomy of a Magisk module</a> first. The short version: `customize.sh` runs at install, `service.sh` runs at boot in the late_start stage, and everything lives under `/data/adb/modules/LickingT/`.
 
 ## What Android throttling actually looks like
 
