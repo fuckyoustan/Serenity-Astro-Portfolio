@@ -13,91 +13,56 @@ const items = menu.map((item) => {
 });
 ---
 
-<header class="masthead">
-    <div class="container masthead-inner">
-        <a class="wordmark" href={withBase('/')} aria-label="Stan, back to the home page"
-            >Stan<span>.</span></a
+<header class="app-bar">
+    <div class="container app-bar-inner">
+        <a class="brand-chip" href={withBase('/')} aria-label="Stan, back to the home page"
+            >Stan<span class="msr msr--fill" aria-hidden="true">bolt</span></a
         >
-        <nav aria-label="Primary">
-            <ul class="primary-nav">
-                {
-                    items.map((item) => (
-                        <li>
-                            <a
-                                href={withBase(item.href)}
-                                aria-current={item.active ? 'page' : undefined}
-                            >
-                                {item.label}
-                            </a>
-                        </li>
-                    ))
-                }
-            </ul>
+        <nav class="app-nav" aria-label="Primary">
+            {
+                items.map((item) => (
+                    <a
+                        href={withBase(item.href)}
+                        aria-current={item.active ? 'page' : undefined}
+                    >
+                        {item.label}
+                    </a>
+                ))
+            }
         </nav>
-        <button
-            class="menu-btn"
-            id="menuBtn"
-            type="button"
-            aria-expanded="false"
-            aria-controls="menuPanel"
-            aria-label="Open menu"
-        >
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </button>
-    </div>
-    <div class="menu-panel" id="menuPanel">
-        <div class="container">
-            <ul>
-                {
-                    items.map((item) => (
-                        <li>
-                            <a
-                                href={withBase(item.href)}
-                                aria-current={item.active ? 'page' : undefined}
-                            >
-                                {item.label}
-                            </a>
-                        </li>
-                    ))
-                }
-            </ul>
+        <div class="app-bar-actions">
+            <md-icon-button id="themeToggle" aria-label="Toggle color theme">
+                <span class="msr" id="themeIcon" aria-hidden="true">dark_mode</span>
+            </md-icon-button>
         </div>
     </div>
 </header>
 
 <script>
-    const btn = document.getElementById('menuBtn');
-    const panel = document.getElementById('menuPanel');
+    // Theme toggle: flips the resolved scheme, persists the choice, and
+    // keeps the browser UI color (theme-color) in sync.
+    const root = document.documentElement;
+    const icon = document.getElementById('themeIcon');
+    const metas = document.querySelectorAll('meta[name="theme-color"]');
 
-    if (btn && panel) {
-        const setOpen = (open: boolean) => {
-            btn.setAttribute('aria-expanded', String(open));
-            btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-            if (open) {
-                panel.setAttribute('data-open', '');
-            } else {
-                panel.removeAttribute('data-open');
-            }
-        };
+    const apply = (theme: string) => {
+        root.setAttribute('data-theme', theme);
+        if (icon) {
+            icon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+        }
+        const surface = theme === 'dark' ? '#201a19' : '#fffbff';
+        metas.forEach((m) => m.setAttribute('content', surface));
+    };
 
-        btn.addEventListener('click', () => {
-            setOpen(btn.getAttribute('aria-expanded') !== 'true');
-        });
+    apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
 
-        document.addEventListener('keydown', (event) => {
-            if (
-                event.key === 'Escape' &&
-                btn.getAttribute('aria-expanded') === 'true'
-            ) {
-                setOpen(false);
-                btn.focus();
-            }
-        });
-
-        panel.querySelectorAll('a').forEach((link) => {
-            link.addEventListener('click', () => setOpen(false));
-        });
-    }
+    document.getElementById('themeToggle')?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        apply(next);
+        try {
+            localStorage.setItem('theme', next);
+        } catch {
+            /* storage unavailable; the session choice still applies */
+        }
+    });
 </script>

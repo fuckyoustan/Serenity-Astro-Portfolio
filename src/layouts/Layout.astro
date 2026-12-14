@@ -1,8 +1,11 @@
 ---
+import '../styles/m3-tokens.css';
 import '../styles/globals.css';
 
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import MobileNav from '@/components/MobileNav.astro';
+import BackToTop from '@/components/BackToTop.astro';
 import { SITE } from '@/config';
 import { withBase } from '@/lib/utils';
 
@@ -17,7 +20,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,25 +29,117 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
         <link rel="canonical" href={canonical} />
         <link rel="icon" type="image/png" href={withBase(SITE.favicon)} />
         <meta name="generator" content={Astro.generator} />
-        <meta name="theme-color" content="#F4F1EA" />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/index.css" />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/400.css" />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/400-italic.css" />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/500.css" />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/600.css" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffbff" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#201a19" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <!-- Material 3 typefaces: Roboto Flex (brand, variable width axis)
+             and Roboto (plain), plus Material Symbols Rounded for icons. -->
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
+        />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
+        />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={SITE.title} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical} />
         <meta property="og:image" content={withBase(SITE.ogImage)} />
+        <!-- Resolve the theme before first paint: stored choice wins,
+             otherwise dark unless the system prefers light. -->
+        <script is:inline>
+            (function () {
+                var stored = null;
+                try {
+                    stored = localStorage.getItem('theme');
+                } catch (e) {}
+                var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+                document.documentElement.setAttribute(
+                    'data-theme',
+                    stored === 'light' || stored === 'dark' ? stored : prefersLight ? 'light' : 'dark'
+                );
+            })();
+        </script>
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
+        <script>
+            // Registers the @material/web custom elements in the browser.
+            // (Frontmatter imports are server-side only in Astro.)
+            import '@/lib/md';
+        </script>
         <Header />
         <main id="main" tabindex="-1">
             <slot />
         </main>
         <Footer />
+        <MobileNav />
+        <BackToTop />
+        <script>
+            // Scroll reveal + stat count-up, both disabled under reduced motion.
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            const reveals = document.querySelectorAll<HTMLElement>('.reveal');
+            if (reduced || !('IntersectionObserver' in window)) {
+                reveals.forEach((el) => el.classList.add('is-visible'));
+            } else {
+                const io = new IntersectionObserver(
+                    (entries) => {
+                        for (const entry of entries) {
+                            if (!entry.isIntersecting) continue;
+                            const el = entry.target as HTMLElement;
+                            const delay = Number(el.dataset.revealDelay ?? 0) * 70;
+                            window.setTimeout(() => el.classList.add('is-visible'), delay);
+                            io.unobserve(el);
+                        }
+                    },
+                    { rootMargin: '0px 0px -10% 0px', threshold: 0.05 }
+                );
+                reveals.forEach((el) => io.observe(el));
+            }
+
+            const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+            if (counters.length > 0) {
+                const finish = (el: HTMLElement) => {
+                    el.textContent = el.dataset.count + (el.dataset.suffix ?? '');
+                };
+                if (reduced || !('IntersectionObserver' in window)) {
+                    counters.forEach(finish);
+                } else {
+                    const co = new IntersectionObserver(
+                        (entries) => {
+                            for (const entry of entries) {
+                                if (!entry.isIntersecting) continue;
+                                const el = entry.target as HTMLElement;
+                                co.unobserve(el);
+                                const target = Number(el.dataset.count ?? '0');
+                                const suffix = el.dataset.suffix ?? '';
+                                if (target === 0) {
+                                    finish(el);
+                                    continue;
+                                }
+                                const duration = 900;
+                                const start = performance.now();
+                                const step = (now: number) => {
+                                    const t = Math.min((now - start) / duration, 1);
+                                    // ease-out emphasized for the count-up
+                                    const eased = 1 - Math.pow(1 - t, 3);
+                                    el.textContent = String(Math.round(target * eased)) + suffix;
+                                    if (t < 1) window.requestAnimationFrame(step);
+                                    else finish(el);
+                                };
+                                window.requestAnimationFrame(step);
+                            }
+                        },
+                        { threshold: 0.4 }
+                    );
+                    counters.forEach((el) => co.observe(el));
+                }
+            }
+        </script>
     </body>
 </html>

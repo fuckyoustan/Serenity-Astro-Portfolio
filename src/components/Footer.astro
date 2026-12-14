@@ -1,47 +1,21 @@
 ---
-import { SITE, SOCIALS } from '@/config';
 import { menu } from '@/data/menu';
+import { ME, SITE } from '@/config';
 import { withBase } from '@/lib/utils';
-
-const year = new Date().getFullYear();
-const socials = SOCIALS.filter((s) => s.show);
 ---
 
-<footer class="footer on-ink">
+<footer class="site-footer">
     <div class="container footer-inner">
-        <div class="footer-top">
-            <a class="wordmark" href={withBase('/')} aria-label="Stan, back to the home page"
-                >Stan<span>.</span></a
-            >
-            <nav aria-label="Footer">
-                <ul class="footer-nav">
-                    {
-                        menu.map((item) => (
-                            <li>
-                                <a href={withBase(item.href)}>{item.label}</a>
-                            </li>
-                        ))
-                    }
-                </ul>
-            </nav>
-            <div class="footer-socials">
-                {
-                    socials.map((social) => (
-                        <a href={social.url} target="_blank" rel="noopener noreferrer">
-                            {social.name}
-                        </a>
-                    ))
-                }
-            </div>
-        </div>
-        <div class="footer-base">
-            <p>© {year} Stan. All rights reserved.</p>
-            <p>
-                Built with Astro, deployed from
-                <a href={SITE.repository} target="_blank" rel="noopener noreferrer"
-                    >the repository</a
-                >.
-            </p>
-        </div>
+        <nav class="footer-nav" aria-label="Footer">
+            {
+                menu.map((item) => (
+                    <a href={withBase(item.href)}>{item.label}</a>
+                ))
+            }
+            <a href={SITE.repository} target="_blank" rel="noopener noreferrer">Source</a>
+        </nav>
+        <p class="footer-note">
+            © {new Date().getFullYear()} {ME.name} · Built with Astro and Material 3
+        </p>
     </div>
 </footer>
