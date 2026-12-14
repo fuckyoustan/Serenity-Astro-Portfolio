@@ -1,14 +1,24 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import BackToTop from '../../components/BackToTop.astro';
+import ModuleCard from '../../components/ModuleCard.astro';
 import { getCollection } from 'astro:content';
-import { withBase } from '@/lib/utils';
 
 const allProjects = (await getCollection('projects')).sort(
   (a, b) => b.data.startDate.getTime() - a.data.startDate.getTime()
 );
 
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
+// Filter labels mirror the real subsystems of the shipped modules.
+const subsystemOf: Record<string, string> = {
+  render: 'Rendering',
+  licking: 'Thermal',
+  pingpimp: 'Network',
+  lmk: 'Memory',
+  anu: 'Rendering',
+  dipslip: 'Power',
+  destroy: 'Thermal',
+};
+const subsystems = ['Rendering', 'Thermal', 'Network', 'Memory', 'Power'];
 ---
 
 <Layout
@@ -16,36 +26,97 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
   description="Every Magisk and KernelSU module I maintain, with release notes and installation guides."
 >
   <section class="section" aria-label="Module list">
-    <h1 class="page-title">All modules, one place.</h1>
-    <p class="page-sub">
-      Every module is open source; each page documents what it does and how to install it.
-    </p>
+    <div class="wrap">
+      <h1 class="page-title" data-reveal>Every module, one place.</h1>
+      <p class="page-sub" data-reveal>
+        Seven shipped modules. Each is open source, and each page documents what it does and how
+        to install it.
+      </p>
 
-    <ol>
-      {allProjects.map((p, i) => (
-        <li>
-          <a class="index-row" href={withBase(`/projects/${p.id}`)}>
-            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <span class="name">{p.id}</span>
-            <span class="date">{fmt(p.data.endDate ?? p.data.startDate)}</span>
-            <span class="desc">{p.data.title}</span>
-          </a>
-        </li>
-      ))}
-    </ol>
+      <div
+        class="filter-row"
+        role="group"
+        aria-label="Filter modules by subsystem"
+        data-reveal
+      >
+        <button
+          type="button"
+          class="chip chip-filter"
+          data-filter="all"
+          aria-pressed="true"
+        >
+          All
+        </button>
+        {subsystems.map((s) => (
+          <button
+            type="button"
+            class="chip chip-filter"
+            data-filter={s}
+            aria-pressed="false"
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+
+      <div class="module-grid" data-reveal>
+        {allProjects.map((p) => (
+          <ModuleCard project={p} subsystem={subsystemOf[p.id] ?? 'System'} />
+        ))}
+      </div>
+
+      <p class="grid-empty" data-grid-empty hidden>
+        Nothing in this subsystem yet.
+      </p>
+    </div>
   </section>
 
   <BackToTop />
 </Layout>
 
 <style>
-  .page-title {
-    font-size: clamp(1.9rem, 4vw, 3rem);
-    margin: 0.9rem 0 1rem;
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.4rem;
   }
-  .page-sub {
-    color: var(--ink-dim);
-    max-width: 56ch;
-    margin-bottom: 2.6rem;
+  .filter-row .chip-filter {
+    min-height: 44px;
+    padding: 0 1.15em;
+  }
+  .module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.4rem 1.25rem;
+  }
+  .grid-empty {
+    color: var(--md-on-surface-variant);
+    margin-top: 1.5rem;
   }
 </style>
+
+<script>
+  // Filter chips toggle module visibility; every chip has real results.
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-subsystem]');
+  const empty = document.querySelector<HTMLElement>('[data-grid-empty]');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      let shown = 0;
+      cards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.subsystem === filter;
+        if (match) {
+          shown += 1;
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+      if (empty) empty.hidden = shown !== 0;
+    });
+  });
+</script>

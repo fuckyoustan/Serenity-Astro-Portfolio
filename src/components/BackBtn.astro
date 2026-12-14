@@ -1,34 +1,20 @@
 ---
+
 ---
 
 <button
   type="button"
   onclick="history.back()"
-  class="back-btn"
+  class="btn btn-tonal back-btn"
   aria-label="Go back to the previous page"
 >
-  <span aria-hidden="true">←</span> back
+  <span aria-hidden="true">←</span> Back
 </button>
 
 <style>
   .back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5ch;
-    padding: 0.55em 1.3em;
-    margin: 0 0 2.2rem;
-    border: 1px solid var(--ink-faint);
-    border-radius: 99px;
-    background: none;
-    color: var(--ink-dim);
-    font-family: inherit;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: color 160ms ease, border-color 160ms ease;
+    min-height: 44px;
+    margin: 0 0 2.4rem;
+    font-size: 0.9rem;
   }
-  .back-btn:hover,
-  .back-btn:focus-visible { color: var(--lime-text); border-color: var(--lime-text); }
 </style>

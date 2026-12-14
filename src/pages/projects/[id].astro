@@ -18,6 +18,14 @@ const { post } = Astro.props;
 const { title, summary, tags, cover, url, website, startDate, endDate } = post.data;
 const { Content } = await render(post);
 
+// Neighbors in the catalog, newest first.
+const all = (await getCollection('projects')).sort(
+  (a, b) => b.data.startDate.getTime() - a.data.startDate.getTime()
+);
+const idx = all.findIndex((p) => p.id === post.id);
+const newer = idx > 0 ? all[idx - 1] : undefined;
+const older = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : undefined;
+
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
@@ -25,26 +33,30 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
   <article class="case">
     <BackBtn />
 
-    <header class="case-head">
+    <header class="case-head" data-reveal>
       <h1 class="case-title">{title}</h1>
+      <p class="case-summary">{summary}</p>
+
+      <div class="case-actions">
+        <a class="btn btn-filled" href={url} target="_blank" rel="noopener">
+          View source on GitHub <span aria-hidden="true">↗</span>
+        </a>
+        {website && (
+          <a class="btn btn-tonal" href={website} target="_blank" rel="noopener">
+            Module website <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
 
       <dl class="case-meta">
         <div><dt>Author</dt><dd>Stan (@fuckyoustan)</dd></div>
         <div><dt>Since</dt><dd>{fmt(startDate)}</dd></div>
         {endDate && <div><dt>Updated</dt><dd>{fmt(endDate)}</dd></div>}
-        <div><dt>Source</dt><dd><a href={url} target="_blank" rel="noopener">github.com/fuckyoustan <span aria-hidden="true">↗</span></a></dd></div>
+        <div><dt>Tags</dt><dd>{tags.join(', ')}</dd></div>
       </dl>
-
-      <p class="case-summary">{summary}</p>
-
-      <ul class="tag-row" aria-label="Module tags">
-        {tags.map((t) => (
-          <li>{t}</li>
-        ))}
-      </ul>
     </header>
 
-    <figure class="case-cover">
+    <figure class="case-cover" data-reveal>
       <Image
         src={cover}
         alt={`Main image for ${title}`}
@@ -53,16 +65,24 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
       />
     </figure>
 
-    {website && (
-      <p class="case-links">
-        <a class="ghost-link" href={website} target="_blank" rel="noopener">Module website <span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="ghost-link" href={url} target="_blank" rel="noopener">Source on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-      </p>
-    )}
-
-    <div class="prose case-body">
+    <div class="prose case-body" data-reveal>
       <Content />
     </div>
+
+    <nav class="case-nav" aria-label="More modules" data-reveal>
+      {older && (
+        <a class="case-nav-link" href={withBase(`/projects/${older.id}`)}>
+          <span class="nav-k">Older</span>
+          <span class="nav-t">{older.data.title}</span>
+        </a>
+      )}
+      {newer && (
+        <a class="case-nav-link nav-right" href={withBase(`/projects/${newer.id}`)}>
+          <span class="nav-k">Newer</span>
+          <span class="nav-t">{newer.data.title}</span>
+        </a>
+      )}
+    </nav>
 
     <BackToTop />
   </article>
@@ -71,112 +91,88 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
 <style>
   .case {
     max-width: 880px;
-    margin: 0 auto;
-    padding: 4.5rem 5vw 6rem;
+    margin-inline: auto;
+    padding-block: clamp(2.75rem, 7vh, 4rem) 5.5rem;
+    padding-inline: var(--gutter);
   }
   .case-title {
-    font-size: clamp(2rem, 5vw, 3.4rem);
-    margin: 0 0 1.8rem;
+    font-size: clamp(2.1rem, 5vw, 3.3rem);
     letter-spacing: -0.02em;
+    margin-bottom: 1.1rem;
+    max-width: 22ch;
   }
-
+  .case-summary {
+    color: var(--md-on-surface-variant);
+    font-size: 1.18rem;
+    line-height: 1.62;
+    max-width: 60ch;
+    margin-bottom: 1.9rem;
+  }
+  .case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.1rem;
+    margin-bottom: 2.2rem;
+  }
   .case-meta {
     display: grid;
     gap: 0.55rem;
-    margin: 0 0 2rem;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    padding: 1.1rem 0.4rem;
+    padding: 1.2rem 1.35rem;
+    background: var(--md-surface-container-low);
+    border-radius: var(--r-lg);
+    margin-bottom: 2.6rem;
     font-size: 0.95rem;
   }
-  .case-meta div { display: flex; gap: 1.4ch; }
+  .case-meta div { display: flex; flex-wrap: wrap; gap: 0 1.5ch; }
   .case-meta dt {
-    color: var(--ink-dim);
-    min-width: 7ch;
-    font-weight: 700;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    color: var(--md-on-surface-variant);
+    font-weight: 550;
+    font-size: 0.82rem;
+    min-width: 6.5ch;
+    padding-top: 0.1rem;
   }
   .case-meta dd { margin: 0; }
-  .case-meta a { color: var(--lime-text); }
-
-  .case-summary {
-    font-size: 1.2rem;
-    line-height: 1.55;
-    max-width: 62ch;
-    margin-bottom: 1.6rem;
-  }
-
-  .tag-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.4rem;
-    margin: 0 0 2.6rem;
-    font-size: 0.85rem;
-    color: var(--ink-dim);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-  }
-  .tag-row li { display: inline-flex; align-items: center; }
-  .tag-row li::before {
-    content: '';
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--lime-text);
-    margin-right: 0.55em;
-  }
-
   .case-cover {
-    margin: 0 0 2.6rem;
-    border: 1px solid var(--rule);
-    border-radius: 14px;
+    margin-bottom: 2.8rem;
+    border-radius: var(--r-2xl);
     overflow: hidden;
+    background: var(--md-surface-container-highest);
   }
   .case-cover img { width: 100%; height: auto; }
-
-  .case-links {
+  .case-nav {
     display: flex;
-    flex-wrap: wrap;
+    justify-content: space-between;
     gap: 1rem 2rem;
-    margin: 0 0 2.6rem;
+    margin-top: 3rem;
+    padding-top: 1.7rem;
+    border-top: 1px solid var(--md-outline-variant);
   }
+  .case-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-width: 46%;
+    text-decoration: none;
+  }
+  .nav-k {
+    color: var(--md-on-surface-variant);
+    font-size: 0.8rem;
+    font-weight: 550;
+  }
+  .nav-t {
+    font-family: var(--font-display);
+    font-weight: 560;
+    font-optical-sizing: auto;
+    font-size: 1.04rem;
+    line-height: 1.3;
+    transition: color var(--dur-1) var(--ease-standard);
+  }
+  .case-nav-link:hover .nav-t { color: var(--md-primary); }
+  .nav-right { align-items: flex-end; text-align: right; }
 
-  .case-body {
-    font-size: 1.05rem;
-    line-height: 1.75;
-    max-width: 70ch;
-  }
-  .case-body h2 { font-size: 1.5rem; margin: 2.6rem 0 1rem; }
-  .case-body h3 { font-size: 1.2rem; margin: 2rem 0 0.8rem; }
-  .case-body p { margin: 0 0 1.1rem; }
-  .case-body ul,
-  .case-body ol { margin: 0 0 1.2rem 1.4rem; list-style: revert; }
-  .case-body code {
-    font-family: ui-monospace, 'SFMono-Regular', monospace;
-    font-size: 0.92em;
-    background: var(--bg-raised);
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    padding: 0.08em 0.4em;
-  }
-  .case-body pre {
-    background: var(--bg-raised);
-    border: 1px solid var(--rule);
-    border-radius: 10px;
-    padding: 1.1rem 1.2rem;
-    overflow-x: auto;
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-  .case-body pre code { background: none; border: 0; padding: 0; }
-  .case-body a { color: var(--lime-text); }
-  .case-body img { border-radius: 10px; margin: 1.2rem 0; }
-  .case-body blockquote {
-    border-left: 3px solid var(--lime-text);
-    padding-left: 1rem;
-    color: var(--ink-dim);
-    margin: 0 0 1.2rem;
+  @media (max-width: 600px) {
+    .case-nav { flex-direction: column; }
+    .case-nav-link { max-width: 100%; }
+    .nav-right { align-items: flex-start; text-align: left; }
   }
 </style>
