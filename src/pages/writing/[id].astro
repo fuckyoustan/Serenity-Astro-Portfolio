@@ -30,24 +30,27 @@ interface Props {
 
 const { post, older, newer } = Astro.props;
 const { Content } = await render(post);
-const { title, description, publishDate, tags, cover } = post.data;
+const { title, description, publishDate, updateDate, tags, cover } = post.data;
 const coverAlt = cover.alt ?? title;
 ---
 
 <Layout title={title} description={description}>
     <div class="container">
         <div class="page-head">
-            <p style="margin-bottom: 1.75rem">
-                <a class="u-link" href={withBase('/writing')}>All writing</a>
-            </p>
+            <div class="hero-cta" style="margin-top: 0">
+                <md-text-button href={withBase('/writing')} has-icon>
+                    <span class="msr" slot="icon" aria-hidden="true">arrow_back</span>
+                    All writing
+                </md-text-button>
+            </div>
             <p class="label">
                 Note · {formatDatetime(publishDate)} · {tags.join(' · ')}
             </p>
             <h1>{title}</h1>
-            <p class="page-note lead">{description}</p>
+            <p class="page-note">{description}</p>
         </div>
 
-        <figure class="figure">
+        <figure class="figure reveal">
             <img
                 src={cover.src.src}
                 alt={coverAlt}
@@ -58,11 +61,19 @@ const coverAlt = cover.alt ?? title;
             />
         </figure>
 
-        <article class="prose" style="margin-top: 3rem">
+        {
+            updateDate && (
+                <p class="post-meta" style="margin-top: 1.5rem">
+                    <span>Updated {formatDatetime(updateDate)}</span>
+                </p>
+            )
+        }
+
+        <article class="prose">
             <Content />
         </article>
 
-        <nav class="pager" style="margin-top: 4rem" aria-label="Note navigation">
+        <nav class="pager" aria-label="Note navigation">
             <a href={withBase(`/writing/${older.id}`)}>
                 <span class="pager-label">Previous note</span>
                 <span class="pager-title">{older.data.title}</span>
