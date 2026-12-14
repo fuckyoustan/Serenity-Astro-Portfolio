@@ -4,10 +4,9 @@ import Layout from '@/layouts/Layout.astro';
 import PostRow from '@/components/PostRow.astro';
 import { withBase, formatDatetime } from '@/lib/utils';
 
-const posts = (await getCollection('posts'))
-    .sort(
-        (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
-    );
+const posts = (await getCollection('posts')).sort(
+    (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
 ---
 
 <Layout title="Writing">
@@ -16,16 +15,15 @@ const posts = (await getCollection('posts'))
             <p class="label">Writing</p>
             <h1>Engineering notes</h1>
             <p class="page-note">
-                How the modules work, written close to the source code: boot
-                scripts, daemon loops, kernel knobs, and the trade-offs each
-                one carries.
+                Walkthroughs written close to the source code, from boot scripts
+                to daemon loops.
             </p>
         </div>
-
         <div class="index">
             {
-                posts.map((post) => (
+                posts.map((post, i) => (
                     <PostRow
+                        index={i}
                         title={post.data.title}
                         description={post.data.description}
                         date={formatDatetime(post.data.publishDate)}
@@ -34,24 +32,6 @@ const posts = (await getCollection('posts'))
                     />
                 ))
             }
-        </div>
-    </div>
-
-    <div class="band on-ink">
-        <div class="container band-inner">
-            <div>
-                <h2>Read the notes, then read the source<span class="dot">.</span></h2>
-                <p>
-                    Every walkthrough on this page links to a public
-                    repository. The writing explains the reasoning; the code
-                    is the evidence.
-                </p>
-            </div>
-            <div class="band-cta">
-                <a class="btn btn-primary" href={withBase('/work')}
-                    >View the modules</a
-                >
-            </div>
         </div>
     </div>
 </Layout>
