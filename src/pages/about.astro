@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import SectionHead from '@/components/SectionHead.astro';
 import { ME, SITE, SOCIALS } from '@/config';
 import workExperience from '@/data/Jobs';
 import education from '@/data/education';
@@ -11,16 +12,23 @@ import profileImg from '@/assets/pp2.png';
 
 const socials = SOCIALS.filter((s) => s.show);
 const visibleLanguages = languages.filter((l) => l.show);
-const github =
-    socials.find((s) => s.name === 'GitHub')?.url ?? SITE.repository;
+const github = socials.find((s) => s.name === 'GitHub')?.url ?? SITE.repository;
+
+const SKILL_ICONS: Record<string, string> = {
+    bash: 'terminal',
+    kotlin: 'code',
+    c: 'memory',
+    rust: 'build',
+    astro: 'rocket_launch',
+    html: 'web',
+    css: 'palette',
+    javascript: 'bolt',
+};
 
 function formatRange(start: string, end?: string): string {
     const fmt = (value: string) =>
-        new Date(value).toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'short',
-        });
-    return `${fmt(start)} to ${end ? fmt(end) : 'present'}`;
+        new Date(value).toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+    return `${fmt(start)} — ${end ? fmt(end) : 'present'}`;
 }
 ---
 
@@ -30,14 +38,14 @@ function formatRange(start: string, end?: string): string {
             <p class="label">Profile</p>
             <h1>A developer who works below the interface</h1>
             <p class="page-note">
-                Self-taught, a university student, based in Indonesia, and
-                working in the open.
+                Self-taught, a university student, based in Indonesia, and working
+                in the open.
             </p>
         </div>
 
-        <div class="split" style="margin-top: 1rem">
+        <div class="split">
             <div class="split-aside">
-                <div class="portrait">
+                <div class="portrait reveal">
                     <img
                         src={profileImg.src}
                         alt="Portrait of Stan"
@@ -47,7 +55,7 @@ function formatRange(start: string, end?: string): string {
                         decoding="async"
                     />
                 </div>
-                <dl class="meta-list" style="margin-top: 2rem">
+                <dl class="meta-list">
                     <div class="meta-row">
                         <dt>Name</dt>
                         <dd>{ME.name}</dd>
@@ -63,49 +71,33 @@ function formatRange(start: string, end?: string): string {
                     <div class="meta-row">
                         <dt>Email</dt>
                         <dd>
-                            <a class="u-link" href={`mailto:${ME.email}`}
-                                >{ME.email}</a
-                            >
+                            <a class="u-link" href={`mailto:${ME.email}`}>{ME.email}</a>
                         </dd>
                     </div>
                 </dl>
             </div>
 
             <div>
-                <div class="section-head">
-                    <p class="label">01 / Biography</p>
-                    <h2>The practice so far</h2>
-                </div>
-                <div class="prose">
+                <SectionHead label="01 / Biography" title="The practice so far" />
+                <div class="prose reveal">
                     <p>{ME.aboutMe}</p>
                     <p>
-                        Alongside development, I study Islamic religious
-                        education at Nahdlatul Ulama Islamic University in
-                        Jepara, and I have carried both studies in parallel
-                        since 2021. The university work continues; the modules
-                        ship as they become ready.
+                        Alongside development, I study Islamic religious education at
+                        Nahdlatul Ulama Islamic University in Jepara, and I have carried
+                        both studies in parallel since 2021. The university work
+                        continues; the modules ship as they become ready.
                     </p>
                 </div>
 
-                <div class="section-head" style="margin-top: 4.5rem">
-                    <p class="label">02 / Timeline</p>
-                    <h2>Experience</h2>
-                </div>
-                <ul class="timeline">
+                <SectionHead label="02 / Timeline" title="Experience" />
+                <ul class="timeline reveal">
                     {
                         workExperience.map((job) => (
-                            <li class="entry">
-                                <p class="when">
-                                    {formatRange(
-                                        job.startDate,
-                                        job.endDate
-                                    )}
-                                </p>
+                            <li class="timeline-entry">
+                                <p class="timeline-when">{formatRange(job.startDate, job.endDate)}</p>
                                 <div>
                                     <h3>{job.title}</h3>
-                                    <p class="org">
-                                        {job.company} · {job.location}
-                                    </p>
+                                    <p class="org">{job.company} · {job.location}</p>
                                     <p>{job.description}</p>
                                     <ul>
                                         {job.goals.map((goal) => (
@@ -118,24 +110,15 @@ function formatRange(start: string, end?: string): string {
                     }
                 </ul>
 
-                <div class="section-head" style="margin-top: 4.5rem">
-                    <p class="label">03 / Formal study</p>
-                    <h2>Education</h2>
-                </div>
-                <ul class="timeline">
+                <SectionHead label="03 / Formal study" title="Education" />
+                <ul class="timeline reveal">
                     {
                         education.map((ed) => (
-                            <li class="entry">
-                                <p class="when">
-                                    {formatRange(
-                                        ed.startDate
-                                    )}
-                                </p>
+                            <li class="timeline-entry">
+                                <p class="timeline-when">{formatRange(ed.startDate)}</p>
                                 <div>
                                     <h3>{ed.title}</h3>
-                                    <p class="org">
-                                        {ed.school} · {ed.location}
-                                    </p>
+                                    <p class="org">{ed.school} · {ed.location}</p>
                                     <p>{ed.description}</p>
                                 </div>
                             </li>
@@ -143,63 +126,49 @@ function formatRange(start: string, end?: string): string {
                     }
                 </ul>
 
-                <div class="section-head" style="margin-top: 4.5rem">
-                    <p class="label">04 / Languages</p>
-                    <h2>Working languages</h2>
-                </div>
-                <dl class="deflist">
+                <SectionHead label="04 / Languages" title="Working languages" />
+                <dl class="deflist reveal">
                     {
                         visibleLanguages.map((lang) => (
                             <div class="def-row">
                                 <dt>{lang.name}</dt>
-                                <dd>
-                                    {lang.level}, {lang.description.toLowerCase()}
-                                </dd>
+                                <dd>{lang.level}, {lang.description.toLowerCase()}</dd>
                             </div>
                         ))
                     }
                 </dl>
 
-                <div class="section-head" style="margin-top: 4.5rem">
-                    <p class="label">05 / Toolset</p>
-                    <h2>What I write</h2>
-                </div>
-                <dl class="deflist">
+                <SectionHead label="05 / Toolset" title="What I write" />
+                <div class="skill-grid reveal">
                     {
                         hardSkills.map((skill) => (
-                            <div class="def-row">
-                                <dt>{skill.name}</dt>
-                                <dd>{skill.description}</dd>
+                            <div class="skill">
+                                <span class="skill-icon" aria-hidden="true">
+                                    <span class="msr msr--fill">{SKILL_ICONS[skill.icon] ?? 'code'}</span>
+                                </span>
+                                <div>
+                                    <h3>{skill.name}</h3>
+                                    <p>{skill.description}</p>
+                                </div>
                             </div>
                         ))
                     }
-                </dl>
-
-                <div class="section-head" style="margin-top: 4.5rem">
-                    <p class="label">06 / Approach</p>
-                    <h2>How the work goes</h2>
                 </div>
-                <div class="prose">
+
+                <SectionHead label="06 / Approach" title="How the work goes" />
+                <div class="prose reveal">
                     <p>
                         {
                             softSkills
                                 .map((skill) => skill.name.toLowerCase())
                                 .join(', ')
-                        }
-                        : the working habits that hold the technical stack
-                        together.
+                        }: the working habits that hold the technical stack together.
                     </p>
                     <p>
                         Find the repositories on
-                        <a
-                            class="u-link"
-                            href={github}
-                            target="_blank"
-                            rel="noopener noreferrer">GitHub</a
-                        >, or
-                        <a class="u-link" href={withBase('/contact')}
-                            >write to me directly</a
-                        >.
+                        <a class="u-link" href={github} target="_blank" rel="noopener noreferrer">GitHub</a>,
+                        or
+                        <a class="u-link" href={withBase('/contact')}>write to me directly</a>.
                     </p>
                 </div>
             </div>
