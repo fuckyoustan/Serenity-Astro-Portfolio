@@ -11,67 +11,58 @@ const socials = SOCIALS.filter((s) => s.show);
             <p class="label">Contact</p>
             <h1>Write to Stan</h1>
             <p class="page-note">
-                Companies, ROM teams, and developers can reach me directly.
-                The fastest route is email.
+                Companies, ROM teams, and developers can reach me directly. The
+                fastest route is email.
             </p>
+            <div class="hero-cta">
+                <md-filled-button href={`mailto:${ME.email}`} has-icon>
+                    <span class="msr" slot="icon" aria-hidden="true">send</span>
+                    {ME.email}
+                </md-filled-button>
+            </div>
         </div>
 
-        <div class="section" style="padding-block: 0">
+        <dl class="meta-list">
+            <div class="meta-row">
+                <dt>Email</dt>
+                <dd>
+                    <a class="u-link" href={`mailto:${ME.email}`}>{ME.email}</a>
+                </dd>
+            </div>
+            <div class="meta-row">
+                <dt>Base</dt>
+                <dd>Indonesia</dd>
+            </div>
+            {
+                socials.map((social) => (
+                    <div class="meta-row">
+                        <dt>{social.name}</dt>
+                        <dd>
+                            <a class="u-link" href={social.url} target="_blank" rel="noopener noreferrer">
+                                {social.name} profile
+                            </a>
+                        </dd>
+                    </div>
+                ))
+            }
+        </dl>
+
+        <div class="section-head" style="margin-top: 4rem">
+            <p class="label">Scope</p>
+            <h2>What the work covers</h2>
+        </div>
+        <div class="prose">
             <p>
-                <a class="contact-mail" href={`mailto:${ME.email}`}
-                    >{ME.email}</a
-                >
+                I take on system-level Android work: performance modules for
+                rendering, thermal, network, memory, and battery behavior; native
+                daemons in C or Rust; configuration apps in Kotlin; and the web
+                interfaces that configure them.
             </p>
-
-            <dl class="meta-list" style="margin-top: 3rem">
-                <div class="meta-row">
-                    <dt>Email</dt>
-                    <dd>
-                        <a class="u-link" href={`mailto:${ME.email}`}
-                            >{ME.email}</a
-                        >
-                    </dd>
-                </div>
-                <div class="meta-row">
-                    <dt>Base</dt>
-                    <dd>Indonesia</dd>
-                </div>
-                {
-                    socials.map((social) => (
-                        <div class="meta-row">
-                            <dt>{social.name}</dt>
-                            <dd>
-                                <a
-                                    class="u-link"
-                                    href={social.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    {social.name} profile
-                                </a>
-                            </dd>
-                        </div>
-                    ))
-                }
-            </dl>
-
-            <div class="section-head" style="margin-top: 4.5rem">
-                <p class="label">Scope</p>
-                <h2>What the work covers</h2>
-            </div>
-            <div class="prose">
-                <p>
-                    I take on system-level Android work: performance modules
-                    for rendering, thermal, network, memory, and battery
-                    behavior; native daemons in C or Rust; configuration apps
-                    in Kotlin; and the web interfaces that configure them.
-                </p>
-                <p>
-                    For issues with a released module, the repository tracker
-                    linked on each project page is the right channel: it
-                    keeps the problem, and the fix, public.
-                </p>
-            </div>
+            <p>
+                For issues with a released module, the repository tracker linked on
+                each project page is the right channel: it keeps the problem, and
+                the fix, public.
+            </p>
         </div>
     </div>
 </Layout>

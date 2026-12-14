@@ -6,11 +6,22 @@ import { withBase } from '@/lib/utils';
 <Layout title="Page not found">
     <div class="container error-page">
         <p class="label">Error</p>
-        <h1 class="num">404<span>.</span></h1>
-        <p>
-            The page you requested does not exist on this site. It may have
-            been moved when the portfolio was rebuilt.
+        <h1 class="error-num">
+            404<span class="error-dot">.</span>
+        </h1>
+        <p class="page-note" style="max-width: 38rem">
+            The page you requested does not exist on this site. It may have been
+            moved when the portfolio was rebuilt.
         </p>
-        <a class="btn btn-secondary" href={withBase('/')}>Return to the portfolio</a>
+        <div class="hero-cta">
+            <md-filled-button href={withBase('/')} has-icon>
+                <span class="msr" slot="icon" aria-hidden="true">home</span>
+                Return to the portfolio
+            </md-filled-button>
+            <md-filled-tonal-button href={withBase('/work')} has-icon>
+                <span class="msr" slot="icon" aria-hidden="true">work</span>
+                Browse the modules
+            </md-filled-tonal-button>
+        </div>
     </div>
 </Layout>
