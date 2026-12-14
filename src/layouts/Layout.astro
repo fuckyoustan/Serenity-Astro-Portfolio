@@ -1,117 +1,50 @@
 ---
 import '../styles/globals.css';
-import Navbar from '../components/Navbar.astro';
-import Footer from '../components/Footer.astro';
+
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
 import { SITE } from '@/config';
+import { withBase } from '@/lib/utils';
 
 interface Props {
-  title?: string;
-  description?: string;
+    title?: string;
+    description?: string;
 }
 
-const {
-  title = SITE.title,
-  description = SITE.description,
-} = Astro.props;
+const { title, description = SITE.description } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <meta name="author" content={SITE.author} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={SITE.website} />
-    <meta property="og:image" content={SITE.ogImage} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="canonical" href={SITE.website} />
-
-    <!-- Fraunces + Roboto Flex, variable, from the fontsource CDN -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/full.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/full-italic.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/roboto-flex@5/index.css"
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/files/fraunces-latin-full-normal.woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/roboto-flex@5/files/roboto-flex-latin-wght-normal.woff2"
-      crossorigin
-    />
-
-    <title>{title}</title>
-    <script is:inline>
-      // The theme the visitor picked survives navigation; first-time
-      // visitors follow their system preference. Light is the default.
-      (function () {
-        try {
-          var t = localStorage.getItem('stan-theme');
-          if (t === 'light' || t === 'dark') {
-            document.documentElement.dataset.theme = t;
-          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            document.documentElement.dataset.theme = 'dark';
-          }
-        } catch (e) {}
-      })();
-    </script>
-  </head>
-  <body>
-    <a class="skip-link" href="#top">Skip to content</a>
-    <Navbar />
-    <main id="top">
-      <slot />
-    </main>
-    <Footer />
-    <script>
-      // One reveal per section: content rises in with the spring curve.
-      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (reduce || !('IntersectionObserver' in window)) {
-        els.forEach((el) => el.classList.add('is-revealed'));
-      } else {
-        document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((group) => {
-          const children = group.querySelectorAll<HTMLElement>('[data-reveal]');
-          children.forEach((child, i) => {
-            child.style.transitionDelay = `${Math.min(i * 70, 280)}ms`;
-          });
-        });
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-revealed');
-                io.unobserve(entry.target);
-              }
-            });
-          },
-          // threshold 0: a tall block reveals as soon as its top crosses
-          // the lower margin, instead of waiting for 12% of its height.
-          { threshold: 0, rootMargin: '0px 0px -8% 0px' }
-        );
-        els.forEach((el) => io.observe(el));
-      }
-    </script>
-  </body>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{pageTitle}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <link rel="icon" type="image/png" href={withBase(SITE.favicon)} />
+        <meta name="generator" content={Astro.generator} />
+        <meta name="theme-color" content="#F4F1EA" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/index.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/400.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/400-italic.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/500.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/600.css" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={SITE.title} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={withBase(SITE.ogImage)} />
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <Header />
+        <main id="main" tabindex="-1">
+            <slot />
+        </main>
+        <Footer />
+    </body>
 </html>
