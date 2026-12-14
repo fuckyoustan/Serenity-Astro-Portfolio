@@ -1,4 +1,6 @@
 ---
+import BrandIcon from '@/components/BrandIcon.astro';
+
 interface Props {
     index: number;
     title: string;
@@ -6,16 +8,31 @@ interface Props {
     tags: string[];
     year: string;
     href: string;
+    url: string;
 }
-const { index, title, summary, tags, year, href } = Astro.props;
+
+const { index, title, summary, tags, year, href, url } = Astro.props;
 ---
 
-<a class="index-row" href={href}>
-    <span class="row-num">{String(index).padStart(2, '0')}</span>
-    <span class="row-body">
-        <span class="row-title">{title}</span>
-        <span class="row-summary">{summary}</span>
-        <span class="row-tags">{tags.join(' · ')}</span>
-    </span>
-    <span class="row-side">{year}</span>
-</a>
+<div class="index-row">
+    <a class="row-link" href={href}>
+        <span class="row-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <span class="row-main">
+            <span class="row-title">{title}</span>
+            <span class="row-summary">{summary}</span>
+            {tags.length > 0 && <span class="row-tags">{tags.slice(0, 4).join(' · ')}</span>}
+        </span>
+    </a>
+    <div class="row-side">
+        <span class="row-year">{year}</span>
+        <a
+            class="row-repo"
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open the ${title} repository on GitHub`}
+        >
+            <BrandIcon name="github" size={20} />
+        </a>
+    </div>
+</div>

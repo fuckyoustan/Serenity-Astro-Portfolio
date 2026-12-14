@@ -13,10 +13,10 @@ const items = menu.map((item) => {
 });
 ---
 
-<header class="app-bar">
+<header class="app-bar" id="appBar">
     <div class="container app-bar-inner">
-        <a class="brand-chip" href={withBase('/')} aria-label="Stan, back to the home page"
-            >Stan<span class="msr msr--fill" aria-hidden="true">bolt</span></a
+        <a class="brand" href={withBase('/')} aria-label="Stan, back to the home page"
+            >stan<span aria-hidden="true">.</span></a
         >
         <nav class="app-nav" aria-label="Primary">
             {
@@ -31,7 +31,7 @@ const items = menu.map((item) => {
             }
         </nav>
         <div class="app-bar-actions">
-            <md-icon-button id="themeToggle" aria-label="Toggle color theme">
+            <md-icon-button touch id="themeToggle" aria-label="Toggle color theme">
                 <span class="msr" id="themeIcon" aria-hidden="true">dark_mode</span>
             </md-icon-button>
         </div>
@@ -65,4 +65,17 @@ const items = menu.map((item) => {
             /* storage unavailable; the session choice still applies */
         }
     });
+
+    // Top app bar tonal elevation: the M3 on-scroll state. surfaceContainer
+    // background plus a hairline once the page has moved.
+    const bar = document.getElementById('appBar');
+    const update = () => {
+        if (window.scrollY > 8) {
+            bar?.setAttribute('data-scrolled', '');
+        } else {
+            bar?.removeAttribute('data-scrolled');
+        }
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
 </script>

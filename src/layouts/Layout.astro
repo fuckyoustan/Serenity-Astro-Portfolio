@@ -1,6 +1,7 @@
 ---
 import '../styles/m3-tokens.css';
 import '../styles/globals.css';
+import '../styles/components.css';
 
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -20,7 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,8 +34,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#201a19" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <!-- Material 3 typefaces: Roboto Flex (brand, variable width axis)
-             and Roboto (plain), plus Material Symbols Rounded for icons. -->
+        <!-- Material 3 typefaces: Roboto Flex carries the expressive width
+             axis (wdth 25-151) that the display type is set on. Roboto for
+             body, Roboto Mono for article code, Material Symbols for the few
+             functional glyphs (arrows, theme). -->
         <link
             rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
@@ -68,7 +71,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
         <script>
-            // Registers the @material/web custom elements in the browser.
+            // Registers the @material/web custom elements used on the site.
             // (Frontmatter imports are server-side only in Astro.)
             import '@/lib/md';
         </script>
@@ -79,67 +82,5 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
         <Footer />
         <MobileNav />
         <BackToTop />
-        <script>
-            // Scroll reveal + stat count-up, both disabled under reduced motion.
-            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            const reveals = document.querySelectorAll<HTMLElement>('.reveal');
-            if (reduced || !('IntersectionObserver' in window)) {
-                reveals.forEach((el) => el.classList.add('is-visible'));
-            } else {
-                const io = new IntersectionObserver(
-                    (entries) => {
-                        for (const entry of entries) {
-                            if (!entry.isIntersecting) continue;
-                            const el = entry.target as HTMLElement;
-                            const delay = Number(el.dataset.revealDelay ?? 0) * 70;
-                            window.setTimeout(() => el.classList.add('is-visible'), delay);
-                            io.unobserve(el);
-                        }
-                    },
-                    { rootMargin: '0px 0px -10% 0px', threshold: 0.05 }
-                );
-                reveals.forEach((el) => io.observe(el));
-            }
-
-            const counters = document.querySelectorAll<HTMLElement>('[data-count]');
-            if (counters.length > 0) {
-                const finish = (el: HTMLElement) => {
-                    el.textContent = el.dataset.count + (el.dataset.suffix ?? '');
-                };
-                if (reduced || !('IntersectionObserver' in window)) {
-                    counters.forEach(finish);
-                } else {
-                    const co = new IntersectionObserver(
-                        (entries) => {
-                            for (const entry of entries) {
-                                if (!entry.isIntersecting) continue;
-                                const el = entry.target as HTMLElement;
-                                co.unobserve(el);
-                                const target = Number(el.dataset.count ?? '0');
-                                const suffix = el.dataset.suffix ?? '';
-                                if (target === 0) {
-                                    finish(el);
-                                    continue;
-                                }
-                                const duration = 900;
-                                const start = performance.now();
-                                const step = (now: number) => {
-                                    const t = Math.min((now - start) / duration, 1);
-                                    // ease-out emphasized for the count-up
-                                    const eased = 1 - Math.pow(1 - t, 3);
-                                    el.textContent = String(Math.round(target * eased)) + suffix;
-                                    if (t < 1) window.requestAnimationFrame(step);
-                                    else finish(el);
-                                };
-                                window.requestAnimationFrame(step);
-                            }
-                        },
-                        { threshold: 0.4 }
-                    );
-                    counters.forEach((el) => co.observe(el));
-                }
-            }
-        </script>
     </body>
 </html>

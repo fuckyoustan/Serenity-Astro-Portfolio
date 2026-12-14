@@ -1,15 +1,14 @@
+---
 interface Props {
-    label: string;
     title: string;
     note?: string;
     id?: string;
 }
 
-const { label, title, note, id } = Astro.props;
+const { title, note, id } = Astro.props;
 ---
 
-<div class="section-head reveal">
-    <p class="label">{label}</p>
-    <h2 id={id}>{title}</h2>
+<div class="section-head">
+    <h2 id={id} class="h2">{title}</h2>
     {note && <p class="section-note">{note}</p>}
 </div>
