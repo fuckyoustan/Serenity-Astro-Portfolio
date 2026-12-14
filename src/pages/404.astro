@@ -7,10 +7,14 @@ import { withBase } from '../lib/utils';
   <section class="nf" aria-label="Page not found">
     <h1 class="nf-title">Page not found.</h1>
     <p class="nf-line">This page never shipped. Everything that did lives one click away.</p>
-    <div class="hero-actions">
-      <a class="btn-pill" href={withBase('/')}>Back to home</a>
-      <a class="ghost-link" href={withBase('/projects')}>Browse the modules <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="ghost-link" href={withBase('/blog')}>Read the docs <span class="arrow" aria-hidden="true">→</span></a>
+    <div class="nf-actions">
+      <a class="btn btn-filled" href={withBase('/')}>Back to home</a>
+      <a class="btn btn-text" href={withBase('/projects')}>
+        Browse the modules <span aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn-text" href={withBase('/blog')}>
+        Read the docs <span aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 </Layout>
@@ -18,19 +22,25 @@ import { withBase } from '../lib/utils';
 <style>
   .nf {
     max-width: 760px;
-    margin: 0 auto;
-    padding: 9vh 5vw 10rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    padding-block: clamp(5rem, 15vh, 8.5rem) 9rem;
     text-align: center;
   }
   .nf-title {
-    font-size: clamp(2rem, 6vw, 3.4rem);
-    margin: 1rem 0 1.2rem;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
     letter-spacing: -0.02em;
+    margin-bottom: 1.1rem;
   }
   .nf-line {
-    color: var(--ink-dim);
+    color: var(--md-on-surface-variant);
     max-width: 46ch;
-    margin: 0 auto 2.4rem;
+    margin: 0 auto 2.6rem;
   }
-  .hero-actions { justify-content: center; }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem 1.1rem;
+  }
 </style>
