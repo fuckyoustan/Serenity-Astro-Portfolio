@@ -1,0 +1,19 @@
+---
+interface Props {
+    title: string;
+    description: string;
+    date: string;
+    tags: string[];
+    href: string;
+}
+const { title, description, date, tags, href } = Astro.props;
+---
+
+<a class="index-row" href={href}>
+    <span class="row-num">{date}</span>
+    <span class="row-body">
+        <span class="row-title">{title}</span>
+        <span class="row-summary">{description}</span>
+        <span class="row-tags">{tags.join(' · ')}</span>
+    </span>
+</a>
