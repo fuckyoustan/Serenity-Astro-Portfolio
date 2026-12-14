@@ -1,440 +1,209 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import BackToTop from '../components/BackToTop.astro';
-import ModuleCard from '../components/ModuleCard.astro';
-import { Icon } from 'astro-icon/components';
 import { getCollection } from 'astro:content';
-import { withBase } from '../lib/utils';
-import { ME, SOCIALS, SITE } from '@/config';
-import workExperience from '../data/Jobs';
-import education from '../data/education';
-import hardSkills from '../data/hardSkills';
-import languages from '../data/languages';
+import Layout from '@/layouts/Layout.astro';
+import ProjectRow from '@/components/ProjectRow.astro';
+import PostRow from '@/components/PostRow.astro';
+import { withBase, formatDatetime } from '@/lib/utils';
+import profileImg from '@/assets/pp2.png';
 
-// Every number on this page comes from the owner-confirmed config.
-const facts = ME.profileFacts;
-const visibleSocials = SOCIALS.filter((s) => s.show);
-const telegram = visibleSocials.find((s) => s.name === 'Telegram');
+const projects = await getCollection('projects');
+const selectedSlugs = ['pingpimp', 'lmk', 'licking', 'render'];
+const selected = selectedSlugs
+    .map((slug) => projects.find((p) => p.id === slug))
+    .filter((p) => p !== undefined);
 
-// Subsystem labels for the seven shipped modules.
-const subsystemOf: Record<string, string> = {
-  render: 'Rendering',
-  licking: 'Thermal',
-  pingpimp: 'Network',
-  lmk: 'Memory',
-  anu: 'Rendering',
-  dipslip: 'Power',
-  destroy: 'Thermal',
-};
-
-const allProjects = (await getCollection('projects')).sort(
-  (a, b) => b.data.startDate.getTime() - a.data.startDate.getTime()
-);
-const selected = ['render', 'licking', 'pingpimp']
-  .map((id) => allProjects.find((p) => p.id === id))
-  .filter((p): p is (typeof allProjects)[number] => Boolean(p));
-
-// One timeline, newest first: work and education from the data files.
-type Entry = { date: string; title: string; place: string; current?: boolean };
-const entries: Entry[] = [];
-for (const j of workExperience) {
-  entries.push({
-    date: j.startDate.slice(0, 4),
-    title: j.title,
-    place: `${j.company}, ${j.location}`,
-    current: j.currentJob,
-  });
-}
-for (const e of education) {
-  entries.push({
-    date: e.startDate.slice(0, 4),
-    title: e.title,
-    place: `${e.school}, ${e.location}`,
-    current: e.currentUni,
-  });
-}
-entries.sort((a, b) => (a.date < b.date ? 1 : -1));
-
-// Languages, stated plainly from the data file.
-const natives = languages.filter((l) => l.show && l.level === 'Native').map((l) => l.name);
-const fluents = languages.filter((l) => l.show && l.level === 'Fluent').map((l) => l.name);
-
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const posts = (await getCollection('posts'))
+    .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+    .slice(0, 2);
 ---
 
-<Layout title={SITE.title} description={SITE.description}>
-  <Hero />
-
-  <section class="section" aria-label="Facts">
-    <div class="wrap" data-reveal>
-      <div class="facts">
-        {facts.map((f) => (
-          <div class="fact">
-            <p class="fact-num">{f.value.toLocaleString('en-US')}</p>
-            <p class="fact-label">{f.description}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-label="Selected work">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <h2 class="sec-title">Selected work</h2>
-        <div class="carousel-controls">
-          <button
-            type="button"
-            class="carousel-arrow"
-            data-carousel-prev
-            aria-label="Scroll to previous module"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.9"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M14.5 6l-6 6 6 6" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="carousel-arrow"
-            data-carousel-next
-            aria-label="Scroll to next module"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.9"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M9.5 6l6 6-6 6" />
-            </svg>
-          </button>
-        </div>
-      </div>
-      <p class="sec-sub" data-reveal>
-        Three flagships across rendering, thermal, and network, out of the seven shipped modules.
-      </p>
-      <div class="carousel" data-reveal data-carousel>
-        {selected.map((p) => (
-          <ModuleCard project={p} subsystem={subsystemOf[p.id] ?? 'System'} />
-        ))}
-      </div>
-      <p class="work-more" data-reveal>
-        <a class="btn btn-text" href={withBase('/projects')}>
-          All 7 modules <span aria-hidden="true">→</span>
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <section class="section" aria-label="Module catalog">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <div>
-          <h2 class="sec-title">Everything shipped</h2>
-          <p class="sec-sub">
-            The full catalog. Every module is open source, and each page documents what it does.
-          </p>
-        </div>
-      </div>
-      <div class="catalog" data-reveal>
-        {allProjects.map((p) => (
-          <a class="cat-row" href={withBase(`/projects/${p.id}`)}>
-            <span class="chip chip-tonal">{subsystemOf[p.id] ?? 'System'}</span>
-            <span class="cat-name">{p.data.title}</span>
-            <span class="cat-date">{fmt(p.data.endDate ?? p.data.startDate)}</span>
-            <span class="cat-arrow" aria-hidden="true">→</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-label="Toolkit">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <div>
-          <h2 class="sec-title">The toolkit</h2>
-          <p class="sec-sub">The languages the modules and their interfaces are written in.</p>
-        </div>
-      </div>
-      <ul class="skill-list" data-stagger>
-        {hardSkills.map((s) => (
-          <li data-reveal>
-            <span class="chip chip-assist skill-chip">
-              <Icon name={s.icon} />
-              {s.name}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" aria-label="About">
-    <div class="wrap about-grid">
-      <div data-reveal>
-        <h2 class="sec-title">The person behind the modules</h2>
-        <p class="about-text">{ME.aboutMe}</p>
-        <p class="about-langs">
-          Speaks {natives.join(' and ')} natively, plus {fluents.join(' and ')}.
+<Layout>
+    <section class="container hero">
+        <p class="label hero-kicker">Portfolio · Android Module Developer</p>
+        <h1>
+            Android performance, engineered <em>at the system level</em
+            ><span class="dot">.</span>
+        </h1>
+        <p class="lead">
+            I am Stan, a self-taught developer from Indonesia. I build Magisk and
+            KernelSU modules that tune Android where it matters most: rendering,
+            thermal behavior, network latency, memory management, and idle
+            battery drain. Every module is released as open source.
         </p>
-      </div>
-      <ol class="timeline" data-stagger>
-        {entries.map((e) => (
-          <li class="tl-item" data-reveal>
-            <span class="tl-date">{e.date}</span>
-            <span class="tl-body">
-              <span class="tl-title">
-                {e.title}
-                {e.current && <span class="chip chip-tonal tl-now">current</span>}
-              </span>
-              <span class="tl-place">{e.place}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="section" aria-label="Contact">
-    <div class="wrap">
-      <div class="cta-panel" data-reveal>
-        <div class="cta-copy">
-          <h2 class="cta-title">Have a module in mind?</h2>
-          <p class="cta-line">
-            Bug reports, feature ideas, or a stubborn thermal problem: the inbox is open and the
-            repos take issues.
-          </p>
+        <div class="hero-cta">
+            <a class="btn btn-primary" href={withBase('/work')}
+                >View the seven modules</a
+            >
+            <a class="btn btn-secondary" href={withBase('/contact')}
+                >Write to Stan</a
+            >
         </div>
-        <div class="cta-actions">
-          <a class="btn btn-filled" href={`mailto:${ME.contactInfo.email}`}>Email Stan</a>
-          {telegram && (
-            <a class="btn btn-text" href={telegram.url} target="_blank" rel="me noopener">
-              Chat on Telegram <span aria-hidden="true">↗</span>
-            </a>
-          )}
-        </div>
-      </div>
-    </div>
-  </section>
+        <p class="hero-meta">
+            <span>Seven open-source modules</span>
+            <span>Maintained since 2024</span>
+            <span>Indonesia</span>
+        </p>
+    </section>
 
-  <BackToTop />
+    <section class="container section section-rule" aria-labelledby="selected-work">
+        <div class="section-head">
+            <p class="label">01 / Selected work</p>
+            <h2 id="selected-work">Modules in production</h2>
+            <p class="section-note">
+                Four of the seven modules I maintain. Each solves one
+                system-level problem, and every source is public.
+            </p>
+        </div>
+        <div class="index">
+            {
+                selected.map((project, i) => (
+                    <ProjectRow
+                        index={i + 1}
+                        title={project.data.title}
+                        summary={project.data.summary}
+                        tags={project.data.tags}
+                        year={String(
+                            new Date(project.data.startDate).getFullYear()
+                        )}
+                        href={withBase(`/work/${project.id}`)}
+                    />
+                ))
+            }
+        </div>
+        <div class="index-foot">
+            <a class="u-link" href={withBase('/work')}>View all seven modules</a>
+        </div>
+    </section>
+
+    <section class="container section section-rule" aria-labelledby="capabilities">
+        <div class="split">
+            <div class="split-aside section-head" style="margin-bottom: 0">
+                <p class="label">02 / Capabilities</p>
+                <h2 id="capabilities">What I build</h2>
+                <p class="section-note">
+                    System-level work that ships as installable, auditable open
+                    source.
+                </p>
+            </div>
+            <dl class="deflist">
+                <div class="def-row">
+                    <dt>Performance modules</dt>
+                    <dd>
+                        Magisk and KernelSU modules covering rendering, thermal
+                        behavior, network latency, memory management, and idle
+                        battery drain. Seven released, all open source.
+                    </dd>
+                </div>
+                <div class="def-row">
+                    <dt>Native daemons</dt>
+                    <dd>
+                        Pure-C and Rust binaries with no external dependencies,
+                        including the lmk_engine low-memory killer that protects
+                        frequently used apps under memory pressure.
+                    </dd>
+                </div>
+                <div class="def-row">
+                    <dt>Android applications</dt>
+                    <dd>
+                        Kotlin with Material 3 theming for module configuration,
+                        including the PingPimp app and the root layer that
+                        applies each tweak.
+                    </dd>
+                </div>
+                <div class="def-row">
+                    <dt>Web interfaces</dt>
+                    <dd>
+                        Astro, HTML, CSS, and JavaScript for module WebUIs,
+                        documentation sites, and this portfolio.
+                    </dd>
+                </div>
+                <div class="def-row">
+                    <dt>Shell automation</dt>
+                    <dd>
+                        Bash scripting for boot-time tuning, maintenance
+                        routines, and installation logic that must survive
+                        every reboot.
+                    </dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="container section section-rule" aria-labelledby="writing">
+        <div class="section-head">
+            <p class="label">03 / Writing</p>
+            <h2 id="writing">Engineering notes</h2>
+            <p class="section-note">
+                Walkthroughs written close to the source code, from boot
+                scripts to daemon loops.
+            </p>
+        </div>
+        <div class="index">
+            {
+                posts.map((post) => (
+                    <PostRow
+                        title={post.data.title}
+                        description={post.data.description}
+                        date={formatDatetime(post.data.publishDate)}
+                        tags={post.data.tags}
+                        href={withBase(`/writing/${post.id}`)}
+                    />
+                ))
+            }
+        </div>
+        <div class="index-foot">
+            <a class="u-link" href={withBase('/writing')}>View all writing</a>
+        </div>
+    </section>
+
+    <section class="container section section-rule" aria-labelledby="profile">
+        <div class="split">
+            <div class="split-aside">
+                <div class="portrait">
+                    <img
+                        src={profileImg.src}
+                        alt="Portrait of Stan"
+                        width={profileImg.width}
+                        height={profileImg.height}
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </div>
+            </div>
+            <div class="section-head" style="margin-bottom: 0">
+                <p class="label">04 / Profile</p>
+                <h2 id="profile">A developer who works below the interface</h2>
+                <p class="section-note">
+                    I tune Android where most software never reaches: the
+                    rendering pipeline, thermal governors, network buffers,
+                    memory reclaim, and idle power draw. The work is
+                    distributed as modules, and every line is published for
+                    anyone to audit.
+                </p>
+                <div class="hero-cta">
+                    <a class="btn btn-secondary" href={withBase('/about')}
+                        >Read the full profile</a
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="band on-ink">
+        <div class="container band-inner">
+            <div>
+                <h2>Let's discuss the next module<span class="dot">.</span></h2>
+                <p>
+                    Companies and teams that need system-level Android work can
+                    reach me directly. The portfolio, the writing, and every
+                    source repository on this site are open for review.
+                </p>
+            </div>
+            <div class="band-cta">
+                <a class="btn btn-primary" href={withBase('/contact')}
+                    >Write to Stan</a
+                >
+            </div>
+        </div>
+    </div>
 </Layout>
-
-<style>
-  /* facts: three real numbers on a tonal panel */
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    background: var(--md-surface-container-low);
-    border-radius: var(--r-xl);
-    overflow: hidden;
-  }
-  .fact { padding: 1.6rem 1.5rem; }
-  .fact + .fact { border-left: 1px solid var(--md-surface-container-highest); }
-  .fact-num {
-    font-family: var(--font-display);
-    font-weight: 560;
-    font-optical-sizing: auto;
-    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
-    letter-spacing: -0.01em;
-    line-height: 1.1;
-  }
-  .fact-label {
-    color: var(--md-on-surface-variant);
-    font-size: 0.9rem;
-    margin-top: 0.2rem;
-  }
-
-  /* selected work */
-  .carousel-controls { display: flex; gap: 0.4rem; }
-  .work-more { margin-top: 1.9rem; }
-
-  /* catalog: the seven shipped modules on one tonal panel */
-  .catalog {
-    background: var(--md-surface-container-low);
-    border-radius: var(--r-3xl);
-    padding: 0.65rem;
-  }
-  .cat-row {
-    display: grid;
-    grid-template-columns: auto 1fr auto auto;
-    align-items: center;
-    gap: 1.1rem;
-    padding: 0.72rem 1.05rem;
-    border-radius: var(--r-md);
-    color: var(--md-on-surface);
-    text-decoration: none;
-    transition: background-color var(--dur-1) var(--ease-standard);
-  }
-  .cat-row:hover,
-  .cat-row:focus-visible { background: var(--md-surface-container-high); }
-  .cat-row .chip { font-size: 0.78rem; padding: 0.3em 0.8em; }
-  .cat-name {
-    font-family: var(--font-display);
-    font-weight: 560;
-    font-optical-sizing: auto;
-    font-size: 1.06rem;
-    letter-spacing: -0.005em;
-  }
-  .cat-date {
-    color: var(--md-on-surface-variant);
-    font-size: 0.85rem;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .cat-arrow {
-    color: var(--md-primary);
-    transition: transform var(--dur-2) var(--ease-spring);
-  }
-  .cat-row:hover .cat-arrow { transform: translateX(4px); }
-
-  /* toolkit chips */
-  .skill-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-  }
-  .skill-chip { padding: 0.55em 1.05em; }
-
-  /* about + timeline */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: clamp(2.5rem, 6vw, 5rem);
-  }
-  .about-text {
-    color: var(--md-on-surface-variant);
-    max-width: 60ch;
-    margin-top: 1.6rem;
-    font-size: 1.03rem;
-    line-height: 1.72;
-  }
-  .about-langs {
-    color: var(--md-on-surface-variant);
-    font-size: 0.92rem;
-    margin-top: 1.3rem;
-  }
-  .timeline .tl-item {
-    display: grid;
-    grid-template-columns: 4.6rem 1fr;
-    gap: 0 1rem;
-    padding-block: 1rem;
-    border-bottom: 1px solid var(--md-outline-variant);
-  }
-  .tl-item:first-child { border-top: 1px solid var(--md-outline-variant); }
-  .tl-date {
-    color: var(--md-primary);
-    font-weight: 550;
-    font-size: 0.9rem;
-    font-variant-numeric: tabular-nums;
-    padding-top: 0.12rem;
-  }
-  .tl-title { font-weight: 550; }
-  .tl-now {
-    font-size: 0.72rem;
-    padding: 0.28em 0.75em;
-    margin-left: 0.55em;
-    vertical-align: middle;
-  }
-  .tl-place {
-    display: block;
-    color: var(--md-on-surface-variant);
-    font-size: 0.9rem;
-    margin-top: 0.12rem;
-  }
-
-  /* the statement panel: text left, actions right, one tonal surface */
-  .cta-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1.75rem clamp(2rem, 5vw, 4rem);
-    background: var(--md-tertiary-container);
-    color: var(--md-on-tertiary-container);
-    border-radius: var(--r-3xl);
-    padding: clamp(2.5rem, 6vw, 4.25rem) clamp(1.5rem, 5vw, 3.5rem);
-  }
-  .cta-title {
-    font-size: clamp(1.9rem, 4vw, 2.9rem);
-    letter-spacing: -0.015em;
-    margin-bottom: 1rem;
-    max-width: 16ch;
-  }
-  .cta-line {
-    max-width: 52ch;
-    font-size: 1.04rem;
-    line-height: 1.65;
-  }
-  .cta-actions {
-    justify-self: end;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.9rem;
-  }
-  .cta-actions .btn { white-space: nowrap; }
-  .cta-panel .btn-text:hover {
-    background: var(--md-tertiary);
-    color: var(--md-on-tertiary);
-  }
-
-  @media (max-width: 880px) {
-    .about-grid { grid-template-columns: 1fr; gap: 2.75rem; }
-    .facts { grid-template-columns: 1fr; }
-    .cta-panel { grid-template-columns: 1fr; }
-    .cta-actions {
-      flex-direction: row;
-      flex-wrap: wrap;
-      justify-self: start;
-    }
-    .fact + .fact { border-left: 0; border-top: 1px solid var(--md-surface-container-highest); }
-  }
-  @media (max-width: 600px) {
-    .cat-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
-    .cat-name { flex: 1; min-width: 55%; }
-    .cat-arrow { margin-left: auto; }
-    .tl-now { display: inline-block; margin-top: 0.4rem; }
-  }
-</style>
-
-<script>
-  // Carousel arrows: real scrolling, disabled at the ends.
-  const track = document.querySelector<HTMLElement>('[data-carousel]');
-  const prev = document.querySelector<HTMLButtonElement>('[data-carousel-prev]');
-  const next = document.querySelector<HTMLButtonElement>('[data-carousel-next]');
-
-  if (track && prev && next) {
-    const step = () => {
-      const first = track.firstElementChild as HTMLElement | null;
-      if (!first) return 320;
-      const styles = getComputedStyle(track);
-      return first.offsetWidth + parseFloat(styles.columnGap || '0');
-    };
-    const update = () => {
-      const max = track.scrollWidth - track.clientWidth;
-      prev.disabled = track.scrollLeft <= 1;
-      next.disabled = track.scrollLeft >= max - 1;
-    };
-    const scroll = (dir: number) => {
-      track.scrollBy({ left: dir * step(), behavior: 'smooth' });
-    };
-    prev.addEventListener('click', () => scroll(-1));
-    next.addEventListener('click', () => scroll(1));
-    track.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  }
-</script>
