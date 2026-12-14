@@ -13,17 +13,16 @@ const posts = (await getCollection('posts')).sort(
     <div class="container">
         <div class="page-head">
             <p class="label">Writing</p>
-            <h1>Engineering notes</h1>
+            <h1 class="h-page">Engineering notes</h1>
             <p class="page-note">
-                Walkthroughs written close to the source code, from boot scripts
-                to daemon loops.
+                Walkthroughs written close to the source code, from boot
+                scripts to daemon loops.
             </p>
         </div>
         <div class="index">
             {
-                posts.map((post, i) => (
+                posts.map((post) => (
                     <PostRow
-                        index={i}
                         title={post.data.title}
                         description={post.data.description}
                         date={formatDatetime(post.data.publishDate)}

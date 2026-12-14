@@ -10,25 +10,14 @@ import softSkills from '@/data/softSkills';
 import { withBase } from '@/lib/utils';
 import profileImg from '@/assets/pp2.png';
 
-const socials = SOCIALS.filter((s) => s.show);
 const visibleLanguages = languages.filter((l) => l.show);
+const socials = SOCIALS.filter((s) => s.show);
 const github = socials.find((s) => s.name === 'GitHub')?.url ?? SITE.repository;
-
-const SKILL_ICONS: Record<string, string> = {
-    bash: 'terminal',
-    kotlin: 'code',
-    c: 'memory',
-    rust: 'build',
-    astro: 'rocket_launch',
-    html: 'web',
-    css: 'palette',
-    javascript: 'bolt',
-};
 
 function formatRange(start: string, end?: string): string {
     const fmt = (value: string) =>
         new Date(value).toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
-    return `${fmt(start)} — ${end ? fmt(end) : 'present'}`;
+    return `${fmt(start)} to ${end ? fmt(end) : 'present'}`;
 }
 ---
 
@@ -36,16 +25,16 @@ function formatRange(start: string, end?: string): string {
     <div class="container">
         <div class="page-head">
             <p class="label">Profile</p>
-            <h1>A developer who works below the interface</h1>
+            <h1 class="h-page">A developer who works below the interface</h1>
             <p class="page-note">
-                Self-taught, a university student, based in Indonesia, and working
-                in the open.
+                Self-taught, a university student, based in Indonesia, and
+                working in the open.
             </p>
         </div>
 
         <div class="split">
             <div class="split-aside">
-                <div class="portrait reveal">
+                <div class="portrait-plate">
                     <img
                         src={profileImg.src}
                         alt="Portrait of Stan"
@@ -78,19 +67,20 @@ function formatRange(start: string, end?: string): string {
             </div>
 
             <div>
-                <SectionHead label="01 / Biography" title="The practice so far" />
-                <div class="prose reveal">
+                <SectionHead title="Biography" />
+                <div class="prose">
                     <p>{ME.aboutMe}</p>
                     <p>
-                        Alongside development, I study Islamic religious education at
-                        Nahdlatul Ulama Islamic University in Jepara, and I have carried
-                        both studies in parallel since 2021. The university work
-                        continues; the modules ship as they become ready.
+                        Alongside development, I study Islamic religious
+                        education at Nahdlatul Ulama Islamic University in
+                        Jepara, and I have carried both studies in parallel
+                        since 2021. The university work continues; the modules
+                        ship as they become ready.
                     </p>
                 </div>
 
-                <SectionHead label="02 / Timeline" title="Experience" />
-                <ul class="timeline reveal">
+                <SectionHead title="Experience" />
+                <ul class="timeline">
                     {
                         workExperience.map((job) => (
                             <li class="timeline-entry">
@@ -110,8 +100,8 @@ function formatRange(start: string, end?: string): string {
                     }
                 </ul>
 
-                <SectionHead label="03 / Formal study" title="Education" />
-                <ul class="timeline reveal">
+                <SectionHead title="Education" />
+                <ul class="timeline">
                     {
                         education.map((ed) => (
                             <li class="timeline-entry">
@@ -126,11 +116,11 @@ function formatRange(start: string, end?: string): string {
                     }
                 </ul>
 
-                <SectionHead label="04 / Languages" title="Working languages" />
-                <dl class="deflist reveal">
+                <SectionHead title="Working languages" />
+                <dl class="meta-list">
                     {
                         visibleLanguages.map((lang) => (
-                            <div class="def-row">
+                            <div class="meta-row">
                                 <dt>{lang.name}</dt>
                                 <dd>{lang.level}, {lang.description.toLowerCase()}</dd>
                             </div>
@@ -138,31 +128,27 @@ function formatRange(start: string, end?: string): string {
                     }
                 </dl>
 
-                <SectionHead label="05 / Toolset" title="What I write" />
-                <div class="skill-grid reveal">
+                <SectionHead title="Toolset" />
+                <div class="toolset">
                     {
                         hardSkills.map((skill) => (
-                            <div class="skill">
-                                <span class="skill-icon" aria-hidden="true">
-                                    <span class="msr msr--fill">{SKILL_ICONS[skill.icon] ?? 'code'}</span>
-                                </span>
-                                <div>
-                                    <h3>{skill.name}</h3>
-                                    <p>{skill.description}</p>
-                                </div>
+                            <div class="tool">
+                                <h3>{skill.name}</h3>
+                                <p>{skill.description}</p>
                             </div>
                         ))
                     }
                 </div>
 
-                <SectionHead label="06 / Approach" title="How the work goes" />
-                <div class="prose reveal">
+                <SectionHead title="Approach" />
+                <div class="prose">
                     <p>
                         {
                             softSkills
                                 .map((skill) => skill.name.toLowerCase())
                                 .join(', ')
-                        }: the working habits that hold the technical stack together.
+                        }: the working habits that hold the technical stack
+                        together.
                     </p>
                     <p>
                         Find the repositories on

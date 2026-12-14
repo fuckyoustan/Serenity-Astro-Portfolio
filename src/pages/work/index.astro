@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
-import ProjectCard from '@/components/ProjectCard.astro';
+import ProjectRow from '@/components/ProjectRow.astro';
 import { withBase } from '@/lib/utils';
 
 const projects = (await getCollection('projects')).sort(
@@ -13,16 +13,17 @@ const projects = (await getCollection('projects')).sort(
     <div class="container">
         <div class="page-head">
             <p class="label">Work</p>
-            <h1>Modules in production</h1>
+            <h1 class="h-page">Modules in production</h1>
             <p class="page-note">
-                Seven open-source Magisk and KernelSU modules, each solving one
-                system-level problem. Every source is public.
+                {projects.length} open-source Magisk and KernelSU modules, each
+                solving one system-level problem. Every source is public, and
+                each row links to the repository.
             </p>
         </div>
-        <div class="card-grid">
+        <div class="index">
             {
                 projects.map((project, i) => (
-                    <ProjectCard
+                    <ProjectRow
                         index={i}
                         title={project.data.title}
                         summary={project.data.summary}

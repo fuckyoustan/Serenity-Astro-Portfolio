@@ -37,20 +37,20 @@ const coverAlt = cover.alt ?? title;
 <Layout title={title} description={description}>
     <div class="container">
         <div class="page-head">
-            <div class="hero-cta" style="margin-top: 0">
-                <md-text-button href={withBase('/writing')} has-icon>
+            <div class="cta-row">
+                <md-text-button touch href={withBase('/writing')} has-icon>
                     <span class="msr" slot="icon" aria-hidden="true">arrow_back</span>
                     All writing
                 </md-text-button>
             </div>
             <p class="label">
-                Note · {formatDatetime(publishDate)} · {tags.join(' · ')}
+                {formatDatetime(publishDate)} · {tags.join(' · ')}
             </p>
-            <h1>{title}</h1>
+            <h1 class="h-page">{title}</h1>
             <p class="page-note">{description}</p>
         </div>
 
-        <figure class="figure reveal">
+        <figure class="figure">
             <img
                 src={cover.src.src}
                 alt={coverAlt}
@@ -63,13 +63,13 @@ const coverAlt = cover.alt ?? title;
 
         {
             updateDate && (
-                <p class="post-meta" style="margin-top: 1.5rem">
-                    <span>Updated {formatDatetime(updateDate)}</span>
+                <p class="label" style="margin-bottom: 2rem">
+                    Updated {formatDatetime(updateDate)}
                 </p>
             )
         }
 
-        <article class="prose">
+        <article class="prose article">
             <Content />
         </article>
 

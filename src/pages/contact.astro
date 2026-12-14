@@ -1,67 +1,68 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import BrandIcon from '@/components/BrandIcon.astro';
 import { ME, SOCIALS } from '@/config';
 
 const socials = SOCIALS.filter((s) => s.show);
+
+const iconFor: Record<string, 'github' | 'telegram' | 'x' | 'instagram'> = {
+    GitHub: 'github',
+    Telegram: 'telegram',
+    X: 'x',
+    Instagram: 'instagram',
+};
 ---
 
 <Layout title="Contact">
     <div class="container">
         <div class="page-head">
             <p class="label">Contact</p>
-            <h1>Write to Stan</h1>
+            <h1 class="h-page">Write to Stan</h1>
             <p class="page-note">
-                Companies, ROM teams, and developers can reach me directly. The
-                fastest route is email.
+                Companies, ROM teams, and developers can reach me directly.
+                The fastest route is email.
             </p>
-            <div class="hero-cta">
-                <md-filled-button href={`mailto:${ME.email}`} has-icon>
-                    <span class="msr" slot="icon" aria-hidden="true">send</span>
+            <div class="cta-row">
+                <md-filled-button touch href={`mailto:${ME.email}`}>
                     {ME.email}
                 </md-filled-button>
             </div>
         </div>
 
-        <dl class="meta-list">
-            <div class="meta-row">
-                <dt>Email</dt>
-                <dd>
-                    <a class="u-link" href={`mailto:${ME.email}`}>{ME.email}</a>
-                </dd>
-            </div>
-            <div class="meta-row">
-                <dt>Base</dt>
-                <dd>Indonesia</dd>
-            </div>
+        <div class="social-list">
             {
                 socials.map((social) => (
-                    <div class="meta-row">
-                        <dt>{social.name}</dt>
-                        <dd>
-                            <a class="u-link" href={social.url} target="_blank" rel="noopener noreferrer">
-                                {social.name} profile
-                            </a>
-                        </dd>
+                    <div class="social-row">
+                        <span class="brand-icon">
+                            <BrandIcon name={iconFor[social.name] ?? 'github'} size={20} />
+                        </span>
+                        <a
+                            href={social.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <span>{social.name}</span>
+                            <small>{social.url.replace('https://', '')}</small>
+                        </a>
                     </div>
                 ))
             }
-        </dl>
+        </div>
 
-        <div class="section-head" style="margin-top: 4rem">
-            <p class="label">Scope</p>
-            <h2>What the work covers</h2>
+        <div class="section-head" style="margin-top: 3.5rem">
+            <h2 class="h2">What the work covers</h2>
         </div>
         <div class="prose">
             <p>
                 I take on system-level Android work: performance modules for
-                rendering, thermal, network, memory, and battery behavior; native
-                daemons in C or Rust; configuration apps in Kotlin; and the web
-                interfaces that configure them.
+                rendering, thermal, network, memory, and battery behavior;
+                native daemons in C or Rust; configuration apps in Kotlin;
+                and the web interfaces that configure them.
             </p>
             <p>
-                For issues with a released module, the repository tracker linked on
-                each project page is the right channel: it keeps the problem, and
-                the fix, public.
+                For issues with a released module, the repository tracker
+                linked on each project page is the right channel: it keeps
+                the problem, and the fix, public.
             </p>
         </div>
     </div>

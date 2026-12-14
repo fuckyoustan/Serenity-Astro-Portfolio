@@ -36,8 +36,8 @@ const { title, summary, startDate, endDate, tags, url, website } = project.data;
 <Layout title={title} description={summary}>
     <div class="container">
         <div class="page-head">
-            <div class="hero-cta" style="margin-top: 0">
-                <md-text-button href={withBase('/work')} has-icon>
+            <div class="cta-row">
+                <md-text-button touch href={withBase('/work')} has-icon>
                     <span class="msr" slot="icon" aria-hidden="true">arrow_back</span>
                     All modules
                 </md-text-button>
@@ -46,17 +46,15 @@ const { title, summary, startDate, endDate, tags, url, website } = project.data;
                 Module {String(index + 1).padStart(2, '0')} /{' '}
                 {String(total).padStart(2, '0')}
             </p>
-            <h1>{title}</h1>
+            <h1 class="h-page">{title}</h1>
             <p class="page-note">{summary}</p>
-            <div class="hero-cta">
-                <md-filled-button href={url} target="_blank" rel="noopener noreferrer" has-icon>
-                    <span class="msr" slot="icon" aria-hidden="true">code</span>
+            <div class="cta-row">
+                <md-filled-button touch href={url} target="_blank" rel="noopener noreferrer">
                     View on GitHub
                 </md-filled-button>
                 {
                     website && (
-                        <md-filled-tonal-button href={website} target="_blank" rel="noopener noreferrer" has-icon>
-                            <span class="msr" slot="icon" aria-hidden="true">open_in_new</span>
+                        <md-filled-tonal-button touch href={website} target="_blank" rel="noopener noreferrer">
                             Project site
                         </md-filled-tonal-button>
                     )
@@ -64,7 +62,7 @@ const { title, summary, startDate, endDate, tags, url, website } = project.data;
             </div>
         </div>
 
-        <figure class="figure reveal">
+        <figure class="figure">
             <img
                 src={project.data.cover.src}
                 alt={`Cover artwork for ${title}`}
@@ -86,13 +84,19 @@ const { title, summary, startDate, endDate, tags, url, website } = project.data;
             </div>
             <div class="meta-row">
                 <dt>Stack</dt>
-                <dd class="chip-row">
-                    {tags.map((tag) => <md-assist-chip label={tag}></md-assist-chip>)}
+                <dd>{tags.join(' · ')}</dd>
+            </div>
+            <div class="meta-row">
+                <dt>Repository</dt>
+                <dd>
+                    <a class="u-link" href={url} target="_blank" rel="noopener noreferrer">
+                        {url.replace('https://', '')}
+                    </a>
                 </dd>
             </div>
         </dl>
 
-        <article class="prose">
+        <article class="prose article">
             <Content />
         </article>
 
