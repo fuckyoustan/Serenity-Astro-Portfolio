@@ -1,164 +1,115 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
-import ProjectRow from '@/components/ProjectRow.astro';
+import SectionHead from '@/components/SectionHead.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
 import PostRow from '@/components/PostRow.astro';
+import hardSkills from '@/data/hardSkills';
+import workExperience from '@/data/Jobs';
+import education from '@/data/education';
+import { ME, SOCIALS } from '@/config';
 import { withBase, formatDatetime } from '@/lib/utils';
 import profileImg from '@/assets/pp2.png';
 
-const projects = await getCollection('projects');
-const selectedSlugs = ['pingpimp', 'lmk', 'licking', 'render'];
-const selected = selectedSlugs
-    .map((slug) => projects.find((p) => p.id === slug))
-    .filter((p) => p !== undefined);
+const socials = SOCIALS.filter((s) => s.show);
+
+// Old SVG icon names from the data files do not exist in Material Symbols;
+// map each skill to a real glyph.
+const SKILL_ICONS: Record<string, string> = {
+    bash: 'terminal',
+    kotlin: 'code',
+    c: 'memory',
+    rust: 'build',
+    astro: 'rocket_launch',
+    html: 'web',
+    css: 'palette',
+    javascript: 'bolt',
+};
+
+// Material Symbols has no brand glyphs; approximate each social platform.
+const SOCIAL_ICONS: Record<string, string> = {
+    GitHub: 'code',
+    Telegram: 'send',
+    X: 'alternate_email',
+    Instagram: 'photo_camera',
+};
+
+const projects = (await getCollection('projects')).sort(
+    (a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf()
+);
 
 const posts = (await getCollection('posts'))
     .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
     .slice(0, 2);
+
+function formatRange(start: string, end?: string): string {
+    const fmt = (value: string) =>
+        new Date(value).toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+    return `${fmt(start)} — ${end ? fmt(end) : 'present'}`;
+}
 ---
 
 <Layout>
-    <section class="container hero">
-        <p class="label hero-kicker">Portfolio · Android Module Developer</p>
-        <h1>
-            Android performance, engineered <em>at the system level</em
-            ><span class="dot">.</span>
+    <!-- ================= Hero ================= -->
+    <section class="container hero" aria-labelledby="hero-title">
+        <p class="hero-kicker">
+            <span class="msr msr--fill" aria-hidden="true">waving_hand</span>
+            Portfolio · Android Module Developer
+        </p>
+        <h1 class="hero-title" id="hero-title">
+            Android performance, engineered <em>at the system level</em>.
         </h1>
-        <p class="lead">
-            I am Stan, a self-taught developer from Indonesia. I build Magisk and
+        <p class="hero-lead md-typescale-body-large">
+            I am {ME.name}, a self-taught developer from Indonesia. I build Magisk and
             KernelSU modules that tune Android where it matters most: rendering,
-            thermal behavior, network latency, memory management, and idle
-            battery drain. Every module is released as open source.
+            thermal behavior, network latency, memory management, and idle battery
+            drain. Every module is released as open source.
         </p>
         <div class="hero-cta">
-            <a class="btn btn-primary" href={withBase('/work')}
-                >View the seven modules</a
-            >
-            <a class="btn btn-secondary" href={withBase('/contact')}
-                >Write to Stan</a
-            >
+            <md-filled-button href={withBase('/work')} has-icon>
+                <span class="msr" slot="icon" aria-hidden="true">view_module</span>
+                View the seven modules
+            </md-filled-button>
+            <md-filled-tonal-button href={withBase('/contact')} has-icon>
+                <span class="msr" slot="icon" aria-hidden="true">mail</span>
+                Write to Stan
+            </md-filled-tonal-button>
         </div>
-        <p class="hero-meta">
-            <span>Seven open-source modules</span>
-            <span>Maintained since 2024</span>
-            <span>Indonesia</span>
-        </p>
-    </section>
+        <div class="hero-meta" aria-label="Platforms and status">
+            <md-assist-chip label="Magisk"></md-assist-chip>
+            <md-assist-chip label="KernelSU"></md-assist-chip>
+            <md-assist-chip label="APatch"></md-assist-chip>
+            <md-assist-chip label="Maintained since 2024"></md-assist-chip>
+            <md-assist-chip label="Indonesia"></md-assist-chip>
+        </div>
 
-    <section class="container section section-rule" aria-labelledby="selected-work">
-        <div class="section-head">
-            <p class="label">01 / Selected work</p>
-            <h2 id="selected-work">Modules in production</h2>
-            <p class="section-note">
-                Four of the seven modules I maintain. Each solves one
-                system-level problem, and every source is public.
-            </p>
-        </div>
-        <div class="index">
-            {
-                selected.map((project, i) => (
-                    <ProjectRow
-                        index={i + 1}
-                        title={project.data.title}
-                        summary={project.data.summary}
-                        tags={project.data.tags}
-                        year={String(
-                            new Date(project.data.startDate).getFullYear()
-                        )}
-                        href={withBase(`/work/${project.id}`)}
-                    />
-                ))
-            }
-        </div>
-        <div class="index-foot">
-            <a class="u-link" href={withBase('/work')}>View all seven modules</a>
-        </div>
-    </section>
-
-    <section class="container section section-rule" aria-labelledby="capabilities">
-        <div class="split">
-            <div class="split-aside section-head" style="margin-bottom: 0">
-                <p class="label">02 / Capabilities</p>
-                <h2 id="capabilities">What I build</h2>
-                <p class="section-note">
-                    System-level work that ships as installable, auditable open
-                    source.
-                </p>
-            </div>
-            <dl class="deflist">
-                <div class="def-row">
-                    <dt>Performance modules</dt>
-                    <dd>
-                        Magisk and KernelSU modules covering rendering, thermal
-                        behavior, network latency, memory management, and idle
-                        battery drain. Seven released, all open source.
-                    </dd>
+        <div class="stat-panel reveal">
+            <dl class="stat-grid">
+                <div class="stat">
+                    <dt class="stat-label">Open-source modules in production</dt>
+                    <dd class="stat-value" data-count="7" data-suffix="">7</dd>
                 </div>
-                <div class="def-row">
-                    <dt>Native daemons</dt>
-                    <dd>
-                        Pure-C and Rust binaries with no external dependencies,
-                        including the lmk_engine low-memory killer that protects
-                        frequently used apps under memory pressure.
-                    </dd>
+                <div class="stat">
+                    <dt class="stat-label">Languages and tools shipped in</dt>
+                    <dd class="stat-value" data-count="8" data-suffix="">8</dd>
                 </div>
-                <div class="def-row">
-                    <dt>Android applications</dt>
-                    <dd>
-                        Kotlin with Material 3 theming for module configuration,
-                        including the PingPimp app and the root layer that
-                        applies each tweak.
-                    </dd>
-                </div>
-                <div class="def-row">
-                    <dt>Web interfaces</dt>
-                    <dd>
-                        Astro, HTML, CSS, and JavaScript for module WebUIs,
-                        documentation sites, and this portfolio.
-                    </dd>
-                </div>
-                <div class="def-row">
-                    <dt>Shell automation</dt>
-                    <dd>
-                        Bash scripting for boot-time tuning, maintenance
-                        routines, and installation logic that must survive
-                        every reboot.
-                    </dd>
+                <div class="stat">
+                    <dt class="stat-label">Open source, all of it</dt>
+                    <dd class="stat-value" data-count="100" data-suffix="%">100%</dd>
                 </div>
             </dl>
         </div>
     </section>
 
-    <section class="container section section-rule" aria-labelledby="writing">
-        <div class="section-head">
-            <p class="label">03 / Writing</p>
-            <h2 id="writing">Engineering notes</h2>
-            <p class="section-note">
-                Walkthroughs written close to the source code, from boot
-                scripts to daemon loops.
-            </p>
-        </div>
-        <div class="index">
-            {
-                posts.map((post) => (
-                    <PostRow
-                        title={post.data.title}
-                        description={post.data.description}
-                        date={formatDatetime(post.data.publishDate)}
-                        tags={post.data.tags}
-                        href={withBase(`/writing/${post.id}`)}
-                    />
-                ))
-            }
-        </div>
-        <div class="index-foot">
-            <a class="u-link" href={withBase('/writing')}>View all writing</a>
-        </div>
-    </section>
-
-    <section class="container section section-rule" aria-labelledby="profile">
+    <!-- ================= About ================= -->
+    <section class="container section" aria-labelledby="about">
+        <SectionHead
+            label="01 / About"
+            title="A developer who works below the interface"
+            id="about"
+        />
         <div class="split">
-            <div class="split-aside">
+            <div class="reveal">
                 <div class="portrait">
                     <img
                         src={profileImg.src}
@@ -170,40 +121,180 @@ const posts = (await getCollection('posts'))
                     />
                 </div>
             </div>
-            <div class="section-head" style="margin-bottom: 0">
-                <p class="label">04 / Profile</p>
-                <h2 id="profile">A developer who works below the interface</h2>
-                <p class="section-note">
-                    I tune Android where most software never reaches: the
-                    rendering pipeline, thermal governors, network buffers,
-                    memory reclaim, and idle power draw. The work is
-                    distributed as modules, and every line is published for
-                    anyone to audit.
-                </p>
+            <div class="reveal">
+                <div class="prose">
+                    <p>{ME.aboutMe}</p>
+                    <p>
+                        Alongside development, I study Islamic religious education at
+                        Nahdlatul Ulama Islamic University in Jepara, and I have
+                        carried both studies in parallel since 2021. The university
+                        work continues; the modules ship as they become ready.
+                    </p>
+                </div>
                 <div class="hero-cta">
-                    <a class="btn btn-secondary" href={withBase('/about')}
-                        >Read the full profile</a
-                    >
+                    <md-outlined-button href={withBase('/about')} has-icon>
+                        <span class="msr" slot="icon" aria-hidden="true">person</span>
+                        Read the full profile
+                    </md-outlined-button>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="band on-ink">
-        <div class="container band-inner">
-            <div>
-                <h2>Let's discuss the next module<span class="dot">.</span></h2>
-                <p>
-                    Companies and teams that need system-level Android work can
-                    reach me directly. The portfolio, the writing, and every
-                    source repository on this site are open for review.
-                </p>
+    <!-- ================= Skills ================= -->
+    <section class="container section" aria-labelledby="skills">
+        <SectionHead
+            label="02 / Skills"
+            title="What I write"
+            id="skills"
+            note="System-level work that ships as installable, auditable open source."
+        />
+        <div class="skill-grid">
+            {
+                hardSkills.map((skill) => (
+                    <div class="skill reveal">
+                        <span class="skill-icon" aria-hidden="true">
+                            <span class="msr msr--fill">{SKILL_ICONS[skill.icon] ?? 'code'}</span>
+                        </span>
+                        <div>
+                            <h3>{skill.name}</h3>
+                            <p>{skill.description}</p>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </section>
+
+    <!-- ================= Projects ================= -->
+    <section class="container section" aria-labelledby="work">
+        <SectionHead
+            label="03 / Projects"
+            title="Modules in production"
+            id="work"
+            note="The seven modules I maintain. Each solves one system-level problem, and every source is public."
+        />
+        <div class="card-grid">
+            {
+                projects.map((project, i) => (
+                    <ProjectCard
+                        index={i}
+                        title={project.data.title}
+                        summary={project.data.summary}
+                        tags={project.data.tags}
+                        year={String(new Date(project.data.startDate).getFullYear())}
+                        href={withBase(`/work/${project.id}`)}
+                        url={project.data.url}
+                    />
+                ))
+            }
+        </div>
+        <div class="index-foot">
+            <md-text-button href={withBase('/work')} has-icon>
+                <span class="msr" slot="icon" aria-hidden="true">arrow_forward</span>
+                View all modules in detail
+            </md-text-button>
+        </div>
+    </section>
+
+    <!-- ================= Experience & education ================= -->
+    <section class="container section" aria-labelledby="experience">
+        <SectionHead
+            label="04 / Experience"
+            title="The practice so far"
+            id="experience"
+        />
+        <div class="index reveal">
+            <ul class="timeline">
+                {
+                    workExperience.map((job) => (
+                        <li class="timeline-entry">
+                            <p class="timeline-when">{formatRange(job.startDate, job.endDate)}</p>
+                            <div>
+                                <h3>{job.title}</h3>
+                                <p class="org">{job.company} · {job.location}</p>
+                                <p>{job.description}</p>
+                            </div>
+                        </li>
+                    ))
+                }
+                {
+                    education.map((ed) => (
+                        <li class="timeline-entry">
+                            <p class="timeline-when">{formatRange(ed.startDate)}</p>
+                            <div>
+                                <h3>{ed.title}</h3>
+                                <p class="org">{ed.school} · {ed.location}</p>
+                                <p>{ed.description}</p>
+                            </div>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+    </section>
+
+    <!-- ================= Writing ================= -->
+    <section class="container section" aria-labelledby="writing">
+        <SectionHead
+            label="05 / Writing"
+            title="Engineering notes"
+            id="writing"
+            note="Walkthroughs written close to the source code, from boot scripts to daemon loops."
+        />
+        <div class="index">
+            {
+                posts.map((post, i) => (
+                    <PostRow
+                        index={i}
+                        title={post.data.title}
+                        description={post.data.description}
+                        date={formatDatetime(post.data.publishDate)}
+                        tags={post.data.tags}
+                        href={withBase(`/writing/${post.id}`)}
+                    />
+                ))
+            }
+        </div>
+        <div class="index-foot">
+            <md-text-button href={withBase('/writing')} has-icon>
+                <span class="msr" slot="icon" aria-hidden="true">arrow_forward</span>
+                View all writing
+            </md-text-button>
+        </div>
+    </section>
+
+    <!-- ================= Contact ================= -->
+    <div class="container">
+        <div class="contact-band reveal">
+            <div class="contact-band-inner">
+                <div>
+                    <h2>Let's discuss the next module.</h2>
+                    <p>
+                        Companies and teams that need system-level Android work can
+                        reach me directly. The portfolio, the writing, and every
+                        source repository on this site are open for review.
+                    </p>
+                </div>
+                <md-filled-button href={withBase('/contact')} has-icon>
+                    <span class="msr" slot="icon" aria-hidden="true">send</span>
+                    Write to Stan
+                </md-filled-button>
             </div>
-            <div class="band-cta">
-                <a class="btn btn-primary" href={withBase('/contact')}
-                    >Write to Stan</a
-                >
-            </div>
+        </div>
+        <div class="social-row" aria-label="Find Stan elsewhere">
+            {
+                socials.map((social) => (
+                    <md-icon-button
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${social.name} profile`}
+                    >
+                        <span class="msr" aria-hidden="true">{SOCIAL_ICONS[social.name] ?? 'link'}</span>
+                    </md-icon-button>
+                ))
+            }
         </div>
     </div>
 </Layout>
