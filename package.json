@@ -1,25 +1,14 @@
 {
   "name": "serenity-astro-portfolio",
   "type": "module",
-  "version": "1.2.0",
-  "description": "A free and open-source portfolio and blog template built with Astro 5, Tailwind CSS, and MDX.",
+  "version": "3.0.0",
+  "description": "Portfolio of Stan, Android module developer. Astro 5, MDX, hand-written design system.",
   "license": "MIT",
   "private": true,
   "author": {
     "name": "@fuckyoustan",
     "url": "https://github.com/fuckyoustan"
   },
-  "homepage": "https://fuckyoustan.github.io",
-  "keywords": [
-    "serenity-astro-portfolio",
-    "portfolio",
-    "blog",
-    "astro",
-    "react",
-    "tailwindcss",
-    "typescript",
-    "shadcn"
-  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/fuckyoustan/Serenity-Astro-Portfolio.git"
@@ -34,27 +23,8 @@
   "dependencies": {
     "@astrojs/check": "^0.9.4",
     "@astrojs/mdx": "^4.0.2",
-    "@astrojs/react": "^4.1.1",
     "@astrojs/sitemap": "^3.2.1",
-    "@astrojs/tailwind": "^5.1.3",
-    "@radix-ui/react-slot": "^1.1.1",
-    "@radix-ui/react-tabs": "^1.1.1",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
     "astro": "^5.0.9",
-    "astro-icon": "^1.1.2",
-    "class-variance-authority": "^0.7.0",
-    "clsx": "^2.1.1",
-    "extract-colors": "^4.1.0",
-    "lucide-react": "^0.456.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "tailwind-merge": "^2.5.4",
-    "tailwindcss": "^3.4.14",
-    "tailwindcss-animate": "^1.0.7",
     "typescript": "^5.6.3"
-  },
-  "devDependencies": {
-    "@tailwindcss/typography": "^0.5.15"
   }
 }

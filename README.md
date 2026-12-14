@@ -1,139 +1,40 @@
-# Serenity Astro Portfolio
+# Stan, Android Module Developer
 
-A free and open-source portfolio and blog template built with Astro 5, Tailwind CSS, and MDX
+Portfolio of Stan (@fuckyoustan), a self-taught Android module developer from
+Indonesia. Seven open-source Magisk and KernelSU modules for rendering,
+thermal, network, memory, and battery performance, plus engineering notes on
+how they work.
 
-**Live:** <https://fuckyoustan.github.io>
+Live at <https://fuckyoustan.github.io>.
 
-<a href="https://astro.build"><img src="https://astro.badg.es/v2/built-with-astro/tiny.svg" alt="Built with Astro" width="120" height="20"></a>
+## Stack
 
-## Features
+- [Astro 5](https://astro.build) with MDX content collections and a sitemap
+- Hand-written CSS design system (no UI framework)
+- Fraunces (display serif) and Instrument Sans (body), served from the
+  Fontsource CDN
 
-- Built on Astro v5, with view transitions between pages
-- Light and dark mode, and the theme you pick survives navigation
-- MDX blog with tags, cover images, and per-post Open Graph metadata
-- Projects as a content collection, each with its own detail page
-- Tailwind CSS plus shadcn-style React components
-- TypeScript across the whole codebase
-- Sitemap generated at build time
-- Responsive from phone to desktop
+The design direction, tokens, and the contrast values behind them live in
+[DESIGN.md](./DESIGN.md).
 
-## Getting started
+## Commands
 
-Prerequisites: Node.js 18 or higher, and npm.
+| Command           | Action                                       |
+| ----------------- | -------------------------------------------- |
+| `npm run dev`     | Start the local dev server                   |
+| `npm run build`   | Type-check with `astro check`, then build     |
+| `npm run preview` | Preview the production build locally         |
 
-```sh
-git clone https://github.com/fuckyoustan/Serenity-Astro-Portfolio.git
-cd Serenity-Astro-Portfolio
-npm install
-npm run dev
-```
+## Structure
 
-Then open <http://localhost:4321>. `npm run build` runs `astro check` and produces the static site in `dist/`; `npm run preview` serves that build locally.
+- `src/pages/work` and `src/pages/writing`: the two content indexes
+- `src/content/projects`, `src/content/posts`: MDX content collections
+- `src/data`: identity, roles, education, languages, and toolset
+- `src/styles/globals.css`: the complete design system
 
-## Project structure
-
-| Path | What it holds |
-| --- | --- |
-| `src/config.ts` | All personal configuration: SITE, ME, SOCIALS |
-| `src/content/posts/` | Blog posts as `.mdx`, covers in `posts/images/` |
-| `src/content/projects/` | Projects as `.mdx`, covers in `projects/images/` |
-| `src/content/config.ts` | The schemas for both content collections |
-| `src/data/` | Menu, jobs, education, skills, and languages |
-| `src/components/` | Astro components, plus the React UI pieces |
-| `src/layouts/` | The base layout, head, and theme script |
-| `src/pages/` | Routes: home, projects, blog, and 404 |
-| `src/lib/` | Utilities, including `withBase()` for base-path-safe links |
-| `src/styles/` | Global styles |
-| `src/assets/`, `src/icons/` | Images and SVG icons |
-| `public/` | Static files served as-is |
-| `tailwind.config.mjs` | Tailwind setup and the color tokens |
-
-## Configuration
-
-Edit `src/config.ts`. It has three sections.
-
-### SITE
-
-Site-level metadata used in the head and by search engines.
-
-| Property | Type | Description |
-| --- | --- | --- |
-| `website` | string | Your deployed URL |
-| `title` | string | Site title used in the header and meta tags |
-| `description` | string | Site description for search engines |
-| `tags` | string[] | Keywords |
-| `ogImage` | string | Image for social shares |
-| `logo`, `logoText` | string | The brand mark in the header |
-| `lang` | string | Page language |
-| `favicon` | string | Favicon path |
-| `repository` | string | URL of this repository |
-| `author` | string | Your name |
-| `profile` | string | URL of your online profile |
-
-### ME
-
-Your name, handle, profession, profile picture, the profile facts shown on the home page, contact info, and the about text.
-
-### SOCIALS
-
-A list of `{ name, url, icon, show }` entries. Icons live in `src/icons/`. Set `show: false` for platforms you do not use.
-
-## Writing a blog post
-
-Create a `.mdx` file in `src/content/posts/`:
-
-```mdx
----
-title: "My post title"
-description: "One or two sentences, shown on the blog list and in search results."
-publishDate: 2026-11-10T11:30:00
-tags: ["Android", "Module Development"]
-cover:
-  src: ./images/my-post.png
-  alt: "What the cover shows"
----
-```
-
-Optional fields: `updateDate`, `author`, `relatedPosts`.
-
-Put the cover in `src/content/posts/images/`. The blog lists posts newest first, sorted by `publishDate`; give same-day posts different times to control their order.
-
-For internal links, use the `withBase()` helper so links keep working when the site is served from a subpath:
-
-```mdx
-import {withBase} from "@/lib/utils";
-
-Read my <a href={withBase('/projects')}>projects page</a> or
-<a href={withBase('/blog/magisk-module-anatomy/')}>Anatomy of a Magisk module</a>.
-```
-
-## Adding a project
-
-Create a `.mdx` file in `src/content/projects/` with `title`, `summary`, `tags`, `startDate`, `endDate`, `url`, and `cover`, plus an optional `ogImage`. Covers go in `src/content/projects/images/`.
-
-## Deployment
-
-The live site is served by GitHub Pages at <https://fuckyoustan.github.io>, the root-domain repo
-[fuckyoustan/fuckyoustan.github.io](https://github.com/fuckyoustan/fuckyoustan.github.io). That repo rebuilds from this
-repository (nightly, or on demand from its Actions tab), so every push to `main` here lands on the live site. The build
-can also target other hosts (see `astro.config.mjs`):
-
-```sh
-# GitHub Pages root domain (default)
-npm run build
-
-# Any other origin, or a subpath
-SITE_URL=https://example.com ASTRO_BASE=/repo-name npm run build
-```
-
-`withBase()` in `src/lib/utils.ts` prefixes internal links with `ASTRO_BASE`, so the same build works from any path. Any static host can serve the `dist/` folder.
-
-Fonts load from the fontsource CDN (jsDelivr) at the exact faces and weights declared in `src/styles/globals.css`, so the repository carries no binary font assets.
-
-## Contributing
-
-Issues and pull requests are welcome at [github.com/fuckyoustan/Serenity-Astro-Portfolio](https://github.com/fuckyoustan/Serenity-Astro-Portfolio).
+Old `/projects` and `/blog` URLs are kept alive through the redirects in
+`astro.config.mjs`.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. The project site content belongs to its author.
