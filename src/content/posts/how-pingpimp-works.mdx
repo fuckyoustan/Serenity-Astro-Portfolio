@@ -10,9 +10,9 @@ cover:
 
 import {withBase} from "@/lib/utils";
 
-<a href={withBase('/projects/pingpimp')}>PingPimp</a> is my network tuning module. The pitch on the <a href="https://github.com/fuckyoustan/PingPimp" target="_blank" rel="noopener noreferrer">repo</a> is one line: real iptables, real traffic control, and a WebUI, instead of the placebo build.prop edits most network modules ship. This post is the long version: how the pieces actually fit together, from boot to the daemon loop that reacts when your phone hops from Wi-Fi to mobile data.
+<a href={withBase('/work/pingpimp')}>PingPimp</a> is my network tuning module. The pitch on the <a href="https://github.com/fuckyoustan/PingPimp" target="_blank" rel="noopener noreferrer">repo</a> is one line: real iptables, real traffic control, and a WebUI, instead of the placebo build.prop edits most network modules ship. This post is the long version: how the pieces actually fit together, from boot to the daemon loop that reacts when your phone hops from Wi-Fi to mobile data.
 
-The module has three parts. A short `service.sh` bootstraps the environment. A single C binary, `PingPimp` (about 1,800 lines), does the real work. And a KernelSU WebUI dashboard drives it, writing small state files into the module directory that the binary reads. The same pattern as <a href={withBase('/blog/magisk-module-anatomy/')}>any Magisk module</a>, just with a compiler in the toolchain.
+The module has three parts. A short `service.sh` bootstraps the environment. A single C binary, `PingPimp` (about 1,800 lines), does the real work. And a KernelSU WebUI dashboard drives it, writing small state files into the module directory that the binary reads. The same pattern as <a href={withBase('/writing/magisk-module-anatomy/')}>any Magisk module</a>, just with a compiler in the toolchain.
 
 ## Install and boot
 

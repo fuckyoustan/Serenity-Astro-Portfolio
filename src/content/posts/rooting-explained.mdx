@@ -10,7 +10,7 @@ cover:
 
 import {withBase} from "@/lib/utils";
 
-Every module on my <a href={withBase('/projects')}>projects page</a> starts with the same requirement: a rooted device. This post explains what that actually means, how the current rooting methods work, and what you trade for the access. If you have never rooted a phone before, read this before you flash anything.
+Every module on my <a href={withBase('/work')}>projects page</a> starts with the same requirement: a rooted device. This post explains what that actually means, how the current rooting methods work, and what you trade for the access. If you have never rooted a phone before, read this before you flash anything.
 
 ## What root actually is
 
@@ -28,7 +28,7 @@ The old method, modifying the `/system` partition directly, is dead. Every curre
 - **KernelSU** takes root into the kernel itself. It ships as a GKI-compatible kernel or a patch to your kernel, and grants `su` in kernel space. No boot image patching needed after the kernel is in place.
 - **APatch** patches the kernel image directly, similar in spirit to KernelSU but without requiring a custom kernel build.
 
-All three speak the same module format, which is why my modules install identically on Magisk, KernelSU, and APatch. If you want to know how that format works, read <a href={withBase('/blog/magisk-module-anatomy/')}>Anatomy of a Magisk module</a>.
+All three speak the same module format, which is why my modules install identically on Magisk, KernelSU, and APatch. If you want to know how that format works, read <a href={withBase('/writing/magisk-module-anatomy/')}>Anatomy of a Magisk module</a>.
 
 ## Step 1: unlock the bootloader
 
@@ -68,7 +68,7 @@ If you see `uid=0`, the phone is rooted. The whole process takes about fifteen m
 
 Concrete things root gives you, all of which I use myself:
 
-- **The Magisk module ecosystem.** Thermal management, network tuning, system UI changes, all installed and removed without touching a partition. My <a href={withBase('/projects')}>own modules</a> live here.
+- **The Magisk module ecosystem.** Thermal management, network tuning, system UI changes, all installed and removed without touching a partition. My <a href={withBase('/work')}>own modules</a> live here.
 - **System-wide ad blocking.** A module replaces the hosts file, so ads die at DNS resolution level for every app, not just the browser.
 - **Real backups.** Apps like Swift Backup can copy app data, not just APKs. When you switch devices or factory reset, your game saves and app states come with you.
 - **Bloatware removal.** Carrier and OEM apps can be uninstalled for real, per user profile, without a PC.
@@ -88,4 +88,4 @@ The costs are just as concrete:
 
 For me, yes. I develop and maintain modules, so root is a tool of the trade, and I accept the trade-offs knowingly. For a phone that runs your banking apps and that you cannot afford to have down for an evening of recovery work, the honest answer is that the costs may not be worth the gains.
 
-If you decide to go ahead, start with the <a href={withBase('/blog/magisk-module-anatomy/')}>module anatomy post</a> to understand what you will be installing afterward, and then the <a href={withBase('/projects')}>projects page</a> for what to install first.
+If you decide to go ahead, start with the <a href={withBase('/writing/magisk-module-anatomy/')}>module anatomy post</a> to understand what you will be installing afterward, and then the <a href={withBase('/work')}>projects page</a> for what to install first.

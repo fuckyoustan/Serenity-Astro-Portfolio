@@ -1,0 +1,117 @@
+---
+import { getCollection, type CollectionEntry, render } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import { withBase, formatDatetime } from '@/lib/utils';
+
+export async function getStaticPaths() {
+    const projects = (await getCollection('projects')).sort(
+        (a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf()
+    );
+    const total = projects.length;
+    return projects.map((project, i) => ({
+        params: { id: project.id },
+        props: {
+            project,
+            index: i,
+            total,
+            older: projects[(i + 1) % total],
+            newer: projects[(i - 1 + total) % total],
+        },
+    }));
+}
+
+interface Props {
+    project: CollectionEntry<'projects'>;
+    index: number;
+    total: number;
+    older: CollectionEntry<'projects'>;
+    newer: CollectionEntry<'projects'>;
+}
+
+const { project, index, total, older, newer } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, startDate, endDate, tags, url, website } =
+    project.data;
+---
+
+<Layout title={title} description={summary}>
+    <div class="container">
+        <div class="page-head">
+            <p style="margin-bottom: 1.75rem">
+                <a class="u-link" href={withBase('/work')}>All modules</a>
+            </p>
+            <p class="label">
+                Module {String(index + 1).padStart(2, '0')} /{' '}
+                {String(total).padStart(2, '0')}
+            </p>
+            <h1>{title}</h1>
+            <p class="page-note lead">{summary}</p>
+        </div>
+
+        <figure class="figure">
+            <img
+                src={project.data.cover.src}
+                alt={`Cover artwork for ${title}`}
+                width={project.data.cover.width}
+                height={project.data.cover.height}
+                loading="lazy"
+                decoding="async"
+            />
+        </figure>
+
+        <dl class="meta-list" style="margin-top: 3rem">
+            <div class="meta-row">
+                <dt>Started</dt>
+                <dd>{formatDatetime(startDate)}</dd>
+            </div>
+            <div class="meta-row">
+                <dt>Last revision</dt>
+                <dd>{formatDatetime(endDate)}</dd>
+            </div>
+            <div class="meta-row">
+                <dt>Stack</dt>
+                <dd>{tags.join(' · ')}</dd>
+            </div>
+            <div class="meta-row">
+                <dt>Repository</dt>
+                <dd>
+                    <a class="u-link" href={url} target="_blank" rel="noopener noreferrer"
+                        >View on GitHub</a
+                    >
+                </dd>
+            </div>
+            {
+                website && (
+                    <div class="meta-row">
+                        <dt>Project site</dt>
+                        <dd>
+                            <a
+                                class="u-link"
+                                href={website}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Visit the project site
+                            </a>
+                        </dd>
+                    </div>
+                )
+            }
+        </dl>
+
+        <article class="prose" style="margin-top: 3rem">
+            <Content />
+        </article>
+
+        <nav class="pager" style="margin-top: 4rem" aria-label="Module navigation">
+            <a href={withBase(`/work/${older.id}`)}>
+                <span class="pager-label">Previous module</span>
+                <span class="pager-title">{older.data.title}</span>
+            </a>
+            <a href={withBase(`/work/${newer.id}`)}>
+                <span class="pager-label">Next module</span>
+                <span class="pager-title">{newer.data.title}</span>
+            </a>
+        </nav>
+    </div>
+</Layout>

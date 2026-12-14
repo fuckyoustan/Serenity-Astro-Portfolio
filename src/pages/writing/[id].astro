@@ -1,0 +1,76 @@
+---
+import { getCollection, type CollectionEntry, render } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import { withBase, formatDatetime } from '@/lib/utils';
+
+export async function getStaticPaths() {
+    const posts = (await getCollection('posts')).sort(
+        (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+    );
+    const total = posts.length;
+    return posts.map((post, i) => ({
+        params: { id: post.id },
+        props: {
+            post,
+            index: i,
+            total,
+            older: posts[(i + 1) % total],
+            newer: posts[(i - 1 + total) % total],
+        },
+    }));
+}
+
+interface Props {
+    post: CollectionEntry<'posts'>;
+    index: number;
+    total: number;
+    older: CollectionEntry<'posts'>;
+    newer: CollectionEntry<'posts'>;
+}
+
+const { post, older, newer } = Astro.props;
+const { Content } = await render(post);
+const { title, description, publishDate, tags, cover } = post.data;
+const coverAlt = cover.alt ?? title;
+---
+
+<Layout title={title} description={description}>
+    <div class="container">
+        <div class="page-head">
+            <p style="margin-bottom: 1.75rem">
+                <a class="u-link" href={withBase('/writing')}>All writing</a>
+            </p>
+            <p class="label">
+                Note · {formatDatetime(publishDate)} · {tags.join(' · ')}
+            </p>
+            <h1>{title}</h1>
+            <p class="page-note lead">{description}</p>
+        </div>
+
+        <figure class="figure">
+            <img
+                src={cover.src.src}
+                alt={coverAlt}
+                width={cover.src.width}
+                height={cover.src.height}
+                loading="lazy"
+                decoding="async"
+            />
+        </figure>
+
+        <article class="prose" style="margin-top: 3rem">
+            <Content />
+        </article>
+
+        <nav class="pager" style="margin-top: 4rem" aria-label="Note navigation">
+            <a href={withBase(`/writing/${older.id}`)}>
+                <span class="pager-label">Previous note</span>
+                <span class="pager-title">{older.data.title}</span>
+            </a>
+            <a href={withBase(`/writing/${newer.id}`)}>
+                <span class="pager-label">Next note</span>
+                <span class="pager-title">{newer.data.title}</span>
+            </a>
+        </nav>
+    </div>
+</Layout>

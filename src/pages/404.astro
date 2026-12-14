@@ -1,46 +1,16 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { withBase } from '../lib/utils';
+import Layout from '@/layouts/Layout.astro';
+import { withBase } from '@/lib/utils';
 ---
 
-<Layout title="404 | Stan" description="Page not found.">
-  <section class="nf" aria-label="Page not found">
-    <h1 class="nf-title">Page not found.</h1>
-    <p class="nf-line">This page never shipped. Everything that did lives one click away.</p>
-    <div class="nf-actions">
-      <a class="btn btn-filled" href={withBase('/')}>Back to home</a>
-      <a class="btn btn-text" href={withBase('/projects')}>
-        Browse the modules <span aria-hidden="true">→</span>
-      </a>
-      <a class="btn btn-text" href={withBase('/blog')}>
-        Read the docs <span aria-hidden="true">→</span>
-      </a>
+<Layout title="Page not found">
+    <div class="container error-page">
+        <p class="label">Error</p>
+        <h1 class="num">404<span>.</span></h1>
+        <p>
+            The page you requested does not exist on this site. It may have
+            been moved when the portfolio was rebuilt.
+        </p>
+        <a class="btn btn-secondary" href={withBase('/')}>Return to the portfolio</a>
     </div>
-  </section>
 </Layout>
-
-<style>
-  .nf {
-    max-width: 760px;
-    margin-inline: auto;
-    padding-inline: var(--gutter);
-    padding-block: clamp(5rem, 15vh, 8.5rem) 9rem;
-    text-align: center;
-  }
-  .nf-title {
-    font-size: clamp(2.4rem, 6vw, 3.8rem);
-    letter-spacing: -0.02em;
-    margin-bottom: 1.1rem;
-  }
-  .nf-line {
-    color: var(--md-on-surface-variant);
-    max-width: 46ch;
-    margin: 0 auto 2.6rem;
-  }
-  .nf-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.9rem 1.1rem;
-  }
-</style>

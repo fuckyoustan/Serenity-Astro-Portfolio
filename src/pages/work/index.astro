@@ -1,0 +1,93 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import ProjectRow from '@/components/ProjectRow.astro';
+import { withBase } from '@/lib/utils';
+
+const projects = (await getCollection('projects')).sort(
+    (a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf()
+);
+
+const featuredSlug = 'pingpimp';
+const featured = projects.find((p) => p.id === featuredSlug) as
+    | CollectionEntry<'projects'>
+    | undefined;
+const rest = projects.filter((p) => p.id !== featuredSlug);
+---
+
+<Layout title="Work">
+    <div class="container">
+        <div class="page-head">
+            <p class="label">Index</p>
+            <h1>Open-source modules</h1>
+            <p class="page-note">
+                Seven Magisk and KernelSU modules. Each one addresses a single
+                system-level problem on Android, and every source is public.
+            </p>
+        </div>
+
+        <div class="index">
+            {
+                featured && (
+                    <a
+                        class="index-row featured"
+                        href={withBase(`/work/${featured.id}`)}
+                    >
+                        <figure>
+                            <img
+                                src={featured.data.cover.src}
+                                alt={`Cover artwork for ${featured.data.title}`}
+                                width={featured.data.cover.width}
+                                height={featured.data.cover.height}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </figure>
+                        <span class="row-body">
+                            <span class="row-title">{featured.data.title}</span>
+                            <span class="row-summary">
+                                {featured.data.summary}
+                            </span>
+                            <span class="row-tags">
+                                {new Date(featured.data.startDate).getFullYear()} · {' '}
+                                {featured.data.tags.join(' · ')}
+                            </span>
+                        </span>
+                    </a>
+                )
+            }
+            {
+                rest.map((project, i) => (
+                    <ProjectRow
+                        index={i + 2}
+                        title={project.data.title}
+                        summary={project.data.summary}
+                        tags={project.data.tags}
+                        year={String(
+                            new Date(project.data.startDate).getFullYear()
+                        )}
+                        href={withBase(`/work/${project.id}`)}
+                    />
+                ))
+            }
+        </div>
+    </div>
+
+    <div class="band on-ink">
+        <div class="container band-inner">
+            <div>
+                <h2>Need a module that does not exist yet<span class="dot">?</span></h2>
+                <p>
+                    Every module on this page started as a specific request or a
+                    specific frustration. Describe the problem and it becomes a
+                    scope.
+                </p>
+            </div>
+            <div class="band-cta">
+                <a class="btn btn-primary" href={withBase('/contact')}
+                    >Write to Stan</a
+                >
+            </div>
+        </div>
+    </div>
+</Layout>

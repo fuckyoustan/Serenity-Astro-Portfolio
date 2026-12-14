@@ -1,0 +1,103 @@
+---
+import { menu } from '@/data/menu';
+import { withBase, normalizePath } from '@/lib/utils';
+
+const current = normalizePath(Astro.url.pathname);
+const items = menu.map((item) => {
+    const href = normalizePath(withBase(item.href));
+    const active =
+        item.href === '/'
+            ? current === '/'
+            : current === href || current.startsWith(`${href}/`);
+    return { ...item, active };
+});
+---
+
+<header class="masthead">
+    <div class="container masthead-inner">
+        <a class="wordmark" href={withBase('/')} aria-label="Stan, back to the home page"
+            >Stan<span>.</span></a
+        >
+        <nav aria-label="Primary">
+            <ul class="primary-nav">
+                {
+                    items.map((item) => (
+                        <li>
+                            <a
+                                href={withBase(item.href)}
+                                aria-current={item.active ? 'page' : undefined}
+                            >
+                                {item.label}
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </nav>
+        <button
+            class="menu-btn"
+            id="menuBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menuPanel"
+            aria-label="Open menu"
+        >
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </div>
+    <div class="menu-panel" id="menuPanel">
+        <div class="container">
+            <ul>
+                {
+                    items.map((item) => (
+                        <li>
+                            <a
+                                href={withBase(item.href)}
+                                aria-current={item.active ? 'page' : undefined}
+                            >
+                                {item.label}
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+    </div>
+</header>
+
+<script>
+    const btn = document.getElementById('menuBtn');
+    const panel = document.getElementById('menuPanel');
+
+    if (btn && panel) {
+        const setOpen = (open: boolean) => {
+            btn.setAttribute('aria-expanded', String(open));
+            btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            if (open) {
+                panel.setAttribute('data-open', '');
+            } else {
+                panel.removeAttribute('data-open');
+            }
+        };
+
+        btn.addEventListener('click', () => {
+            setOpen(btn.getAttribute('aria-expanded') !== 'true');
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (
+                event.key === 'Escape' &&
+                btn.getAttribute('aria-expanded') === 'true'
+            ) {
+                setOpen(false);
+                btn.focus();
+            }
+        });
+
+        panel.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setOpen(false));
+        });
+    }
+</script>

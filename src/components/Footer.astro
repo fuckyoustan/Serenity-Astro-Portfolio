@@ -1,135 +1,47 @@
 ---
-import { Icon } from 'astro-icon/components';
-import { SITE, SOCIALS, ME } from '@/config';
+import { SITE, SOCIALS } from '@/config';
+import { menu } from '@/data/menu';
+import { withBase } from '@/lib/utils';
 
-const visibleSocials = SOCIALS.filter((s) => s.show);
 const year = new Date().getFullYear();
+const socials = SOCIALS.filter((s) => s.show);
 ---
 
-<footer class="site-foot band">
-  <div class="wrap foot-grid">
-    <div class="foot-brand">
-      <p class="wordmark foot-mark">Stan<span class="dot">.</span></p>
-      <p class="foot-line">
-        Magisk and KernelSU modules for Android rendering, thermal, network, memory, and battery
-        performance. Everything ships open source from
-        <a href={SITE.repository} target="_blank" rel="noopener">the repository</a>.
-      </p>
-    </div>
-
-    <div class="foot-side">
-      <ul class="foot-socials" aria-label="Profiles">
-        {visibleSocials.map((s) => (
-          <li>
-            <a
-              class="social-btn"
-              href={s.url}
-              target="_blank"
-              rel="me noopener"
-              aria-label={`${s.name} profile`}
+<footer class="footer on-ink">
+    <div class="container footer-inner">
+        <div class="footer-top">
+            <a class="wordmark" href={withBase('/')} aria-label="Stan, back to the home page"
+                >Stan<span>.</span></a
             >
-              <Icon name={s.icon} />
-            </a>
-          </li>
-        ))}
-        <li>
-          <a class="social-btn" href={`mailto:${ME.contactInfo.email}`} aria-label="Email Stan">
-            <Icon name="message-2-fill" />
-          </a>
-        </li>
-      </ul>
-      <a class="foot-source" href={SITE.repository} target="_blank" rel="noopener">
-        Source on GitHub <span aria-hidden="true">↗</span>
-      </a>
+            <nav aria-label="Footer">
+                <ul class="footer-nav">
+                    {
+                        menu.map((item) => (
+                            <li>
+                                <a href={withBase(item.href)}>{item.label}</a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </nav>
+            <div class="footer-socials">
+                {
+                    socials.map((social) => (
+                        <a href={social.url} target="_blank" rel="noopener noreferrer">
+                            {social.name}
+                        </a>
+                    ))
+                }
+            </div>
+        </div>
+        <div class="footer-base">
+            <p>© {year} Stan. All rights reserved.</p>
+            <p>
+                Built with Astro, deployed from
+                <a href={SITE.repository} target="_blank" rel="noopener noreferrer"
+                    >the repository</a
+                >.
+            </p>
+        </div>
     </div>
-  </div>
-
-  <div class="wrap">
-    <p class="foot-legal">© {year} Stan. Built with the same hands that build the modules.</p>
-  </div>
 </footer>
-
-<style>
-  .site-foot {
-    padding-block: clamp(3rem, 6vw, 4.5rem) 2.25rem;
-  }
-
-  .foot-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 2rem 3.5rem;
-  }
-
-  .foot-mark {
-    font-size: 1.42rem;
-    margin-bottom: 0.65rem;
-  }
-  .foot-line {
-    color: var(--md-on-surface-variant);
-    max-width: 46ch;
-    font-size: 0.95rem;
-    line-height: 1.6;
-  }
-  .foot-line a {
-    color: var(--md-primary);
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-  }
-
-  .foot-side {
-    display: flex;
-    flex-direction: column;
-    gap: 1.05rem;
-  }
-  .foot-socials {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-  }
-  .social-btn {
-    display: inline-grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--md-surface-container-high);
-    color: var(--md-on-surface-variant);
-    transition:
-      background-color var(--dur-1) var(--ease-standard),
-      color var(--dur-1) var(--ease-standard),
-      transform var(--dur-2) var(--ease-spring);
-  }
-  .social-btn:hover {
-    background: var(--md-secondary-container);
-    color: var(--md-on-secondary-container);
-    transform: translateY(-2px);
-  }
-  .social-btn :global(svg) {
-    width: 20px;
-    height: 20px;
-  }
-  .social-btn :global(svg path) {
-    fill: currentColor;
-  }
-
-  .foot-source {
-    color: var(--md-primary);
-    font-weight: 550;
-    font-size: 0.95rem;
-    text-decoration: none;
-  }
-  .foot-source:hover { text-decoration: underline; text-underline-offset: 0.3em; }
-
-  .foot-legal {
-    margin-top: 2.25rem;
-    color: var(--md-on-surface-variant);
-    font-size: 0.85rem;
-  }
-
-  @media (max-width: 600px) {
-    .foot-grid { flex-direction: column; }
-  }
-</style>
