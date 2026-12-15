@@ -1,8 +1,8 @@
 # DESIGN.md - Stan Portfolio, "Material 3 Expressive atelier" direction (v4)
 
 Owner: Stan (@fuckyoustan), Android module developer. Audience: companies and
-recruiters evaluating a system-level Android engineer. Direction supplied by
-the owner: a full redesign in the Material 3 Expressive theme, built under the
+recruiters evaluating a system-level Android engineer. Direction supplied by the
+owner: a full redesign in the Material 3 Expressive theme, built under the
 antislop filter.
 
 Reading this as: an engineering portfolio for company audiences, in a Material 3
