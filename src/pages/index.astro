@@ -15,59 +15,108 @@ const posts = (await getCollection('posts'))
     .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
     .slice(0, 2);
 
-// Real, sourced facts: the count comes from the collection, the year from
-// the earliest module start date. No invented numbers (R-17).
+// Real, sourced facts: the counts come from the collection and the
+// calendar; nothing is invented (R-17).
 const moduleCount = projects.length;
 const since = Math.min(
     ...projects.map((p) => new Date(p.data.startDate).getFullYear())
 );
+const yearsMaintaining = new Date().getFullYear() - since;
 ---
 
 <Layout>
-    <!-- Hero: statement, portrait plate, two actions, one line of facts -->
+    <!-- Hero: centered statement stack with greeting pill, accent
+         headline, animated stats, and two pill actions. -->
     <section class="container hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-            <h1 class="h-display" id="hero-title">
-                Android performance, tuned below the app layer.
-            </h1>
-            <p class="lead">
-                I am {ME.name}, a self-taught developer from Indonesia. I write
-                Magisk and KernelSU modules that adjust how Android renders,
-                manages memory, heat, and idle power. Every module ships as
-                open source.
-            </p>
-            <div class="cta-row">
-                <md-filled-button touch href={withBase('/work')}>
-                    See the modules
-                </md-filled-button>
-                <md-text-button touch href={withBase('/contact')}>
-                    Write to Stan
-                </md-text-button>
-            </div>
-            <p class="facts" aria-label="Portfolio facts">
-                <span>{moduleCount} modules in production ·</span>
-                <span>Maintained since {since} ·</span>
-                <span>Every source public</span>
-            </p>
-        </div>
-        <div class="portrait-plate">
+        <p class="hero-greeting">
             <img
                 src={profileImg.src}
-                alt="Portrait of Stan"
+                alt=""
                 width={profileImg.width}
                 height={profileImg.height}
-                fetchpriority="high"
                 decoding="async"
             />
+            <span>Halo! I'm {ME.name}</span>
+            <span class="msr" aria-hidden="true">waving_hand</span>
+        </p>
+        <h1 class="h-display" id="hero-title">
+            <span class="accent">Android performance</span>, tuned below
+            the app layer.
+        </h1>
+        <p class="lead">
+            Self-taught developer from Indonesia. I write Magisk and
+            KernelSU modules that adjust how Android renders, manages
+            memory, heat, and idle power. Every module ships as open
+            source.
+        </p>
+        <ul class="hero-stats" aria-label="Portfolio facts">
+            <li class="stat">
+                <span class="stat-value" data-count={moduleCount}>
+                    {moduleCount}
+                </span>
+                <span class="stat-label">Modules in production</span>
+            </li>
+            <li class="stat">
+                <span
+                    class="stat-value"
+                    data-count={yearsMaintaining}
+                    data-suffix="+"
+                >
+                    {yearsMaintaining}+
+                </span>
+                <span class="stat-label">Years maintaining</span>
+            </li>
+            <li class="stat">
+                <span class="stat-value" data-count="100" data-suffix="%">
+                    100%
+                </span>
+                <span class="stat-label">Open source</span>
+            </li>
+        </ul>
+        <div class="cta-row">
+            <md-filled-button touch href={withBase('/work')}>
+                See the modules
+            </md-filled-button>
+            <md-filled-tonal-button touch href={withBase('/contact')}>
+                Write to Stan
+            </md-filled-tonal-button>
         </div>
     </section>
+
+    <script>
+        // Animated count-up for the hero stats. The final numbers are
+        // server-rendered for no-JS visitors; the animation only enhances.
+        const values = document.querySelectorAll<HTMLElement>(
+            '.stat-value[data-count]'
+        );
+        const reduced = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        if (!reduced) {
+            values.forEach((el) => {
+                const target = Number(el.dataset.count ?? '0');
+                const suffix = el.dataset.suffix ?? '';
+                if (!Number.isFinite(target) || target === 0) return;
+                const duration = 900;
+                const start = performance.now();
+                const step = (now: number) => {
+                    const t = Math.min(1, (now - start) / duration);
+                    const eased = 1 - Math.pow(1 - t, 3);
+                    el.textContent = `${Math.round(eased * target)}${suffix}`;
+                    if (t < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            });
+        }
+    </script>
 
     <!-- Selected modules: index rows, not a card grid -->
     <section class="container section" aria-labelledby="work">
         <SectionHead
             title="Selected modules"
             id="work"
-            note={`Four of the ${moduleCount} I maintain today. Each solves one system-level problem, and every source is public.`}
+            note={`Four of the ${moduleCount} I maintain today. Maintained since ${since}, and every source is public.`}
         />
         <div class="index">
             {

@@ -372,29 +372,7 @@ main {
     padding-block: 26px;
 }
 
-.footer-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 26px;
-}
-
-.footer-nav a {
-    color: var(--md-sys-color-on-surface-variant);
-    text-decoration: none;
-    font-size: 0.875rem;
-    font-weight: 500;
-    padding: 10px 0;
-    transition: color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
-}
-
-.footer-nav a:hover {
-    color: var(--md-sys-color-on-surface);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
 .footer-note {
-    margin-left: auto;
     color: var(--md-sys-color-on-surface-variant);
     font-size: 0.875rem;
 }
@@ -471,8 +449,9 @@ main {
         --md-fab-container-shape: 16px;
     }
 
-    .footer-note {
-        margin-left: 0;
+    /* Theme toggle pinned to the right corner, away from the wordmark. */
+    .app-bar-actions {
+        margin-left: auto;
     }
 
     /* Comfortable touch targets on compact screens (R-03) */

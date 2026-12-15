@@ -1,7 +1,7 @@
 /* ============================================================
    Serenity Portfolio v4 · page components
    Every section composition is deliberately different (RHYTHM 3):
-   hero split with portrait plate, index rows, note cards,
+   centered hero statement stack, index rows, note cards,
    definition lists, timeline rows, one closing band.
    ============================================================ */
 
@@ -37,42 +37,104 @@
     gap: 8px 16px;
 }
 
-/* ---------- Home hero: statement + portrait plate ---------- */
+/* ---------- Home hero: centered statement stack ---------- */
 .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-    gap: clamp(32px, 5vw, 64px);
-    align-items: center;
-}
-
-.hero-copy {
     display: flex;
     flex-direction: column;
-    gap: 22px;
-    max-width: 36rem;
+    align-items: center;
+    text-align: center;
+    gap: clamp(18px, 2.8vw, 26px);
+    padding-block: clamp(8px, 3vw, 28px);
 }
 
-.hero-copy .lead {
-    max-width: 32rem;
-}
-
-/* One line of real, sourced facts. No count-up, no stat cards. */
-.facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 12px;
-    color: var(--md-sys-color-on-surface-variant);
-    font-family: var(--font-brand);
-    font-weight: 500;
-    font-stretch: 112%;
-    font-size: 0.875rem;
-    line-height: 1.5;
-}
-
-.facts span {
+/* Greeting pill: avatar + name + wave, the friendly opener */
+.hero-greeting {
     display: inline-flex;
     align-items: center;
-    white-space: nowrap;
+    gap: 10px;
+    padding: 6px 18px 6px 8px;
+    border-radius: 999px;
+    background: var(--md-sys-color-surface-container);
+    font-family: var(--font-plain);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface);
+}
+
+.hero-greeting img {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.hero-greeting .msr {
+    font-size: 18px;
+    color: var(--md-sys-color-primary);
+}
+
+/* The one accent use in the hero: the domain keyword */
+.hero .accent {
+    color: var(--md-sys-color-primary);
+}
+
+.hero .lead {
+    max-width: 34rem;
+}
+
+/* Stats: number pill + label, dotted dividers between (R-17: real data) */
+.hero-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    row-gap: 14px;
+    margin-block: 4px;
+    padding: 0;
+    list-style: none;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-inline: clamp(20px, 4vw, 44px);
+}
+
+.stat + .stat {
+    border-left: 1px dotted var(--md-sys-color-outline-variant);
+}
+
+.stat-value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    height: 34px;
+    padding-inline: 14px;
+    border-radius: 999px;
+    background: var(--md-sys-color-surface-container-highest);
+    font-family: var(--font-brand);
+    font-weight: 700;
+    font-stretch: 120%;
+    font-size: 1.05rem;
+    line-height: 1;
+    color: var(--md-sys-color-on-surface);
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+    max-width: 12ch;
+    text-align: left;
+    font-family: var(--font-plain);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.hero .cta-row {
+    justify-content: center;
 }
 
 /* The portrait plate: signature shape, the one hover morph */
@@ -786,8 +848,23 @@
 
 /* ---------- Compact screens ---------- */
 @media (max-width: 760px) {
-    .hero {
-        grid-template-columns: 1fr;
+    /* Hero stats stack vertically with dotted row dividers */
+    .hero-stats {
+        flex-direction: column;
+        align-items: stretch;
+        width: min(300px, 100%);
+        margin-inline: auto;
+        row-gap: 0;
+    }
+
+    .stat {
+        padding-inline: 4px;
+        padding-block: 12px;
+    }
+
+    .stat + .stat {
+        border-left: none;
+        border-top: 1px dotted var(--md-sys-color-outline-variant);
     }
 
     .portrait-plate {
