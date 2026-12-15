@@ -17,14 +17,14 @@ dividers, expressive type, and one signature shape, never an M3 demo page.
 
 - ENERGY 2: composed confidence. One strong expanded-width statement per
   screen; no shouting, no neon.
-- RHYTHM 3: every section uses a visibly different composition (split hero
-  with portrait plate, index rows, tonal note cards, definition lists,
+- RHYTHM 3: every section uses a visibly different composition (centered
+  hero statement stack, index rows, tonal note cards, definition lists,
   timeline rows, one closing band). No two consecutive sections share a
   skeleton.
 - MOTION 2: hover and focus transitions, app bar tonal elevation on scroll,
-  one signature shape morph on hover, FAB appearing after scroll. No
-  scroll-reveal fades, no count-ups, no idle loops, nothing longer than 5
-  seconds.
+  one signature shape morph on hover, FAB appearing after scroll, one hero
+  stat count-up (900ms, honoring prefers-reduced-motion). No scroll-reveal
+  fades, no idle loops, nothing longer than 5 seconds.
 
 ## Palette (M3 roles from seed #FF5A4E, generated tokens in m3-tokens.css)
 
@@ -76,9 +76,9 @@ Scale:
 
 - Corner scale from M3 tokens: 4 / 8 / 12 / 16 / 28.
 - Signature "plate" silhouette: border-radius 28px 28px 28px 0px, one square
-  tucked corner. Applied to exactly two surfaces: the portrait and the contact
-  band. It is the identity motif, and it morphs to a full 28px squircle on
-  hover, which is the one expressive shape interaction.
+  tucked corner. Applied to exactly two surfaces: the about-page portrait and
+  the contact band. It is the identity motif, and it morphs to a full 28px
+  squircle on hover, which is the one expressive shape interaction.
 - Buttons: 20px radius (M3 Expressive button shape, deliberately not pill).
   Cards (writing notes): 16px. Images and code blocks: 12px.
 - Everything else is a rectangle divided by hairlines. Not pill-everything
@@ -92,7 +92,8 @@ Scale:
   appear on scroll, the M3 top-app-bar behavior.
 - Compact screens: top bar keeps wordmark and toggle; navigation moves to the
   bottom md-navigation-bar, the M3 pattern for compact top-level destinations.
-- Footer: one quiet hairline row of nav links plus the note. No column grid.
+- Footer: one quiet hairline row with the copyright note. No nav links, no
+  column grid.
 
 ## Components
 
@@ -106,8 +107,8 @@ Scale:
 - Meta lists: definition rows with hairlines.
 - Arrows: only on the two list-footer "view all" links and the back buttons,
   where direction is the information (R-08 reason).
-- Social icons: real brand marks drawn as inline SVG (GitHub, Telegram, X,
-  Instagram), never Material Symbols approximations.
+- Social icons: real brand marks drawn as inline SVG (GitHub, Telegram),
+  never Material Symbols approximations.
 
 ## Motion (M3 schemes)
 
@@ -135,5 +136,5 @@ Scale:
 - Every control is a real link or button with a real destination; images carry
   alt text; icon-only controls carry aria-labels.
 - Fonts: Google Fonts with font-display: swap, preconnects, no render-blocking
-  third-party script; the home portrait is an eager img with
-  fetchpriority="high" and reserved aspect ratio.
+  third-party script; the hero avatar is a tiny eager img, and the about
+  portrait reserves its aspect ratio.

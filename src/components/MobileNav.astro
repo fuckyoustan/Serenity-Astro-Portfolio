@@ -18,16 +18,25 @@ const navItems = [
             : current === href || current.startsWith(`${href}/`);
     return { ...item, active };
 });
+
+// md-navigation-bar defaults its activeIndex to 0 and, as soon as its tab
+// list is laid out, reapplies that index to every tab, which would select
+// Home on every page. Passing the real index keeps the active tab in sync
+// with the page, which fixes the "always jumps back to Home" bug.
+const activeIndex = Math.max(
+    0,
+    navItems.findIndex((item) => item.active)
+);
 ---
 
 <nav class="bottom-nav" aria-label="Primary">
-    <md-navigation-bar>
+    <md-navigation-bar active-index={activeIndex}>
         {
             navItems.map((item) => (
                 <md-navigation-tab
                     data-href={withBase(item.href)}
                     label={item.label}
-                    active={item.active}
+                    active={item.active || undefined}
                 >
                     <span class="msr" slot="inactive-icon" aria-hidden="true">
                         {item.icon}

@@ -32,14 +32,4 @@ export const SOCIALS = [
         url: 'https://t.me/EverythingAboutArchive',
         show: true,
     },
-    {
-        name: 'X',
-        url: 'https://x.com/mpiiess',
-        show: true,
-    },
-    {
-        name: 'Instagram',
-        url: 'https://www.instagram.com/napiies_',
-        show: true,
-    },
 ];
