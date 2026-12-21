@@ -4,7 +4,7 @@ import { withBase } from '@/lib/utils';
 ---
 
 <Layout title="Page not found">
-    <div class="container error-page">
+    <div class="container error-page" data-motion-reveal>
         <p class="label">Not found</p>
         <h1 class="error-num">
             404<span>.</span>
@@ -14,10 +14,10 @@ import { withBase } from '@/lib/utils';
             been moved when the portfolio was rebuilt.
         </p>
         <div class="cta-row">
-            <md-filled-button touch href={withBase('/')}>
+            <md-filled-button touch href={withBase('/')} data-motion-hover="button">
                 Return to the portfolio
             </md-filled-button>
-            <md-filled-tonal-button touch href={withBase('/work')}>
+            <md-filled-tonal-button touch href={withBase('/work')} data-motion-hover="button">
                 Browse the modules
             </md-filled-tonal-button>
         </div>

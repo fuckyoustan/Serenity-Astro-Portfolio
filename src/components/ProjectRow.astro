@@ -14,8 +14,8 @@ interface Props {
 const { index, title, summary, tags, year, href, url } = Astro.props;
 ---
 
-<div class="index-row">
-    <a class="row-link" href={href}>
+<div class="index-row" data-motion-item>
+    <a class="row-link" href={href} data-motion-hover="row">
         <span class="row-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
         <span class="row-main">
             <span class="row-title">{title}</span>
@@ -31,6 +31,7 @@ const { index, title, summary, tags, year, href, url } = Astro.props;
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open the ${title} repository on GitHub`}
+            data-motion-hover="repo"
         >
             <BrandIcon name="github" size={20} />
         </a>

@@ -11,7 +11,7 @@ const projects = (await getCollection('projects')).sort(
 
 <Layout title="Work">
     <div class="container">
-        <div class="page-head">
+        <div class="page-head" data-motion-reveal>
             <p class="label">Work</p>
             <h1 class="h-page">Modules in production</h1>
             <p class="page-note">
@@ -20,7 +20,7 @@ const projects = (await getCollection('projects')).sort(
                 each row links to the repository.
             </p>
         </div>
-        <div class="index">
+        <div class="index" data-motion-stagger>
             {
                 projects.map((project, i) => (
                     <ProjectRow

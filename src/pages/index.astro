@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import ProjectRow from '@/components/ProjectRow.astro';
-import { ME } from '@/config';
+import { EliasHero } from '@/components/ui/elias-hero';
+import { ME, SOCIALS } from '@/config';
 import { withBase, formatDatetime } from '@/lib/utils';
 import profileImg from '@/assets/pp2.png';
 
@@ -25,91 +26,29 @@ const yearsMaintaining = new Date().getFullYear() - since;
 ---
 
 <Layout>
-    <!-- Hero: centered statement stack with greeting pill, accent
-         headline, animated stats, and two pill actions. -->
-    <section class="container hero" aria-labelledby="hero-title">
-        <p class="hero-greeting">
-            <img
-                src={profileImg.src}
-                alt=""
-                width={profileImg.width}
-                height={profileImg.height}
-                decoding="async"
-            />
-            <span>Halo! I'm {ME.name}</span>
-            <span class="msr" aria-hidden="true">waving_hand</span>
-        </p>
-        <h1 class="h-display" id="hero-title">
-            <span class="accent">Android performance</span>, tuned below
-            the app layer.
-        </h1>
-        <p class="lead">
-            Self-taught developer from Indonesia. I write Magisk and
-            KernelSU modules that adjust how Android renders, manages
-            memory, heat, and idle power. Every module ships as open
-            source.
-        </p>
-        <ul class="hero-stats" aria-label="Portfolio facts">
-            <li class="stat">
-                <span class="stat-value" data-count={moduleCount}>
-                    {moduleCount}
-                </span>
-                <span class="stat-label">Modules in production</span>
-            </li>
-            <li class="stat">
-                <span
-                    class="stat-value"
-                    data-count={yearsMaintaining}
-                    data-suffix="+"
-                >
-                    {yearsMaintaining}+
-                </span>
-                <span class="stat-label">Years maintaining</span>
-            </li>
-            <li class="stat">
-                <span class="stat-value" data-count="100" data-suffix="%">
-                    100%
-                </span>
-                <span class="stat-label">Open source</span>
-            </li>
-        </ul>
-        <div class="cta-row">
-            <md-filled-button touch href={withBase('/work')}>
-                See the modules
-            </md-filled-button>
-            <md-filled-tonal-button touch href={withBase('/contact')}>
-                Write to Stan
-            </md-filled-tonal-button>
-        </div>
-    </section>
-
-    <script>
-        // Animated count-up for the hero stats. The final numbers are
-        // server-rendered for no-JS visitors; the animation only enhances.
-        const values = document.querySelectorAll<HTMLElement>(
-            '.stat-value[data-count]'
-        );
-        const reduced = window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        ).matches;
-
-        if (!reduced) {
-            values.forEach((el) => {
-                const target = Number(el.dataset.count ?? '0');
-                const suffix = el.dataset.suffix ?? '';
-                if (!Number.isFinite(target) || target === 0) return;
-                const duration = 900;
-                const start = performance.now();
-                const step = (now: number) => {
-                    const t = Math.min(1, (now - start) / duration);
-                    const eased = 1 - Math.pow(1 - t, 3);
-                    el.textContent = `${Math.round(eased * target)}${suffix}`;
-                    if (t < 1) requestAnimationFrame(step);
-                };
-                requestAnimationFrame(step);
-            });
-        }
-    </script>
+    <EliasHero
+        client:load
+        name={ME.name}
+        handle={ME.handle}
+        profession={ME.profession}
+        about={ME.aboutMe}
+        portraitSrc={profileImg.src}
+        portraitAlt={`${ME.name}, ${ME.profession}`}
+        yearsMaintaining={yearsMaintaining}
+        moduleCount={moduleCount}
+        featuredProject={{
+            title: projects[0].data.title,
+            href: withBase(`/work/${projects[0].id}`),
+            summary: projects[0].data.summary,
+        }}
+        socials={SOCIALS.filter((social) => social.show).map((social) => ({
+            name: social.name,
+            href: social.url,
+            icon: social.name === 'GitHub' ? 'github' : 'telegram',
+        }))}
+        workHref={withBase('/work')}
+        contactHref={withBase('/contact')}
+    />
 
     <!-- Selected modules: index rows, not a card grid -->
     <section class="container section" aria-labelledby="work">
@@ -118,7 +57,7 @@ const yearsMaintaining = new Date().getFullYear() - since;
             id="work"
             note={`Four of the ${moduleCount} I maintain today. Maintained since ${since}, and every source is public.`}
         />
-        <div class="index">
+        <div class="index" data-motion-stagger>
             {
                 projects.slice(0, 4).map((project, i) => (
                     <ProjectRow
@@ -134,7 +73,7 @@ const yearsMaintaining = new Date().getFullYear() - since;
             }
         </div>
         <div class="index-foot">
-            <md-text-button touch href={withBase('/work')} has-icon>
+            <md-text-button touch href={withBase('/work')} has-icon data-motion-hover="button">
                 <span class="msr" slot="icon" aria-hidden="true">arrow_forward</span>
                 All modules, in detail
             </md-text-button>
@@ -148,10 +87,10 @@ const yearsMaintaining = new Date().getFullYear() - since;
             id="writing"
             note="Walkthroughs written close to the source code, from boot scripts to daemon loops."
         />
-        <div class="note-grid">
+        <div class="note-grid" data-motion-stagger>
             {
                 posts.map((post) => (
-                    <article class="note-card">
+                    <article class="note-card" data-motion-item data-motion-hover="card">
                         <a href={withBase(`/writing/${post.id}`)}>
                             <span class="label">
                                 {formatDatetime(post.data.publishDate)}
@@ -164,7 +103,7 @@ const yearsMaintaining = new Date().getFullYear() - since;
             }
         </div>
         <div class="index-foot">
-            <md-text-button touch href={withBase('/writing')} has-icon>
+            <md-text-button touch href={withBase('/writing')} has-icon data-motion-hover="button">
                 <span class="msr" slot="icon" aria-hidden="true">arrow_forward</span>
                 All writing
             </md-text-button>
@@ -173,7 +112,7 @@ const yearsMaintaining = new Date().getFullYear() - since;
 
     <!-- Contact band: the one tertiary moment of the page -->
     <div class="container">
-        <div class="band">
+        <div class="band" data-motion-reveal>
             <div class="band-inner">
                 <div class="band-copy">
                     <h2 class="h2">Let's discuss the next module.</h2>
@@ -185,7 +124,7 @@ const yearsMaintaining = new Date().getFullYear() - since;
                     </p>
                 </div>
                 <div class="cta-row">
-                    <md-filled-button touch href={withBase('/contact')}>
+                    <md-filled-button touch href={withBase('/contact')} data-motion-hover="button">
                         Write to Stan
                     </md-filled-button>
                 </div>

@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+@theme inline {
+    --color-background: var(--md-sys-color-surface);
+    --color-foreground: var(--md-sys-color-on-surface);
+    --color-primary: var(--md-sys-color-primary);
+    --color-primary-foreground: var(--md-sys-color-on-primary);
+    --color-muted: var(--md-sys-color-surface-container-low);
+    --color-muted-foreground: var(--md-sys-color-on-surface-variant);
+    --color-border: var(--md-sys-color-outline-variant);
+    --font-sans: var(--font-plain);
+    --font-display: var(--font-brand);
+    --radius-sm: var(--md-sys-shape-corner-small);
+    --radius-md: var(--md-sys-shape-corner-medium);
+    --radius-lg: var(--md-sys-shape-corner-large);
+    --radius-xl: var(--md-sys-shape-corner-extra-large);
+}

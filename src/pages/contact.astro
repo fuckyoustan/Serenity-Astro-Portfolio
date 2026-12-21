@@ -13,7 +13,7 @@ const iconFor: Record<string, 'github' | 'telegram'> = {
 
 <Layout title="Contact">
     <div class="container">
-        <div class="page-head">
+        <div class="page-head" data-motion-reveal>
             <p class="label">Contact</p>
             <h1 class="h-page">Write to Stan</h1>
             <p class="page-note">
@@ -21,16 +21,16 @@ const iconFor: Record<string, 'github' | 'telegram'> = {
                 The fastest route is email.
             </p>
             <div class="cta-row">
-                <md-filled-button touch href={`mailto:${ME.email}`}>
+                <md-filled-button touch href={`mailto:${ME.email}`} data-motion-hover="button">
                     {ME.email}
                 </md-filled-button>
             </div>
         </div>
 
-        <div class="social-list">
+        <div class="social-list" data-motion-stagger>
             {
                 socials.map((social) => (
-                    <div class="social-row">
+                    <div class="social-row" data-motion-item>
                         <span class="brand-icon">
                             <BrandIcon name={iconFor[social.name] ?? 'github'} size={20} />
                         </span>
@@ -38,6 +38,7 @@ const iconFor: Record<string, 'github' | 'telegram'> = {
                             href={social.url}
                             target="_blank"
                             rel="noopener noreferrer"
+                            data-motion-hover="text-primary"
                         >
                             <span>{social.name}</span>
                             <small>{social.url.replace('https://', '')}</small>
@@ -47,10 +48,10 @@ const iconFor: Record<string, 'github' | 'telegram'> = {
             }
         </div>
 
-        <div class="section-head" style="margin-top: 3.5rem">
+        <div class="section-head" style="margin-top: 3.5rem" data-motion-reveal>
             <h2 class="h2">What the work covers</h2>
         </div>
-        <div class="prose">
+        <div class="prose" data-motion-reveal>
             <p>
                 I take on system-level Android work: performance modules for
                 rendering, thermal, network, memory, and battery behavior;

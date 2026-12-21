@@ -23,7 +23,7 @@ function formatRange(start: string, end?: string): string {
 
 <Layout title="About">
     <div class="container">
-        <div class="page-head">
+        <div class="page-head" data-motion-reveal>
             <p class="label">Profile</p>
             <h1 class="h-page">A developer who works below the interface</h1>
             <p class="page-note">
@@ -34,7 +34,7 @@ function formatRange(start: string, end?: string): string {
 
         <div class="split">
             <div class="split-aside">
-                <div class="portrait-plate">
+                <div class="portrait-plate" data-motion-reveal data-motion-hover="plate">
                     <img
                         src={profileImg.src}
                         alt="Portrait of Stan"
@@ -44,23 +44,23 @@ function formatRange(start: string, end?: string): string {
                         decoding="async"
                     />
                 </div>
-                <dl class="meta-list">
-                    <div class="meta-row">
+                <dl class="meta-list" data-motion-stagger>
+                    <div class="meta-row" data-motion-item>
                         <dt>Name</dt>
                         <dd>{ME.name}</dd>
                     </div>
-                    <div class="meta-row">
+                    <div class="meta-row" data-motion-item>
                         <dt>Role</dt>
                         <dd>{ME.profession}</dd>
                     </div>
-                    <div class="meta-row">
+                    <div class="meta-row" data-motion-item>
                         <dt>Base</dt>
                         <dd>Indonesia</dd>
                     </div>
-                    <div class="meta-row">
+                    <div class="meta-row" data-motion-item>
                         <dt>Email</dt>
                         <dd>
-                            <a class="u-link" href={`mailto:${ME.email}`}>{ME.email}</a>
+                            <a class="u-link" href={`mailto:${ME.email}`} data-motion-hover="text">{ME.email}</a>
                         </dd>
                     </div>
                 </dl>
@@ -68,7 +68,7 @@ function formatRange(start: string, end?: string): string {
 
             <div>
                 <SectionHead title="Biography" />
-                <div class="prose">
+                <div class="prose" data-motion-reveal>
                     <p>{ME.aboutMe}</p>
                     <p>
                         Alongside development, I study Islamic religious
@@ -80,10 +80,10 @@ function formatRange(start: string, end?: string): string {
                 </div>
 
                 <SectionHead title="Experience" />
-                <ul class="timeline">
+                <ul class="timeline" data-motion-stagger>
                     {
                         workExperience.map((job) => (
-                            <li class="timeline-entry">
+                            <li class="timeline-entry" data-motion-item>
                                 <p class="timeline-when">{formatRange(job.startDate, job.endDate)}</p>
                                 <div>
                                     <h3>{job.title}</h3>
@@ -101,10 +101,10 @@ function formatRange(start: string, end?: string): string {
                 </ul>
 
                 <SectionHead title="Education" />
-                <ul class="timeline">
+                <ul class="timeline" data-motion-stagger>
                     {
                         education.map((ed) => (
-                            <li class="timeline-entry">
+                            <li class="timeline-entry" data-motion-item>
                                 <p class="timeline-when">{formatRange(ed.startDate)}</p>
                                 <div>
                                     <h3>{ed.title}</h3>
@@ -117,10 +117,10 @@ function formatRange(start: string, end?: string): string {
                 </ul>
 
                 <SectionHead title="Working languages" />
-                <dl class="meta-list">
+                <dl class="meta-list" data-motion-stagger>
                     {
                         visibleLanguages.map((lang) => (
-                            <div class="meta-row">
+                            <div class="meta-row" data-motion-item>
                                 <dt>{lang.name}</dt>
                                 <dd>{lang.level}, {lang.description.toLowerCase()}</dd>
                             </div>
@@ -129,10 +129,10 @@ function formatRange(start: string, end?: string): string {
                 </dl>
 
                 <SectionHead title="Toolset" />
-                <div class="toolset">
+                <div class="toolset" data-motion-stagger>
                     {
                         hardSkills.map((skill) => (
-                            <div class="tool">
+                            <div class="tool" data-motion-item>
                                 <h3>{skill.name}</h3>
                                 <p>{skill.description}</p>
                             </div>
@@ -141,7 +141,7 @@ function formatRange(start: string, end?: string): string {
                 </div>
 
                 <SectionHead title="Approach" />
-                <div class="prose">
+                <div class="prose" data-motion-reveal>
                     <p>
                         {
                             softSkills
@@ -152,9 +152,9 @@ function formatRange(start: string, end?: string): string {
                     </p>
                     <p>
                         Find the repositories on
-                        <a class="u-link" href={github} target="_blank" rel="noopener noreferrer">GitHub</a>,
+                        <a class="u-link" href={github} target="_blank" rel="noopener noreferrer" data-motion-hover="text">GitHub</a>,
                         or
-                        <a class="u-link" href={withBase('/contact')}>write to me directly</a>.
+                        <a class="u-link" href={withBase('/contact')} data-motion-hover="text">write to me directly</a>.
                     </p>
                 </div>
             </div>

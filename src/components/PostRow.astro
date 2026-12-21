@@ -10,7 +10,7 @@ interface Props {
 const { title, description, date, tags = [], href } = Astro.props;
 ---
 
-<a class="post-row" href={href}>
+<a class="post-row" href={href} data-motion-item data-motion-hover="row">
     <time class="post-date" datetime={date}>{date}</time>
     <span class="row-main">
         <span class="row-title">{title}</span>

@@ -1,7 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
@@ -27,7 +29,10 @@ export default defineConfig({
         '/blog/how-pingpimp-works': '/writing/how-pingpimp-works',
         '/blog/how-licking-thermal-works': '/writing/how-licking-thermal-works',
     },
-    integrations: [mdx(), sitemap()],
+    integrations: [react(), mdx(), sitemap()],
+    vite: {
+        plugins: [tailwindcss()],
+    },
     markdown: {
         shikiConfig: {
             theme: 'github-dark-default',

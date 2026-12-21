@@ -36,9 +36,9 @@ const coverAlt = cover.alt ?? title;
 
 <Layout title={title} description={description}>
     <div class="container">
-        <div class="page-head">
+        <div class="page-head" data-motion-reveal>
             <div class="cta-row">
-                <md-text-button touch href={withBase('/writing')} has-icon>
+                <md-text-button touch href={withBase('/writing')} has-icon data-motion-hover="button">
                     <span class="msr" slot="icon" aria-hidden="true">arrow_back</span>
                     All writing
                 </md-text-button>
@@ -50,7 +50,7 @@ const coverAlt = cover.alt ?? title;
             <p class="page-note">{description}</p>
         </div>
 
-        <figure class="figure">
+        <figure class="figure" data-motion-reveal>
             <img
                 src={cover.src.src}
                 alt={coverAlt}
@@ -69,16 +69,16 @@ const coverAlt = cover.alt ?? title;
             )
         }
 
-        <article class="prose article">
+        <article class="prose article" data-motion-reveal>
             <Content />
         </article>
 
-        <nav class="pager" aria-label="Note navigation">
-            <a href={withBase(`/writing/${older.id}`)}>
+        <nav class="pager" aria-label="Note navigation" data-motion-stagger>
+            <a href={withBase(`/writing/${older.id}`)} data-motion-item data-motion-hover="pager">
                 <span class="pager-label">Previous note</span>
                 <span class="pager-title">{older.data.title}</span>
             </a>
-            <a href={withBase(`/writing/${newer.id}`)}>
+            <a href={withBase(`/writing/${newer.id}`)} data-motion-item data-motion-hover="pager">
                 <span class="pager-label">Next note</span>
                 <span class="pager-title">{newer.data.title}</span>
             </a>

@@ -1,4 +1,5 @@
 ---
+import '../styles/tailwind.css';
 import '../styles/m3-tokens.css';
 import '../styles/globals.css';
 import '../styles/components.css';
@@ -69,11 +70,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
         </script>
     </head>
     <body>
-        <a class="skip-link" href="#main">Skip to content</a>
+        <a class="skip-link" href="#main" data-motion-hover="skip">Skip to content</a>
         <script>
             // Registers the @material/web custom elements used on the site.
             // (Frontmatter imports are server-side only in Astro.)
             import '@/lib/md';
+            import { initMotion } from '@/lib/motion';
+
+            initMotion();
+            document.addEventListener('astro:page-load', () => initMotion());
         </script>
         <Header />
         <main id="main" tabindex="-1">
