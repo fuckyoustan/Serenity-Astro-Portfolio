@@ -2,8 +2,6 @@
 import { withBase, normalizePath } from '@/lib/utils';
 
 const current = normalizePath(Astro.url.pathname);
-
-// Bottom navigation items (mobile only): home, work, about, writing, contact.
 const navItems = [
     { href: '/', label: 'Home', icon: 'home' },
     { href: '/work', label: 'Work', icon: 'work' },
@@ -12,54 +10,100 @@ const navItems = [
     { href: '/contact', label: 'Contact', icon: 'mail' },
 ].map((item) => {
     const href = normalizePath(withBase(item.href));
-    const active =
-        item.href === '/'
-            ? current === '/'
-            : current === href || current.startsWith(`${href}/`);
+    const active = item.href === '/' ? current === '/' : current === href || current.startsWith(`${href}/`);
     return { ...item, active };
 });
-
-// md-navigation-bar defaults its activeIndex to 0 and, as soon as its tab
-// list is laid out, reapplies that index to every tab, which would select
-// Home on every page. Passing the real index keeps the active tab in sync
-// with the page, which fixes the "always jumps back to Home" bug.
-const activeIndex = Math.max(
-    0,
-    navItems.findIndex((item) => item.active)
-);
 ---
 
-<nav class="bottom-nav" aria-label="Primary">
-    <md-navigation-bar active-index={activeIndex}>
-        {
-            navItems.map((item) => (
-                <md-navigation-tab
-                    data-href={withBase(item.href)}
-                    label={item.label}
-                    active={item.active || undefined}
-                >
-                    <span class="msr" slot="inactive-icon" aria-hidden="true">
-                        {item.icon}
-                    </span>
-                    <span class="msr msr--fill" slot="active-icon" aria-hidden="true">
-                        {item.icon}
-                    </span>
-                </md-navigation-tab>
-            ))
-        }
-    </md-navigation-bar>
-</nav>
+<aside class="mobile-nav" id="mobileNavPanel" aria-label="Mobile navigation" hidden>
+    <div class="mobile-nav-backdrop" data-mobile-nav-close></div>
+    <div class="mobile-nav-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-nav-title">
+        <div class="mobile-nav-head">
+            <p id="mobile-nav-title" class="label">Navigate</p>
+            <button class="icon-control" type="button" aria-label="Close navigation menu" data-mobile-nav-close data-motion-hover="icon">
+                <span class="msr" aria-hidden="true">close</span>
+            </button>
+        </div>
+        <nav class="mobile-nav-links" aria-label="Mobile primary navigation">
+            {
+                navItems.map((item) => (
+                    <a
+                        href={withBase(item.href)}
+                        class:list={{ 'is-active': item.active }}
+                        aria-current={item.active ? 'page' : undefined}
+                        data-mobile-nav-link
+                        data-motion-hover="nav"
+                    >
+                        <span class="msr" aria-hidden="true">{item.icon}</span>
+                        <span>{item.label}</span>
+                        <span class="msr mobile-nav-arrow" aria-hidden="true">arrow_forward</span>
+                    </a>
+                ))
+            }
+        </nav>
+        <p class="mobile-nav-foot">Stan · Android module developer</p>
+    </div>
+</aside>
 
 <script>
-    // md-navigation-tab renders buttons, so route on click ourselves.
-    document
-        .querySelectorAll<HTMLElement>('md-navigation-tab[data-href]')
-        .forEach((tab) => {
-            tab.addEventListener('click', () => {
-                const href = tab.getAttribute('data-href');
-                if (href && href !== window.location.pathname) {
-                    window.location.assign(href);
-                }
-            });
+    import { animateMobileNav } from '@/lib/motion';
+
+    const panel = document.getElementById('mobileNavPanel');
+    const toggle = document.getElementById('mobileMenuToggle');
+    const closeButtons = panel?.querySelectorAll<HTMLElement>('[data-mobile-nav-close]') ?? [];
+    const links = panel?.querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link]') ?? [];
+    let previouslyFocused: HTMLElement | null = null;
+    let closing = false;
+
+    const close = () => {
+        if (!panel || !toggle || panel.hidden || closing) return;
+        closing = true;
+        panel.inert = true;
+        panel.setAttribute('aria-hidden', 'true');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation menu');
+        document.body.classList.remove('nav-open');
+        previouslyFocused?.focus();
+        animateMobileNav(panel, false, () => {
+            panel.hidden = true;
+            closing = false;
         });
+    };
+
+    const open = () => {
+        if (!panel || !toggle || !panel.hidden) return;
+        previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : toggle;
+        panel.hidden = false;
+        panel.inert = false;
+        panel.removeAttribute('aria-hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Close navigation menu');
+        document.body.classList.add('nav-open');
+        animateMobileNav(panel, true);
+        panel.querySelector<HTMLAnchorElement>('[data-mobile-nav-link]')?.focus();
+    };
+
+    toggle?.addEventListener('click', () => (toggle.getAttribute('aria-expanded') === 'true' ? close() : open()));
+    closeButtons.forEach((button) => button.addEventListener('click', close));
+    links.forEach((link) => link.addEventListener('click', close));
+    document.addEventListener('keydown', (event) => {
+        if (toggle?.getAttribute('aria-expanded') !== 'true' || !panel) return;
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            close();
+            return;
+        }
+        if (event.key !== 'Tab') return;
+
+        const focusable = Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
+        const first = focusable[0];
+        const last = focusable.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first?.focus();
+        }
+    });
 </script>

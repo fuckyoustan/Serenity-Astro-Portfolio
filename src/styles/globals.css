@@ -330,6 +330,13 @@ html:not([data-motion-ready]) .skip-link:focus-visible {
     text-decoration: none;
 }
 
+.brand-mark {
+    color: var(--md-sys-color-primary);
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    margin-right: 2px;
+}
+
 html:not([data-motion-ready]) .app-nav a:hover {
     color: var(--md-sys-color-on-surface);
 }
@@ -344,6 +351,33 @@ html:not([data-motion-ready]) .app-nav a:hover {
 .app-bar-actions {
     display: flex;
     align-items: center;
+    gap: 4px;
+}
+
+.icon-control,
+.menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.icon-control:hover,
+.icon-control:focus-visible,
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface);
+}
+
+.menu-toggle {
+    display: none;
 }
 
 /* ---------- Footer (one quiet hairline row) ---------- */
@@ -365,9 +399,90 @@ html:not([data-motion-ready]) .app-nav a:hover {
     font-size: 0.875rem;
 }
 
-/* ---------- Bottom navigation (compact screens, M3 pattern) ---------- */
-.bottom-nav {
+.footer-meta {
+    color: var(--md-sys-color-on-surface-variant);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+}
+
+/* ---------- Mobile navigation drawer ---------- */
+.mobile-nav[hidden] {
     display: none;
+}
+
+.mobile-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+}
+
+body.nav-open {
+    overflow: hidden;
+}
+
+.mobile-nav-backdrop {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--md-sys-color-scrim) 54%, transparent);
+}
+
+.mobile-nav-sheet {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(88vw, 360px);
+    padding: 20px var(--gutter) calc(24px + env(safe-area-inset-bottom));
+    background: var(--md-sys-color-surface);
+    border-left: 1px solid var(--md-sys-color-outline-variant);
+    box-shadow: -20px 0 60px color-mix(in srgb, var(--md-sys-color-shadow) 18%, transparent);
+}
+
+.mobile-nav-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    margin-bottom: 32px;
+}
+
+.mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-nav-links a {
+    display: grid;
+    grid-template-columns: 24px 1fr 20px;
+    align-items: center;
+    gap: 14px;
+    min-height: 56px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface-variant);
+    text-decoration: none;
+    font-family: var(--font-brand);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.mobile-nav-links a.is-active {
+    color: var(--md-sys-color-primary);
+}
+
+.mobile-nav-arrow {
+    font-size: 18px;
+    opacity: 0.6;
+}
+
+.mobile-nav-foot {
+    position: absolute;
+    right: var(--gutter);
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    left: var(--gutter);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.8125rem;
 }
 
 /* ---------- Back to top FAB ---------- */
@@ -391,34 +506,30 @@ html:not([data-motion-ready]) .app-nav a:hover {
         min-height: 56px;
     }
 
-    /* Navigation moves to the M3 bottom navigation bar */
-    .bottom-nav {
-        display: block;
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 30;
-    }
-
-    main {
-        /* Room for the bottom navigation bar + safe area */
-        padding-bottom: calc(96px + env(safe-area-inset-bottom));
-    }
-
     .to-top {
         right: 16px;
-        bottom: calc(96px + env(safe-area-inset-bottom));
-        --md-fab-container-shape: 16px;
+        bottom: calc(20px + env(safe-area-inset-bottom));
+        background: var(--md-sys-color-primary);
+        color: var(--md-sys-color-on-primary);
     }
 
-    /* Theme toggle pinned to the right corner, away from the wordmark. */
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    /* Theme and menu controls stay beside the wordmark. */
     .app-bar-actions {
         margin-left: auto;
     }
 
     /* Comfortable touch targets on compact screens (R-03) */
-    md-icon-button {
-        --md-icon-button-state-layer-height: 44px;
+    .app-nav {
+        display: none;
+    }
+}
+
+@media (min-width: 761px) {
+    .mobile-nav {
+        display: none;
     }
 }

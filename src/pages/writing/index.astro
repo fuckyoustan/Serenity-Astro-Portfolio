@@ -19,6 +19,10 @@ const posts = (await getCollection('posts')).sort(
                 scripts to daemon loops.
             </p>
         </div>
+        <div class="index-intro" data-motion-reveal>
+            <span class="label">02 / Engineering notes</span>
+            <span>Source-led explanations · newest first</span>
+        </div>
         <div class="index" data-motion-stagger>
             {
                 posts.map((post) => (

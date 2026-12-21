@@ -15,16 +15,17 @@ const { index, title, summary, tags, year, href, url } = Astro.props;
 ---
 
 <div class="index-row" data-motion-item>
-    <a class="row-link" href={href} data-motion-hover="row">
+    <a class="row-link" href={href} aria-label={`Read the ${title} module page`} data-motion-hover="row">
         <span class="row-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
         <span class="row-main">
+            <span class="row-kind">MODULE / {year}</span>
             <span class="row-title">{title}</span>
             <span class="row-summary">{summary}</span>
             {tags.length > 0 && <span class="row-tags">{tags.slice(0, 4).join(' · ')}</span>}
         </span>
     </a>
     <div class="row-side">
-        <span class="row-year">{year}</span>
+        <span class="row-year" aria-label={`Started in ${year}`}>{year}</span>
         <a
             class="row-repo"
             href={url}

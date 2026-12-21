@@ -20,6 +20,10 @@ const projects = (await getCollection('projects')).sort(
                 each row links to the repository.
             </p>
         </div>
+        <div class="index-intro" data-motion-reveal>
+            <span class="label">01 / Selected systems</span>
+            <span>Newest first · source and detail linked from every row</span>
+        </div>
         <div class="index" data-motion-stagger>
             {
                 projects.map((project, i) => (

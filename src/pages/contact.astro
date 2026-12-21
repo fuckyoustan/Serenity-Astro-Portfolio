@@ -27,7 +27,8 @@ const iconFor: Record<string, 'github' | 'telegram'> = {
             </div>
         </div>
 
-        <div class="social-list" data-motion-stagger>
+        <div class="contact-grid">
+        <div class="social-list" data-motion-stagger aria-label="Social destinations">
             {
                 socials.map((social) => (
                     <div class="social-row" data-motion-item>
@@ -46,6 +47,12 @@ const iconFor: Record<string, 'github' | 'telegram'> = {
                     </div>
                 ))
             }
+        </div>
+        <aside class="contact-aside" data-motion-reveal>
+            <span class="label">Direct channel</span>
+            <p>For collaborations, module work, or a technical conversation, email is the fastest route.</p>
+            <a class="u-link" href={`mailto:${ME.email}`} data-motion-hover="text">{ME.email}</a>
+        </aside>
         </div>
 
         <div class="section-head" style="margin-top: 3.5rem" data-motion-reveal>

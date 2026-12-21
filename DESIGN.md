@@ -1,30 +1,29 @@
-# DESIGN.md - Stan Portfolio, "Material 3 Expressive atelier" direction (v4)
+# DESIGN.md - Stan Portfolio, "Editorial red engineering" direction (v4)
 
 Owner: Stan (@fuckyoustan), Android module developer. Audience: companies and
 recruiters evaluating a system-level Android engineer. Direction supplied by the
 owner: a full redesign in the Material 3 Expressive theme, built under the
 antislop filter.
 
-Reading this as: an engineering portfolio for company audiences, in a Material 3
-Expressive visual language, dial ENERGY 2 / RHYTHM 3 / MOTION 2.
+Reading this as an engineering portfolio for company audiences, in an editorial
+Material 3 Expressive visual language, dial ENERGY 2 / RHYTHM 3 / MOTION 2.
 
-Why this language fits: Stan tunes Android for a living, and Material 3 is
-Android's own design system. The portfolio speaking the platform's language is
-identity, not decoration. The execution stays editorial: tonal surfaces, hairline
-dividers, expressive type, and one signature shape, never an M3 demo page.
+Why this language fits: Stan works on Android modules, and Material 3 is Android's
+own design system. The portfolio speaks that platform's language while an
+engineering notebook layout keeps the work easy to scan: tonal surfaces, hairline
+dividers, expressive type, and one signature shape.
 
 ## Dials (declared, held from first section to last)
 
 - ENERGY 2: composed confidence. One strong expanded-width statement per
   screen; no shouting, no neon.
-- RHYTHM 3: every section uses a visibly different composition (centered
-  hero statement stack, index rows, tonal note cards, definition lists,
-  timeline rows, one closing band). No two consecutive sections share a
+- RHYTHM 3: every section uses a visibly different composition (scroll reveal,
+  asymmetric hero, index rows, definition lists, timeline rows, one closing band).
+  No two consecutive sections share a
   skeleton.
-- MOTION 2: hover and focus transitions, app bar tonal elevation on scroll,
-  one signature shape morph on hover, FAB appearing after scroll, one hero
-  stat count-up (900ms, honoring prefers-reduced-motion). No scroll-reveal
-  fades, no idle loops, nothing longer than 5 seconds.
+- MOTION 2: Framer Motion scroll reveals, restrained stagger, hover and focus
+  transitions, app bar tonal elevation, signature plate morph, and back-to-top
+  entrance. The opening reveal is scroll-driven, with reduced-motion support.
 
 ## Palette (brand red #C8323C and salmon #FF8A80)
 
@@ -46,9 +45,9 @@ Reasons (one line each, R-31):
 
 - Red and salmon primaries: use the owner's exact colors, choosing the deeper
   red for light surfaces and the lighter salmon for dark surfaces for contrast.
-- Tonal containers for hierarchy, no gradients, no glows, no shadows on
-  stationary content: elevation is expressed as surface-container steps
-  (M3 tonal elevation).
+- Tonal containers for hierarchy. The red gradient is confined to the opening
+  reveal; other surfaces use surface-container steps and quiet shadows only
+  where elevation helps separate a floating control.
 - Tertiary band once per page: one deliberate accent at the key moment; an
   accent everywhere stops being an accent (R-29 dose).
 
@@ -78,9 +77,8 @@ Scale:
 
 - Corner scale from M3 tokens: 4 / 8 / 12 / 16 / 28.
 - Signature "plate" silhouette: border-radius 28px 28px 28px 0px, one square
-  tucked corner. Applied to exactly two surfaces: the about-page portrait and
-  the contact band. It is the identity motif, and it morphs to a full 28px
-  squircle on hover, which is the one expressive shape interaction.
+  tucked corner. Used on the home and about portraits and the closing contact
+  band. It is the identity motif, with a restrained hover morph.
 - Buttons: 20px radius (M3 Expressive button shape, deliberately not pill).
   Cards (writing notes): 16px. Images and code blocks: 12px.
 - Everything else is a rectangle divided by hairlines. Not pill-everything
@@ -89,13 +87,12 @@ Scale:
 ## Layout
 
 - Container 1120px, gutters clamp(20px, 4vw, 48px).
-- Top app bar: wordmark "stan." (brand 800, stretch 150%, coral period), nav,
+- Top app bar: wordmark "stan." (brand 800, stretch 150%, red slash), nav,
   theme icon button. Sticky; tonal elevation (surfaceContainer) and hairline
   appear on scroll, the M3 top-app-bar behavior.
-- Compact screens: top bar keeps wordmark and toggle; navigation moves to the
-  bottom md-navigation-bar, the M3 pattern for compact top-level destinations.
-- Footer: one quiet hairline row with the copyright note. No nav links, no
-  column grid.
+- Compact screens: top bar keeps wordmark and theme toggle, with a menu button
+  opening a keyboard-complete navigation drawer.
+- Footer: one quiet hairline row with copyright and concise portfolio context.
 
 ## Components
 
@@ -103,8 +100,7 @@ Scale:
   plain-text tags with interpuncts, year, repository icon link. Hairline
   dividers, hover raises the row to surfaceContainerLow and underlines the
   title. Dense homogeneous content is a list, not a card per row.
-- Note cards on home (2 latest): surfaceContainerLow, 16px radius, for
-  discrete items.
+- Writing previews on home: compact index rows consistent with the writing page.
 - Timeline (about): hairline-separated rows, no rail, no dots.
 - Meta lists: definition rows with hairlines.
 - Arrows: only on the two list-footer "view all" links and the back buttons,
@@ -112,13 +108,13 @@ Scale:
 - Social icons: real brand marks drawn as inline SVG (GitHub, Telegram),
   never Material Symbols approximations.
 
-## Motion (M3 schemes)
+## Motion (Framer Motion)
 
-- Utility (hover, focus, row fills): easing-standard, 150ms.
-- Emphasis moments (portrait morph, app bar elevation, FAB): easing-emphasized
-  250-300ms.
-- Everything is interruptible, state-driven, and fully disabled under
-  prefers-reduced-motion.
+- Framer Motion controls authored entrance, scroll, stagger, hover, press,
+  anchor-scroll, drawer, app-bar, and back-to-top behavior.
+- Motion uses short transform and opacity changes, responds to keyboard focus,
+  and is removed when prefers-reduced-motion is enabled. The supplied WebGL
+  component keeps its scroll renderer and falls back to a simple fade.
 
 ## Copy rules (binding)
 

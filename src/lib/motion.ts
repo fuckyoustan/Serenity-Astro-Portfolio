@@ -317,3 +317,20 @@ export function initMotion(root: ParentNode = document): void {
     bindScrollControls();
     document.documentElement.dataset.motionReady = '';
 }
+
+export function animateMobileNav(panel: HTMLElement, opening: boolean, onComplete?: () => void): void {
+    const backdrop = panel.querySelector<HTMLElement>('.mobile-nav-backdrop');
+    const sheet = panel.querySelector<HTMLElement>('.mobile-nav-sheet');
+    const duration = reducedMotion() ? 0 : 0.24;
+    if (!backdrop || !sheet) {
+        onComplete?.();
+        return;
+    }
+
+    animate(backdrop, { opacity: opening ? [0, 1] : [1, 0] }, { duration, ease: 'easeOut' });
+    animate(sheet, { x: opening ? ['100%', '0%'] : ['0%', '100%'], opacity: opening ? [0.7, 1] : [1, 0.7] }, {
+        duration,
+        ease: [0.2, 0, 0, 1],
+        onComplete,
+    });
+}

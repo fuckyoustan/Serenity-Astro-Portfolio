@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Send } from 'lucide-react';
 
 export interface EliasHeroProject {
@@ -34,6 +34,10 @@ const socialIcons = {
     telegram: Send,
 } as const;
 
+const entrance = { opacity: 0, y: 18 };
+const visible = { opacity: 1, y: 0 };
+const enterTransition = (delay: number, duration = 0.5) => ({ duration, delay, ease: [0.2, 0, 0, 1] as const });
+
 function GitHubMark(props: { 'aria-hidden'?: boolean | 'true' | 'false'; size?: number }) {
     return (
         <svg
@@ -63,92 +67,68 @@ export function EliasHero({
     contactHref,
 }: EliasHeroProps) {
     const reduceMotion = useReducedMotion();
-    const enter = reduceMotion ? false : { opacity: 0, y: 18 };
+    const initial = reduceMotion ? false : entrance;
+    const transition = (delay: number, duration = 0.5) => (reduceMotion ? { duration: 0 } : enterTransition(delay, duration));
 
     return (
-        <section
-            className="mx-auto grid w-full max-w-[1120px] grid-cols-1 items-center gap-12 px-[var(--gutter)] py-8 md:grid-cols-[minmax(0,1.1fr)_minmax(260px,0.9fr)] md:gap-16 md:py-14"
-            aria-labelledby="hero-title"
-        >
-            <div className="flex flex-col items-start gap-6">
-                <motion.p
-                    className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-4 py-2 text-sm font-medium text-muted-foreground"
-                    initial={enter}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.45, delay: 0.05 }}
-                >
-                    <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
-                    {profession} · Indonesia
+        <section className="hero-editorial container" aria-labelledby="hero-title">
+            <div className="hero-editorial-copy">
+                <motion.p className="hero-kicker" initial={initial} animate={visible} transition={transition(0.05)}>
+                    <span className="hero-kicker-dot" aria-hidden="true" />
+                    {profession} <span aria-hidden="true">/</span> Indonesia
                 </motion.p>
 
-                <motion.div
-                    className="flex flex-col gap-5"
-                    initial={enter}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.55, delay: 0.12 }}
-                >
-                    <p className="font-display text-base font-semibold text-muted-foreground">
-                        {name} <span className="font-normal">({handle})</span>
-                    </p>
-                    <h1
-                        id="hero-title"
-                        className="max-w-[14ch] font-display text-[clamp(2.8rem,6.7vw,5.6rem)] font-bold leading-[0.98] tracking-[-0.045em]"
-                    >
-                        Android performance, tuned below the app layer<span className="text-primary">.</span>
+                <motion.div className="hero-editorial-heading" initial={initial} animate={visible} transition={transition(0.12, 0.6)}>
+                    <p className="hero-name">{name} <span>{handle}</span></p>
+                    <h1 id="hero-title" className="h-display">
+                        Android performance, tuned below the app layer<span className="hero-period">.</span>
                     </h1>
-                    <p className="max-w-[39rem] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-                        {about}
-                    </p>
+                    <p className="lead">{about}</p>
                 </motion.div>
 
-                <motion.div
-                    className="flex flex-wrap items-center gap-3"
-                    initial={enter}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                >
-                    <a
-                        className="inline-flex min-h-12 items-center gap-2 rounded-[20px] bg-primary px-5 font-medium text-[var(--md-sys-color-on-primary)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                <motion.div className="cta-row hero-actions" initial={initial} animate={visible} transition={transition(0.22)}>
+                    <motion.a
+                        className="button-primary"
                         href={workHref}
+                        whileHover={reduceMotion ? undefined : { y: -2, backgroundColor: 'var(--md-sys-color-primary-container)', color: 'var(--md-sys-color-on-primary-container)' }}
+                        whileFocus={reduceMotion ? undefined : { y: -2, backgroundColor: 'var(--md-sys-color-primary-container)', color: 'var(--md-sys-color-on-primary-container)' }}
+                        whileTap={reduceMotion ? undefined : { y: 0, scale: 0.98 }}
+                        transition={{ duration: 0.18 }}
                     >
-                        Explore my modules <ArrowDown aria-hidden="true" size={17} />
-                    </a>
-                    <a
-                        className="inline-flex min-h-12 items-center gap-2 rounded-[20px] border border-border px-5 font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                        Explore the modules <ArrowDown aria-hidden="true" size={17} />
+                    </motion.a>
+                    <motion.a
+                        className="button-secondary"
                         href={contactHref}
+                        whileHover={reduceMotion ? undefined : { y: -2, backgroundColor: 'var(--md-sys-color-surface-container-low)' }}
+                        whileFocus={reduceMotion ? undefined : { y: -2, backgroundColor: 'var(--md-sys-color-surface-container-low)' }}
+                        whileTap={reduceMotion ? undefined : { y: 0, scale: 0.98 }}
+                        transition={{ duration: 0.18 }}
                     >
-                        Get in touch <ArrowUpRight aria-hidden="true" size={17} />
-                    </a>
+                        Start a conversation <ArrowUpRight aria-hidden="true" size={17} />
+                    </motion.a>
                 </motion.div>
 
-                <motion.div
-                    className="mt-2 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-border pt-5"
-                    initial={enter}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.28 }}
-                >
-                    <p className="text-sm text-muted-foreground">
-                        <strong className="mr-2 font-display text-2xl text-foreground">{moduleCount}</strong>
-                        open-source modules
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                        <strong className="mr-2 font-display text-2xl text-foreground">{yearsMaintaining}+</strong>
-                        years maintaining
-                    </p>
-                    <nav className="flex items-center gap-1" aria-label="Social links">
+                <motion.div className="hero-facts" initial={initial} animate={visible} transition={transition(0.3)}>
+                    <p><strong>{moduleCount}</strong><span>open-source modules</span></p>
+                    <p><strong>{yearsMaintaining}+</strong><span>years maintaining</span></p>
+                    <nav className="hero-socials" aria-label="Social links">
                         {socials.map((social) => {
                             const Icon = socialIcons[social.icon];
                             return (
-                                <a
+                                <motion.a
                                     key={social.name}
                                     href={social.href}
                                     aria-label={`${name} on ${social.name}`}
-                                    className="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                                     target="_blank"
                                     rel="noreferrer"
+                                    whileHover={reduceMotion ? undefined : { y: -2, backgroundColor: 'var(--md-sys-color-surface-container-low)', color: 'var(--md-sys-color-primary)' }}
+                                    whileFocus={reduceMotion ? undefined : { y: -2, backgroundColor: 'var(--md-sys-color-surface-container-low)', color: 'var(--md-sys-color-primary)' }}
+                                    whileTap={reduceMotion ? undefined : { scale: 0.94 }}
+                                    transition={{ duration: 0.18 }}
                                 >
-                                    <Icon aria-hidden="true" size={19} />
-                                </a>
+                                    <Icon aria-hidden="true" size={18} />
+                                </motion.a>
                             );
                         })}
                     </nav>
@@ -156,34 +136,29 @@ export function EliasHero({
             </div>
 
             <motion.div
-                className="relative mx-auto w-full max-w-[430px] md:justify-self-end"
-                initial={reduceMotion ? false : { opacity: 0, scale: 0.97, y: 12 }}
+                className="hero-editorial-portrait"
+                initial={reduceMotion ? false : { opacity: 0, scale: 0.97, y: 14 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.16 }}
+                transition={transition(0.16, 0.65)}
             >
-                <div className="overflow-hidden rounded-[28px_28px_28px_0] border border-border bg-muted shadow-[0_24px_80px_-44px_var(--md-sys-color-shadow)]">
-                    <img
-                        src={portraitSrc}
-                        alt={portraitAlt}
-                        className="aspect-[4/5] w-full object-cover"
-                        width={600}
-                        height={750}
-                        fetchPriority="high"
-                    />
+                <div className="portrait-plate">
+                    <img src={portraitSrc} alt={portraitAlt} width={600} height={750} fetchPriority="high" />
                 </div>
-                <a
+                <motion.a
                     href={featuredProject.href}
-                    className="absolute -bottom-5 left-3 right-3 flex items-center justify-between gap-4 rounded-[20px] border border-border bg-background p-4 shadow-lg transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:left-8 sm:right-8"
+                    className="featured-module"
+                    whileHover={reduceMotion ? undefined : { y: -4 }}
+                    whileFocus={reduceMotion ? undefined : { y: -4 }}
+                    whileTap={reduceMotion ? undefined : { scale: 0.99 }}
+                    transition={{ duration: 0.18 }}
                 >
-                    <span className="flex min-w-0 flex-col gap-1">
-                        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">
-                            Featured module
-                        </span>
-                        <span className="truncate font-display text-lg font-semibold">{featuredProject.title}</span>
-                        <span className="line-clamp-2 text-sm leading-5 text-muted-foreground">{featuredProject.summary}</span>
+                    <span className="featured-module-copy">
+                        <span className="label">Latest module</span>
+                        <strong>{featuredProject.title}</strong>
+                        <span>{featuredProject.summary}</span>
                     </span>
-                    <ArrowUpRight className="shrink-0 text-primary" aria-hidden="true" size={20} />
-                </a>
+                    <ArrowUpRight className="featured-module-arrow" aria-hidden="true" size={20} />
+                </motion.a>
             </motion.div>
         </section>
     );

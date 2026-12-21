@@ -13,6 +13,7 @@ const { title, description, date, tags = [], href } = Astro.props;
 <a class="post-row" href={href} data-motion-item data-motion-hover="row">
     <time class="post-date" datetime={date}>{date}</time>
     <span class="row-main">
+        <span class="row-kind">ENGINEERING NOTE</span>
         <span class="row-title">{title}</span>
         <span class="row-summary">{description}</span>
         {tags.length > 0 && <span class="row-tags">{tags.slice(0, 3).join(' · ')}</span>}

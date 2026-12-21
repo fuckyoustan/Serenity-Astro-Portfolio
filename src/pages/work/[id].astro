@@ -35,7 +35,7 @@ const { title, summary, startDate, endDate, tags, url, website } = project.data;
 
 <Layout title={title} description={summary}>
     <div class="container">
-        <div class="page-head" data-motion-reveal>
+        <div class="page-head article-head" data-motion-reveal>
             <div class="cta-row">
                 <md-text-button touch href={withBase('/work')} has-icon data-motion-hover="button">
                     <span class="msr" slot="icon" aria-hidden="true">arrow_back</span>
@@ -73,7 +73,7 @@ const { title, summary, startDate, endDate, tags, url, website } = project.data;
             />
         </figure>
 
-        <dl class="meta-list" data-motion-stagger>
+        <dl class="meta-list article-meta" data-motion-stagger>
             <div class="meta-row" data-motion-item>
                 <dt>Started</dt>
                 <dd>{formatDatetime(startDate)}</dd>
@@ -96,7 +96,7 @@ const { title, summary, startDate, endDate, tags, url, website } = project.data;
             </div>
         </dl>
 
-        <article class="prose article" data-motion-reveal>
+        <article class="prose article" aria-label={`Technical notes for ${title}`} data-motion-reveal>
             <Content />
         </article>
 
