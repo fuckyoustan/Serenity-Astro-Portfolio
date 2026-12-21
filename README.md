@@ -16,8 +16,9 @@ Live at <https://fuckyoustan.github.io>.
   layer (expanded-width type, one plate silhouette)
 - Roboto Flex (display, width axis 25-151), Roboto (body), Roboto Mono
   (article code), Material Symbols Rounded (icons), served from Google Fonts
-- Light and dark themes generated from the brand seed `#FF5A4E` via
-  `scripts/generate-theme.mjs`; regenerate with `npm run theme -- --seed=#RRGGBB`
+- Light primary `#C8323C` and dark primary `#FF8A80`, with supporting Material 3
+  roles generated via `scripts/generate-theme.mjs`; regenerate with `npm run theme`
+  or customize with `npm run theme -- --seed=#RRGGBB --dark-primary=#RRGGBB`
 
 The design direction, tokens, and the contrast values behind them live in
 [DESIGN.md](./DESIGN.md).

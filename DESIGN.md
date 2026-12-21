@@ -26,10 +26,12 @@ dividers, expressive type, and one signature shape, never an M3 demo page.
   stat count-up (900ms, honoring prefers-reduced-motion). No scroll-reveal
   fades, no idle loops, nothing longer than 5 seconds.
 
-## Palette (M3 roles from seed #FF5A4E, generated tokens in m3-tokens.css)
+## Palette (brand red #C8323C and salmon #FF8A80)
 
-The seed is Stan's brand coral. All color is consumed through Material semantic
-roles; no raw hex values in pages.
+The owner selected #C8323C and #FF8A80. The light primary is exactly #C8323C;
+the dark primary is exactly #FF8A80 so accents remain readable on charcoal.
+Supporting M3 roles are generated from the #C8323C seed in m3-tokens.css.
+All color is consumed through Material semantic roles; no raw hex values in pages.
 
 - surface / onSurface / onSurfaceVariant: the neutral core (warm paper light,
   warm charcoal dark). Reading is the job of these three.
@@ -42,8 +44,8 @@ roles; no raw hex values in pages.
 
 Reasons (one line each, R-31):
 
-- Coral seed, not a new hue: the brand color already exists; regenerating
-  identity would erase it.
+- Red and salmon primaries: use the owner's exact colors, choosing the deeper
+  red for light surfaces and the lighter salmon for dark surfaces for contrast.
 - Tonal containers for hierarchy, no gradients, no glows, no shadows on
   stationary content: elevation is expressed as surface-container steps
   (M3 tonal elevation).
