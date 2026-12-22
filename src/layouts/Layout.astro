@@ -14,9 +14,10 @@ import { withBase } from '@/lib/utils';
 interface Props {
     title?: string;
     description?: string;
+    showSiteChrome?: boolean;
 }
 
-const { title, description = SITE.description } = Astro.props;
+const { title, description = SITE.description, showSiteChrome = true } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
@@ -80,12 +81,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
             initMotion();
             document.addEventListener('astro:page-load', () => initMotion());
         </script>
-        <Header />
-        <main id="main" tabindex="-1">
+        {showSiteChrome && <Header />}
+        <main id="main" class={!showSiteChrome ? 'resend-landing' : undefined} tabindex="-1">
             <slot />
         </main>
-        <Footer />
-        <MobileNav />
-        <BackToTop />
+        {showSiteChrome && <Footer />}
+        {showSiteChrome && <MobileNav />}
+        {showSiteChrome && <BackToTop />}
     </body>
 </html>

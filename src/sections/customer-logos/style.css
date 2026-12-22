@@ -1,0 +1,43 @@
+@font-face{font-family:inter;src:url('https://assets.21st.dev/42nd/studio/3c48b650afae6d8f070ff8107de6ea84c30762848fa981b49102b8cc7e59e41c/assets/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+
+@scope (.customer-logos-root) {
+  *{box-sizing:border-box}
+  :scope{margin:0;background:#000;color:#f0f0f0;font-family:inter,ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:24px}
+  .customers{position:relative;display:flex;flex-direction:column;align-items:center;max-width:1280px;margin:0 auto;padding:96px 24px;border-top:1px solid #d6ebfd30;border-radius:24px}
+  .border-light{position:absolute;pointer-events:none;left:50%;top:0;transform:translate(-50%,-50%);width:300px;max-width:100%;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0) 0%,rgba(143,143,143,.67) 50%,transparent 100%)}
+  .top-glow{position:absolute;pointer-events:none;left:50%;top:-4px;transform:translate(-50%,-50%);width:100%;max-width:400px;height:200px;background:conic-gradient(from 90deg at 50% 50%,#0000 50%,#000 50%),radial-gradient(rgba(200,200,200,.1) 0%,transparent 80%)}
+  .customers p{margin:0 0 40px;max-width:512px;text-align:center;font-size:18px;line-height:27px;font-weight:400;color:#a1a4a5}
+  .customers p span{display:inline-block;vertical-align:top;text-wrap:balance}
+  .logo-row{width:83.333333%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:16px;align-items:center}
+  .logo-slot{height:96px;display:flex;align-items:center;justify-content:center;min-width:0}
+  .logo-slot svg{display:block;vertical-align:middle;height:var(--logo-height);flex-shrink:1}
+  .enterprise-link{position:relative;display:inline-flex;align-items:center;justify-content:center;user-select:none;border:1px solid transparent;border-radius:16px;background:transparent;color:#a1a4a5;text-decoration:none;font-size:16px;font-weight:600;line-height:24px;height:48px;padding:0 20px;margin-top:40px;gap:8px;transition:color .2s cubic-bezier(.4,0,.2,1)}
+  .enterprise-link:hover{color:#f0f0f0}
+  .enterprise-link:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(24,25,28,.88)}
+  .arrow{display:flex;color:#a1a4a5;margin-right:-8px}
+  @media(max-width:1023px){.customers{max-width:1024px}.logo-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:767px){.customers p{font-size:16px;line-height:24px}.secondary{display:none}.top-glow{max-width:200px}}
+  @media(max-width:639px){.customers{padding:48px 24px}.logo-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  :scope{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+}
+
+.customer-logos-root {
+  isolation: isolate;
+}
+:where(.customer-logos-root) :where(ol, ul) {
+  list-style: revert;
+  margin: revert;
+  padding: revert;
+}
+:where(.customer-logos-root) :where(h1, h2, h3, h4, h5, h6) {
+  font-size: revert;
+  font-weight: revert;
+  margin: revert;
+}
+:where(.customer-logos-root) :where(p) {
+  margin: revert;
+}
+:where(.customer-logos-root) :where(img, video, canvas) {
+  max-width: revert;
+  height: revert;
+}

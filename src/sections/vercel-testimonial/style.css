@@ -1,0 +1,49 @@
+@font-face{font-family:Inter;src:url('https://assets.21st.dev/42nd/studio/807f13de978ec123a307ed0c9155b7b8bda69bb2fde61896a17a1b79a90f2bf0/assets/inter_variable.p.2v4uvb3i5caxn.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:ABCFavorit;src:url('https://assets.21st.dev/42nd/studio/807f13de978ec123a307ed0c9155b7b8bda69bb2fde61896a17a1b79a90f2bf0/assets/abc_favorit_medium.p.25jbl6miwtyjw.woff2') format('woff2');font-weight:500;font-display:swap}
+
+@scope (.vercel-testimonial-root) {
+  *{box-sizing:border-box}
+  :scope{margin:0;background:#000;color:#f0f0f0;font:16px/24px Inter,ui-sans-serif,system-ui,sans-serif}
+  p,blockquote{margin:0}
+  .testimonial{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;padding:96px 0}
+  .top-line{position:absolute;pointer-events:none;top:0;left:50%;width:300px;max-width:100%;height:1px;translate:-50% -50%;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0) 0%,rgba(143,143,143,.67) 50%,transparent 100%)}
+  .top-glow{position:absolute;pointer-events:none;top:-4px;left:50%;width:100%;max-width:400px;height:200px;translate:-50% -50%;background:conic-gradient(from 90deg at 50% 50%,#0000 50%,#000 50%),radial-gradient(rgba(200,200,200,.1) 0%,transparent 80%)}
+  .vercel-badge{display:flex;align-items:center;justify-content:center;width:100px;height:100px;border-radius:50%;background:radial-gradient(rgba(200,200,200,.15) 0%,#000 90%);transition:background 1s ease-in-out,filter .6s ease-in-out,opacity .3s ease}
+  .vercel-badge img{display:block;max-width:100%;height:auto}
+  blockquote{max-width:520px;text-align:center;text-wrap:balance;margin-inline:auto}
+  blockquote span{font-size:24px;line-height:1.5;font-weight:500}
+  .author{display:flex;align-items:center;gap:16px}
+  .avatar{display:inline-flex;position:relative;overflow:hidden;border-radius:50%;width:40px;height:40px;flex-shrink:0}
+  .avatar img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .author-name{font-size:18px;line-height:1.5}
+  .author-role{font-size:14px;line-height:1.6;color:#a1a4a5}
+  .documentation-link{font-family:ABCFavorit,ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.025em;position:relative;margin-inline:auto;display:flex;width:fit-content;align-items:center;justify-content:center;gap:4px;overflow:hidden;border:1px solid transparent;border-radius:9999px;background:rgba(211,237,248,.114);padding:8px 6px 8px 12px;color:rgba(255,255,255,.6);text-decoration:none;cursor:pointer;opacity:0;pointer-events:none;transition:all .5s cubic-bezier(.36,.66,.6,1)}
+  .documentation-link>span:not(.link-light),.documentation-link>svg{position:relative}
+  .link-light{pointer-events:none;position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.1),transparent);opacity:0;mix-blend-mode:hard-light;transition:all .5s cubic-bezier(.36,.66,.6,1)}
+  .testimonial:hover .documentation-link,.testimonial:focus-within .documentation-link{pointer-events:auto;translate:0 16px;border-color:rgba(255,255,255,.05);color:rgba(255,255,255,.8);opacity:1}
+  .documentation-link:hover .link-light,.documentation-link:focus-within .link-light{background:linear-gradient(to bottom,rgba(255,255,255,.2),transparent);opacity:.6}
+  .documentation-link:focus-visible{outline:2px solid #93c5fd;outline-offset:0}
+  @media(max-width:767px){.testimonial{padding-bottom:0}.top-glow{max-width:200px}.top-line{display:none}.author-name{font-size:16px;line-height:24px}.documentation-link{opacity:1;pointer-events:auto;color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.05)}.link-light{opacity:.6}.testimonial:hover .documentation-link,.testimonial:focus-within .documentation-link{translate:0 0}}
+  :scope{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+}
+
+.vercel-testimonial-root {
+  isolation: isolate;
+}
+:where(.vercel-testimonial-root) :where(ol, ul) {
+  list-style: revert;
+  margin: revert;
+  padding: revert;
+}
+:where(.vercel-testimonial-root) :where(h1, h2, h3, h4, h5, h6) {
+  font-size: revert;
+  font-weight: revert;
+  margin: revert;
+}
+:where(.vercel-testimonial-root) :where(p) {
+  margin: revert;
+}
+:where(.vercel-testimonial-root) :where(img, video, canvas) {
+  max-width: revert;
+  height: revert;
+}

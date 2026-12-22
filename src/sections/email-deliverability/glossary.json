@@ -1,0 +1,10 @@
+{
+  "DNSBLs": "Domain Name System-based Blackhole Lists (DNSBLs) are intended to inform email providers of IP addresses and domains that are suspected of sending unwanted email.",
+  "Spamhaus": "Spamhaus is an international nonprofit organization that specializes in tracking and combating spam and email abuse.",
+  "BIMI": "Brand Indicators for Message Identification (BIMI) is an email authentication standard that allows brands to display their trademarked logos in the inbox of recipients who receive their emails.",
+  "VMC": "Verified Mark Certificate (VMC) is a digital certificate issued by a certificate authority that verifies logo ownership and is required for BIMI. Your logo must be a registered trademark before receiving a VMC.",
+  "CAN-SPAM Act": "The CAN-SPAM Act is a United States federal law to regulate and reduce the amount of unsolicited and misleading commercial emails.",
+  "DKIM": "DomainKeys Identified Mail (DKIM) is used to verify the authenticity of an email message and ensure it hasn't been modified during transit.",
+  "SPF": "Sender Policy Framework (SPF) is used to verify that incoming emails claiming to be from a particular domain are sent from authorized servers.",
+  "DMARC": "Domain-based Message Authentication, Reporting, and Conformance (DMARC) is an email authentication protocol designed to combat email spoofing and phishing attacks."
+}

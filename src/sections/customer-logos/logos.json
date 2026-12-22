@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Warner Bros.",
+    "file": "warner-bros.svg",
+    "height": 36
+  },
+  {
+    "name": "Max",
+    "file": "max.svg",
+    "height": 24
+  },
+  {
+    "name": "Raycast",
+    "file": "raycast.svg",
+    "height": 32
+  },
+  {
+    "name": "Mistral AI",
+    "file": "mistral-ai.svg",
+    "height": 36
+  },
+  {
+    "name": "Replit",
+    "file": "replit.svg",
+    "height": null
+  },
+  {
+    "name": "Anghami",
+    "file": "anghami.svg",
+    "height": 32
+  },
+  {
+    "name": "Gumroad",
+    "file": "gumroad.svg",
+    "height": 24
+  },
+  {
+    "name": "Decathlon",
+    "file": "decathlon.svg",
+    "height": 28
+  },
+  {
+    "name": "Supabase",
+    "file": "supabase.svg",
+    "height": 28
+  },
+  {
+    "name": "Leap",
+    "file": "leap.svg",
+    "height": 24
+  },
+  {
+    "name": "Payload",
+    "file": "payload.svg",
+    "height": 32
+  },
+  {
+    "name": "Paper",
+    "file": "paper.svg",
+    "height": 36
+  }
+]

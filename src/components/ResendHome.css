@@ -1,0 +1,29 @@
+.resend-home {
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.resend-home button:enabled,
+.resend-home a[href] {
+  cursor: pointer;
+}
+
+.resend-home video {
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resend-home *,
+  .resend-home *::before,
+  .resend-home *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+main#main.resend-landing {
+  padding-block: 0;
+}

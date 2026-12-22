@@ -1,0 +1,54 @@
+@font-face{font-family:Favorit;src:url('https://assets.21st.dev/42nd/studio/edb8f13767dd4d1eec18e1befd0ce76e6e197734181031b29cfc35631e6595aa/favorit.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url('https://assets.21st.dev/42nd/studio/edb8f13767dd4d1eec18e1befd0ce76e6e197734181031b29cfc35631e6595aa/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+
+@keyframes kf-everything-in-your-control-disco{from{transform:translateY(-50%) rotate(0deg)}to{transform:translateY(-50%) rotate(360deg)}}
+@keyframes kf-everything-in-your-control-panel-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+@scope (.everything-in-your-control-root) {
+  *{box-sizing:border-box}
+  :scope{margin:0;background:#000;color:#f0f0f0;font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .control-section{max-width:1280px;margin:auto;padding:96px 24px}
+  .control-globe{display:block;margin:0 auto 16px;object-fit:contain}
+  h2{font-family:Favorit,Arial,sans-serif;font-weight:400;font-size:56px;line-height:1.2;letter-spacing:-.05em;margin:0 0 8px;text-align:center;background:linear-gradient(to bottom right,#fff 30%,#ffffff80);color:transparent;background-clip:text;-webkit-background-clip:text}
+  p{font-size:18px;line-height:27px;font-weight:400;color:#a1a4a5;text-align:center;text-wrap:balance;margin:0 0 64px}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:32px}
+  .tabs button{border:0;padding:0;position:relative;overflow:hidden;border-radius:16px;height:90px;background:rgba(214,235,253,.19);cursor:pointer;color:rgba(252,253,255,.937);outline:none;text-align:left}
+  .tabs button:focus-visible{box-shadow:0 0 0 2px rgba(214,235,253,.19)}
+  .border-motion{position:absolute;inset:0;transform:scaleX(1.5);filter:blur(4px)}
+  [aria-selected=true] .border-motion:before{content:'';position:absolute;inset:0;top:50%;width:400px;background:conic-gradient(#00c758 0%,transparent 50%,transparent 100%);animation:kf-everything-in-your-control-disco 6s linear infinite}
+  .tab-background{position:absolute;inset:1px;border-radius:16px;background:#000}
+  [aria-selected=true] .tab-background{background:linear-gradient(to bottom,#080808,#030303,#000)}
+  .tab-content{position:relative;display:flex;height:100%;align-items:center;gap:16px;padding:24px}
+  .icon{position:relative;display:flex;align-items:center;justify-content:center;border:1px solid rgba(214,235,253,.19);border-radius:12px;width:40px;height:40px;flex-shrink:0;background:linear-gradient(to bottom left,#ffffff0f,transparent);transition:all .15s ease-in-out;overflow:hidden}
+  [aria-selected=true] .icon{color:rgba(68,255,164,.62);background:linear-gradient(to bottom left,#ffffff1a,transparent)}
+  .icon-tint{position:absolute;inset:8px;mix-blend-mode:darken;opacity:0;transition:opacity .2s ease-out}
+  [aria-selected=true] .icon-tint{opacity:1;background:#00c758}
+  .tab-title{font-family:Favorit,Arial,sans-serif;font-size:16px;line-height:24px;letter-spacing:-.05em}
+  .dashboard-panel{outline:none}
+  .dashboard-panel:focus-visible{outline:2px solid #333;border-radius:16px}
+  .dashboard-panel img{display:block;width:100%;height:auto;border:1px solid rgba(214,235,253,.19);border-radius:16px}
+  .panel-enter{animation:kf-everything-in-your-control-panel-enter .5s ease-out both}
+  @media(max-width:1023px){.tabs{grid-template-columns:1fr}}
+  @media(max-width:767px){.control-section{padding:48px 24px}h2{font-size:48px}p{font-size:16px;line-height:24px;margin-bottom:32px}p br{display:none}.tabs{gap:12px;margin-bottom:12px}.tabs button{height:60px}.tab-content{padding:8px 16px;gap:8px}.icon{border:0}}
+}
+
+.everything-in-your-control-root {
+  isolation: isolate;
+}
+:where(.everything-in-your-control-root) :where(ol, ul) {
+  list-style: revert;
+  margin: revert;
+  padding: revert;
+}
+:where(.everything-in-your-control-root) :where(h1, h2, h3, h4, h5, h6) {
+  font-size: revert;
+  font-weight: revert;
+  margin: revert;
+}
+:where(.everything-in-your-control-root) :where(p) {
+  margin: revert;
+}
+:where(.everything-in-your-control-root) :where(img, video, canvas) {
+  max-width: revert;
+  height: revert;
+}

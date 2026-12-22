@@ -1,0 +1,95 @@
+@font-face{font-family:Inter;src:url('https://assets.21st.dev/42nd/studio/e1606f437e4edc2f200d2b12937c8b1a4c6c1ab214133a8cf401c91f01ade807/assets/inter.woff2')}
+@font-face{font-family:Favorit;src:url('https://assets.21st.dev/42nd/studio/e1606f437e4edc2f200d2b12937c8b1a4c6c1ab214133a8cf401c91f01ade807/assets/favorit.woff2')}
+@font-face{font-family:CommitMono;src:url('https://assets.21st.dev/42nd/studio/e1606f437e4edc2f200d2b12937c8b1a4c6c1ab214133a8cf401c91f01ade807/assets/mono.woff2')}
+
+@scope (.develop-emails-using-react-root) {
+  *{box-sizing:border-box}
+  :scope{background:#000;color:#f0f0f0}
+  :scope{margin:0;font-family:Inter,Arial,sans-serif}
+  button,a{-webkit-tap-highlight-color:transparent}
+  button{font:inherit}
+  a{color:inherit;text-decoration:none}
+  .react-section{max-width:1280px;padding:96px 24px;margin:0 auto}
+  .react-video{display:block;margin:0 auto 16px;width:170px;height:170px}
+  .react-section>h1{font-family:Favorit,Arial,sans-serif;font-size:56px;font-weight:400;letter-spacing:-1.4px;line-height:1.2;text-align:center;margin:0 0 8px;background:linear-gradient(to bottom right,#fff 30%,#ffffff80);background-clip:text;color:transparent}
+  .intro{font-size:18px;line-height:27px;text-align:center;color:#a1a4a5;margin:0;text-wrap:balance}
+  .actions{display:flex;justify-content:center;gap:16px;margin:32px auto 80px}
+  .actions a{height:48px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;gap:8px;padding:0 20px;border-radius:16px;transition:all .2s cubic-bezier(.4,0,.2,1)}
+  .actions svg{color:#70757e;margin-right:-8px}
+  .primary{position:relative;border:2px solid #ffffff0d;background:linear-gradient(104deg,#fdfdfd0d 5%,#f0f0e41a 100%);background-origin:border-box}
+  .primary:after{content:'';position:absolute;inset:-2px;background:url('https://assets.21st.dev/42nd/studio/e1606f437e4edc2f200d2b12937c8b1a4c6c1ab214133a8cf401c91f01ade807/assets/texture.png');border-radius:16px;pointer-events:none}
+  .primary:hover{background-color:#ffffffe6;color:#000;box-shadow:0 0 30px #ffffff20}
+  .docs{border:1px solid transparent;color:#a1a4a5;gap:4px!important}
+  .docs:hover{color:#f0f0f0}
+  a:focus-visible,button:focus-visible{outline:2px solid #667;outline-offset:3px}
+  .editor{border:1px solid #282d30;border-radius:24px;overflow:hidden}
+  .toolbar{height:48px;border-bottom:1px solid #282d30;padding:0 16px;display:flex;justify-content:space-between;align-items:center}
+  .traffic{display:flex;gap:8px}
+  .traffic i{width:10px;height:10px;border-radius:50%;background:#ff565f}
+  .traffic i:nth-child(2){background:#ffdb00}
+  .traffic i:nth-child(3){background:#2cb67d}
+  .toggles{display:flex;gap:8px}
+  .toggle{display:flex;padding:0;border:1px solid #282d30;border-radius:8px;background:transparent;color:#777d81;cursor:pointer;overflow:hidden}
+  .toggle span{width:32px;height:32px;display:flex;align-items:center;justify-content:center;transition:color .2s,background .2s}
+  .toggle .chosen{background:#080a0b;color:white}
+  .toggle span:hover{color:#eceeef}
+  .editor-:scope{display:flex;height:650px}
+  aside{flex:0 0 200px;border-right:1px solid #282d30;padding:10px 8px;overflow:auto}
+  aside [role=tablist]{display:flex;flex-direction:column;gap:8px}
+  aside button{height:32px;flex-shrink:0;display:flex;align-items:center;gap:4px;border:0;border-radius:4px;padding:0 4px;background:transparent;color:#a9b0b5;font-size:14px;line-height:20px;cursor:pointer;text-align:left;white-space:nowrap;transition:background .2s,color .2s}
+  aside button[aria-selected=true]{color:#3b9eff}
+  aside button:hover,aside button:focus-visible{background:#191d20;color:#eceef0}
+  .ts-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;position:relative}
+  .ts-icon:before{content:'';width:16px;height:16px;border-radius:3px;background:currentColor;opacity:.25}
+  .ts-icon b{position:absolute;font:bold 8px Arial;right:4px;bottom:3px}
+  .panes{display:flex;flex:1;min-width:0;max-width:calc(100% - 200px)}
+  .code{width:50%;flex:1 1 0;min-width:0;height:650px;overflow:auto;margin:0;padding:16px 10px 16px 0;font:12px/16px CommitMono,monospace;color:#ebeced;background:#000;scrollbar-width:none}
+  .code::-webkit-scrollbar{display:none}
+  .token-line{position:relative;padding-left:14px;min-height:16px;white-space:pre}
+  .token-line>span:first-child{display:inline-block;position:relative;width:32px;padding-right:16px;text-align:right;color:#464a4d;user-select:none}
+  .token{font-family:CommitMono,monospace}
+  .email-area{width:50%;flex:1 1 0;min-width:0;padding:10px}
+  .email{height:630px;min-height:300px;max-width:100%;margin:auto;overflow:auto;border-radius:16px;padding:32px;font:14px/24px Helvetica,Arial,sans-serif;color:rgba(252,253,255,.937);background:#000 radial-gradient(100% 50% at 50% 0%,rgba(0,163,255,.13) 0%,rgba(0,163,255,0) 50%,rgba(0,163,255,0) 100%);scrollbar-width:none;pointer-events:none}
+  .email.mobile{max-width:350px;line-height:20px}
+  .email.light{background-color:white;color:black}
+  .email-content{display:contents}
+  .email table{border-collapse:collapse;text-indent:0;border-color:inherit}
+  .email table[align=center]{box-sizing:content-box}
+  .email td{padding:0}
+  .email img{max-width:100%;height:auto}
+  .email h2,.email p{font-family:inherit}
+  .email h2{letter-spacing:normal}
+  .email strong{font-weight:700}
+  .email a{color:#0090ff}
+  .email hr{border:0;border-top:1px solid #eaeaea}
+  @media(max-width:767px){.react-section{padding:48px 24px}.react-section>h1{font-size:48px}.intro{font-size:16px;line-height:24px}.desktop-break{display:none}.actions{flex-direction:column;align-items:stretch;padding:0 40px;margin-bottom:32px}.toggles{display:none}.editor-:scope{height:auto;flex-direction:column}aside{flex:auto;border-right:0;border-bottom:1px solid #282d30}aside [role=tablist]{flex-direction:row}.panes{max-width:100%;display:block}.code{display:none}.email-area{width:100%}.email{height:500px;padding:32px}}
+  :scope{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  .react-section>h1{letter-spacing:-2.8px;line-height:67.2px}
+  @media(max-width:767px){.react-section>h1{letter-spacing:-2.4px;line-height:57.6px}}
+  .react-section>h1{font-feature-settings:"ss01","ss04","ss05","ss11"}
+  aside button{transition:background .2s cubic-bezier(.4,0,.2,1),color .2s cubic-bezier(.4,0,.2,1)}
+  aside button:hover{background:rgba(211,237,248,.114)}
+  .code{pointer-events:none}
+  aside button[aria-selected=true]:hover{color:#3b9eff}
+}
+
+.develop-emails-using-react-root {
+  isolation: isolate;
+}
+:where(.develop-emails-using-react-root) :where(ol, ul) {
+  list-style: revert;
+  margin: revert;
+  padding: revert;
+}
+:where(.develop-emails-using-react-root) :where(h1, h2, h3, h4, h5, h6) {
+  font-size: revert;
+  font-weight: revert;
+  margin: revert;
+}
+:where(.develop-emails-using-react-root) :where(p) {
+  margin: revert;
+}
+:where(.develop-emails-using-react-root) :where(img, video, canvas) {
+  max-width: revert;
+  height: revert;
+}

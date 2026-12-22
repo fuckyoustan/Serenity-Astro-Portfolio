@@ -1,0 +1,55 @@
+@font-face{font-family:Inter;src:url('https://assets.21st.dev/42nd/studio/ce9085d9f0d78f0713e8e98bd8de6b988de793b3a99c6778572afd670b8344a8/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Favorit;src:url('https://assets.21st.dev/42nd/studio/ce9085d9f0d78f0713e8e98bd8de6b988de793b3a99c6778572afd670b8344a8/favorit.woff2') format('woff2');font-weight:400;font-display:swap}
+
+@keyframes kf-email-deliverability-tooltip-in{from{opacity:0;translate:0 4px}to{opacity:1;translate:0 0}}
+
+@scope (.email-deliverability-root) {
+  *{box-sizing:border-box}
+  :scope{margin:0;background:#000;color:#f0f0f0;font-family:Inter,Arial,sans-serif;font-size:16px;line-height:24px}
+  button{font:inherit}
+  h2,h3,p{margin:0}
+  div{width:100%}
+  .deliverability{position:relative;max-width:1280px;margin:0 auto;padding:96px 24px;overflow:hidden;border-top:1px solid rgba(214,235,253,.19);border-radius:24px}
+  .edge-light{position:absolute;right:4px;top:0;width:300px;height:1px;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,rgba(143,143,143,.67),transparent);pointer-events:none}
+  .glow{position:absolute;right:4px;top:-4px;width:320px;height:300px;transform:translate(-50%,-50%);background:conic-gradient(from 90deg at 50% 50%,#0000 50%,#000 50%),radial-gradient(rgba(200,200,200,.1),transparent 80%);pointer-events:none}
+  .shade{position:absolute;inset:-2px;background:linear-gradient(180deg,transparent,#000 50%,#000);pointer-events:none}
+  h2{position:relative;z-index:1;max-width:448px;font-family:Favorit,Arial,sans-serif;font-size:56px;font-weight:400;line-height:1.2;letter-spacing:-2.8px;background:linear-gradient(to bottom right,#fff 30%,#ffffff80);background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:48px;-webkit-font-smoothing:antialiased}
+  .features{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:80px;margin-top:48px}
+  .feature{display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(20px);transition:opacity .3s ease-out,transform .6s cubic-bezier(.16,1,.3,1)}
+  .feature.visible{opacity:1;transform:none}
+  .feature-heading{display:flex;flex-direction:column;gap:16px}
+  .icon{width:24px;height:24px;display:block}
+  .icon svg{display:block}
+  h3{font-family:Favorit,Arial,sans-serif;font-size:20px;font-weight:400;line-height:20px;color:rgba(252,253,255,.937);-webkit-font-smoothing:antialiased}
+  p{font-size:14px;line-height:1.6;color:#a1a4a5;font-weight:400}
+  p button{appearance:none;border:0;background:transparent;padding:0;color:rgba(252,253,255,.937);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;cursor:help}
+  p button:focus-visible{outline:2px solid #58616b;outline-offset:3px;border-radius:2px}
+  .tooltip{position:fixed;z-index:50;max-width:250px;padding:8px 12px;border:1px solid rgba(176,199,217,.145);border-radius:12px;background:#000;color:#f0f0f0;font-size:14px;line-height:20px;box-shadow:0 10px 15px -3px #0000001a,0 4px 6px -4px #0000001a;animation:kf-email-deliverability-tooltip-in .2s cubic-bezier(0,0,.2,1)}
+  @media(max-width:1023px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:767px){.deliverability{max-width:1024px;margin-top:48px;padding:96px 24px}.features{gap:48px}.feature{gap:12px}.feature-heading{flex-direction:row;gap:12px;align-items:center}h2{font-size:48px;letter-spacing:-2.4px}h3{line-height:32px}.glow,.edge-light{left:50%;right:auto}}
+  @media(max-width:639px){.deliverability{padding:80px 24px}.features{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){.feature{transition:none}.tooltip{animation:none}}
+  :scope{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  h2,h3{font-feature-settings:'ss01','ss04','ss05','ss11'}
+}
+
+.email-deliverability-root {
+  isolation: isolate;
+}
+:where(.email-deliverability-root) :where(ol, ul) {
+  list-style: revert;
+  margin: revert;
+  padding: revert;
+}
+:where(.email-deliverability-root) :where(h1, h2, h3, h4, h5, h6) {
+  font-size: revert;
+  font-weight: revert;
+  margin: revert;
+}
+:where(.email-deliverability-root) :where(p) {
+  margin: revert;
+}
+:where(.email-deliverability-root) :where(img, video, canvas) {
+  max-width: revert;
+  height: revert;
+}

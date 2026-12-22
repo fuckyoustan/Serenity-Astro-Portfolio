@@ -1,0 +1,142 @@
+[
+  {
+    "quote": "\"Our team loves Resend. It makes email sending so easy and reliable. After we switched to Dedicated IPs, our deliverability improved tremendously and we don't hear complaints about emails landing on spam anymore.\"",
+    "person": "Vlad Matsiiako\nCo-founder of Infisical",
+    "images": [
+      {
+        "alt": "Infisical",
+        "src": "https://cdn.resend.com/posts/logo-infisical.jpg"
+      },
+      {
+        "alt": "Vlad Matsiiako",
+        "src": "https://resend.com/static/avatars/vlad-matsiiako.jpg"
+      }
+    ]
+  },
+  {
+    "quote": "\"As a developer I love the approach that the Resend team is taking. Its so refreshing. They are also extremely user-centric and helpful in terms of getting you up and running, sending beautiful emails that deliver.\"",
+    "person": "Hahnbee Lee\nCo-Founder at Mintlify",
+    "images": [
+      {
+        "alt": "Mintlify",
+        "src": "https://cdn.resend.com/posts/logo-mintlify.jpg"
+      },
+      {
+        "alt": "Hahnbee Lee",
+        "src": "https://resend.com/static/avatars/hahnbee-lee.jpg"
+      }
+    ]
+  },
+  {
+    "quote": "\"We value tools that feel stable, well thought out, and aligned with the standards we expect across our stack. Resend meets those expectations. It lets our team stay focused on building the larger platform rather than getting pulled into the overhead that typically comes with legacy email infrastructure.\"",
+    "person": "Bradley Greenwood\nVP of Engineering at MrBeast",
+    "images": [
+      {
+        "alt": "MrBeast",
+        "src": "https://cdn.resend.com/posts/logo-mrbeast.png"
+      },
+      {
+        "alt": "Bradley Greenwood",
+        "src": "https://resend.com/static/avatars/bradley-greenwood.jpg"
+      }
+    ]
+  },
+  {
+    "quote": "\"Our partnership with Resend has been a great experience. They've made sure we can focus on what we do best—building our product and growing our business.\"",
+    "person": "Sahil Lavingia\nCEO of Gumroad",
+    "images": [
+      {
+        "alt": "Gumroad",
+        "src": "https://cdn.resend.com/posts/logo-gumroad.png"
+      },
+      {
+        "alt": "Sahil Lavingia",
+        "src": "https://resend.com/static/avatars/sahil-lavingia.jpg"
+      }
+    ]
+  },
+  {
+    "quote": "\"Switching over to Resend from SendGrid marked a significant improvement in our email management. We started with a small test - waitlist emails for our iOS and Windows apps. Within 30 minutes, we were done.\"",
+    "person": "Thomas Mann\nFounder & CEO of Raycast",
+    "images": [
+      {
+        "alt": "Raycast",
+        "src": "https://cdn.resend.com/posts/logo-raycast.png"
+      },
+      {
+        "alt": "Thomas Mann",
+        "src": "https://resend.com/static/avatars/thomas-mann.jpg"
+      }
+    ]
+  },
+  {
+    "quote": "\"The simplicity and reliability of Resend allowed our engineers to focus on building features rather than troubleshooting email infrastructure.\"",
+    "person": "Amadeo Pellicce\nConnectors, Agents and Automations Lead at Replit",
+    "images": [
+      {
+        "alt": "Replit",
+        "src": "https://cdn.resend.com/posts/logo-replit.png"
+      },
+      {
+        "alt": "Amadeo Pellicce",
+        "src": "https://resend.com/static/avatars/amadeo-pellicce.jpg"
+      }
+    ]
+  },
+  {
+    "quote": "\"We're a small team with a lot on our plates. Email infrastructure is something we don't want to think about, and with Resend we don't have to.\"",
+    "person": "Peter Suhm\nOps at Tailwind",
+    "images": [
+      {
+        "alt": "Tailwind",
+        "src": "https://cdn.resend.com/posts/logo-tailwind.png"
+      },
+      {
+        "alt": "Peter Suhm",
+        "src": "https://resend.com/static/avatars/peter-suhm.jpg"
+      }
+    ]
+  },
+  {
+    "quote": "\"The best part about taking Resend into production was that there was no friction at all.\"",
+    "person": "Tara Nagar\nSoftware Engineer at Braintrust",
+    "images": [
+      {
+        "alt": "Braintrust",
+        "src": "https://cdn.resend.com/posts/logo-braintrust.png"
+      },
+      {
+        "alt": "Tara Nagar",
+        "src": "https://resend.com/static/avatars/tara-nagar.jpg"
+      }
+    ]
+  },
+  {
+    "quote": "\"The flexibility of Resend is what we value most. It allows us to quickly adapt and refine our email communications as our products evolve.\"",
+    "person": "Glauber Costa\nFounder and CEO at Turso",
+    "images": [
+      {
+        "alt": "Turso",
+        "src": "https://cdn.resend.com/posts/logo-turso.png"
+      },
+      {
+        "alt": "Glauber Costa",
+        "src": "https://resend.com/static/avatars/glauber-costa.jpg"
+      }
+    ]
+  },
+  {
+    "quote": "\"Resend is email with simpler APIs, better webhooks, and best-in-class debugging.\"",
+    "person": "Dan Farrelly\nCTO and Co-Founder of Inngest",
+    "images": [
+      {
+        "alt": "Inngest",
+        "src": "https://cdn.resend.com/posts/logo-inngest.png"
+      },
+      {
+        "alt": "Dan Farrelly",
+        "src": "https://resend.com/static/avatars/dan-farrelly.jpg"
+      }
+    ]
+  }
+]
