@@ -17,6 +17,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro check && astro build",
+    "test:homepage": "node --test tests/homepage-content.test.mjs tests/homepage-render.test.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "theme": "node scripts/generate-theme.mjs"

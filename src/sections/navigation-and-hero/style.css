@@ -48,7 +48,7 @@
   .documentation:hover,.login:hover{color:#f0f0f0}
   .cube{position:relative;margin-left:40px;width:700px;height:550px;flex-shrink:1;filter:grayscale(1);animation:kf-navigation-and-hero-cube-enter 1.5s ease-in-out both;overflow:hidden}
   .cube canvas{display:block;width:100%;height:100%}
-  .spline-credit{position:absolute;right:10px;bottom:2px;font-size:9px;color:#555;opacity:.5}
+  .spline-credit{position:absolute;right:10px;bottom:2px;padding:3px 5px;background:#000;color:#fff;font-size:9px;opacity:1}
   .dropdown{position:absolute;top:58px;left:50%;transform:translateX(-50%);width:482px;height:216.4px;border:1px solid #ffffff17;border-radius:24px;background:#0009 url('https://assets.21st.dev/42nd/studio/b32084595c673c7bfe1e9c7b85c476c285fd885be2dc3bcb3705b925194624e8/assets/texture.png');backdrop-filter:blur(12px);overflow:hidden;animation:kf-navigation-and-hero-menu-enter .35s cubic-bezier(.22,1,.36,1);transition:width .35s cubic-bezier(.22,1,.36,1)}
   .dropdown.wide{width:578px}
   .dropdown-content{padding:20px;display:flex;gap:40px;height:214.4px;justify-content:space-between}
@@ -115,4 +115,39 @@
     align-items: center;
     justify-content: center;
   }
+}
+
+.navigation-and-hero-root .brand {
+  color: #f0f0f0;
+  font-family: Domaine, Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.navigation-and-hero-root .nav-links a:hover,
+.navigation-and-hero-root .documentation:hover,
+.navigation-and-hero-root .mobile-item:hover {
+  color: #fff;
+}
+
+.navigation-and-hero-root .hero-copy .eyebrow {
+  width: auto;
+  margin: 0 0 32px;
+  color: #a1a4a5;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.navigation-and-hero-root .mobile-item {
+  min-height: 56px;
+  align-items: center;
+}
+
+.navigation-and-hero-root .mobile-item:focus-visible,
+.navigation-and-hero-root .brand:focus-visible,
+.navigation-and-hero-root .nav-links a:focus-visible,
+.navigation-and-hero-root .documentation:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
