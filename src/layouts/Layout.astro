@@ -23,7 +23,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,18 +32,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
         <link rel="canonical" href={canonical} />
         <link rel="icon" type="image/png" href={withBase(SITE.favicon)} />
         <meta name="generator" content={Astro.generator} />
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffbff" />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#201a1a" />
+        <meta name="theme-color" content="#000000" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <!-- Material 3 typefaces: Roboto Flex carries the expressive width
-             axis (wdth 25-151) that the display type is set on. Roboto for
-             body, Roboto Mono for article code, Material Symbols for the few
-             functional glyphs (arrows, theme). -->
-        <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
-        />
+        <!-- Material Symbols supplies the site's functional navigation glyphs. -->
         <link
             rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
@@ -54,21 +46,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical} />
         <meta property="og:image" content={withBase(SITE.ogImage)} />
-        <!-- Resolve the theme before first paint: stored choice wins,
-             otherwise dark unless the system prefers light. -->
-        <script is:inline>
-            (function () {
-                var stored = null;
-                try {
-                    stored = localStorage.getItem('theme');
-                } catch (e) {}
-                var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-                document.documentElement.setAttribute(
-                    'data-theme',
-                    stored === 'light' || stored === 'dark' ? stored : prefersLight ? 'light' : 'dark'
-                );
-            })();
-        </script>
     </head>
     <body>
         <a class="skip-link" href="#main" data-motion-hover="skip">Skip to content</a>

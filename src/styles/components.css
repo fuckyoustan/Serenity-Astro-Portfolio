@@ -290,11 +290,11 @@ html:not([data-motion-ready]) .row-link:hover .row-title {
 
 .row-side {
     display: flex;
-    flex-direction: row;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-end;
     justify-content: flex-end;
-    gap: 10px;
-    padding-top: 6px;
+    gap: 8px;
+    padding-top: 2px;
 }
 
 .row-year {
@@ -305,17 +305,40 @@ html:not([data-motion-ready]) .row-link:hover .row-title {
     color: var(--md-sys-color-on-surface-variant);
 }
 
-/* Repository link: real brand mark, its own target */
+.row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px 14px;
+}
+
+.row-detail-action,
 .row-repo {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
+    min-height: 44px;
+    padding: 8px 10px;
     color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
+.row-detail-action {
+    gap: 8px;
+}
+
+/* Repository link: text and brand mark make the destination explicit. */
+.row-repo {
+    min-width: 44px;
+    gap: 8px;
+}
+
+html:not([data-motion-ready]) .row-detail-action:hover,
 html:not([data-motion-ready]) .row-repo:hover {
     color: var(--md-sys-color-on-surface);
     background: var(--md-sys-color-surface-container-low);
@@ -925,9 +948,15 @@ html:not([data-motion-ready]) .social-row a:hover span {
 
     .row-side {
         grid-row: 2;
-        grid-column: 2;
+        grid-column: 1;
         justify-content: flex-start;
+        align-items: flex-start;
         padding-top: 10px;
+    }
+
+    .row-actions {
+        justify-content: flex-start;
+        flex-wrap: wrap;
     }
 
     .index-row {
@@ -974,6 +1003,146 @@ html:not([data-motion-ready]) .social-row a:hover span {
     .band .cta-row {
         width: 100%;
     }
+}
+
+/* Shared editorial dark treatment. Type and rules carry hierarchy so page
+   content stays open rather than sitting inside decorative cards. */
+body {
+    color: #f0f0f0;
+    background: #000;
+    font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, .h-page, .h2, .brand,
+.row-title, .row-num, .row-year, .post-date,
+.timeline-when, .timeline-entry h3, .tool h3,
+.pager-title, .error-num, .article h2, .article h3, .article h4,
+.meta-row dt {
+    font-family: var(--font-display);
+    font-stretch: normal;
+}
+
+.h-page {
+    color: #fff;
+    font-size: clamp(2.75rem, 7vw, 5.25rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+}
+
+.page-head { gap: 18px; margin-bottom: clamp(40px, 7vw, 72px); }
+.page-note { color: #c5c5c5; line-height: 1.65; }
+.page-head .cta-row { margin-top: 10px; }
+
+.section-head { gap: 10px; }
+.section-note, .row-num, .row-kind, .index-intro,
+.row-summary, .row-tags, .row-year, .post-date,
+.meta-row dt, .timeline-when, .org, .tool p,
+.pager-label, .article blockquote, .social-row a small,
+.contact-aside p {
+    color: #bdbdbd;
+}
+
+.index-row { padding-block: 23px; }
+.index-row + .index-row, .post-row + .post-row,
+.meta-row + .meta-row, .timeline-entry + .timeline-entry,
+.social-row + .social-row {
+    border-color: #383838;
+}
+.row-link, .post-row { border-radius: 2px; }
+.row-link:hover, .row-link:focus-visible,
+.post-row:hover, .post-row:focus-visible,
+.pager a:hover, .pager a:focus-visible {
+    background: #141414;
+}
+.row-link:hover .row-title, .row-link:focus-visible .row-title,
+.post-row:hover .row-title, .post-row:focus-visible .row-title {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.row-link:focus-visible, .row-detail-action:focus-visible, .row-repo:focus-visible,
+.post-row:focus-visible, .pager a:focus-visible,
+.social-row a:focus-visible, .index-foot a:focus-visible,
+.u-link:focus-visible, .article a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+.row-title, .pager-title, .timeline-entry h3, .tool h3 {
+    color: #f5f5f5;
+    font-weight: 400;
+}
+.row-detail-action, .row-repo { color: #d0d0d0; border-radius: 2px; }
+.row-detail-action:hover, .row-repo:hover { color: #fff; background: #202020; }
+.row-detail-action:active, .row-repo:active {
+    color: #fff;
+    background: #383838;
+    transform: translateY(1px);
+}
+.index-foot a, .article a, .social-row a { color: #fff; }
+.index-foot a:hover, .article a:hover, .social-row a:hover span {
+    color: #fff;
+    text-decoration-thickness: 2px;
+}
+
+.post-row { grid-template-columns: 10.5rem minmax(0, 1fr); }
+.post-row .row-main { min-width: 0; }
+.index-intro { border-color: #383838; }
+
+.split { gap: clamp(32px, 6vw, 80px); }
+.split-aside { gap: 26px; }
+.prose { gap: 18px; color: #ededed; }
+.prose p, .prose li { line-height: 1.75; }
+.meta-row { grid-template-columns: minmax(8rem, 0.38fr) minmax(0, 1fr); }
+.meta-row dd, .meta-row dt { min-width: 0; overflow-wrap: anywhere; }
+.timeline-entry { grid-template-columns: minmax(8rem, 0.38fr) minmax(0, 1fr); }
+.timeline-entry ul { color: #d0d0d0; line-height: 1.65; }
+
+.figure img, .article img { border-radius: 2px; border-color: #383838; }
+.article { color: #ededed; line-height: 1.75; overflow-wrap: anywhere; }
+.article > * + * { margin-top: 1.1em; }
+.article h2 { color: #fff; font-size: clamp(1.55rem, 3vw, 2rem); font-weight: 400; }
+.article h3, .article h4 { color: #f5f5f5; font-weight: 400; }
+.article blockquote { border-left-color: #777; }
+.article code { background: #1b1b1b; border-radius: 2px; }
+.article pre { max-width: 100%; border-color: #383838; border-radius: 2px; padding: clamp(14px, 3vw, 22px); }
+.article pre code { overflow-wrap: anywhere; }
+.article table { display: block; max-width: 100%; overflow-x: auto; }
+.article th { background: #171717; }
+.article th, .article td { border-color: #383838; }
+
+.pager { gap: 12px; }
+.pager a { border-color: #383838; border-radius: 2px; min-height: 88px; }
+.pager a:hover .pager-title, .pager a:focus-visible .pager-title { color: #fff; }
+.error-page { min-height: 52vh; justify-content: center; }
+.error-num { color: #fff; font-weight: 400; }
+.error-num span { color: #bdbdbd; }
+
+.contact-grid { grid-template-columns: minmax(0, 1fr) minmax(220px, 0.62fr); }
+.contact-aside { padding: 0 0 0 22px; border-left: 1px solid #777; background: transparent; }
+.social-row { min-height: 64px; }
+.social-row .brand-icon { border-radius: 2px; background: #171717; color: #fff; }
+.social-row a { min-height: 44px; justify-content: center; }
+
+@media (min-width: 761px) and (max-width: 980px) {
+    .split, .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 32px; }
+}
+
+@media (max-width: 760px) {
+    .h-page { font-size: clamp(2.5rem, 12vw, 3.75rem); }
+    .page-head { margin-bottom: 40px; }
+    .index-row { padding-block: 18px; }
+    .row-link { grid-template-columns: 2.6rem minmax(0, 1fr); }
+    .post-row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-inline: 2px; }
+    .row-side { grid-column: 1; min-width: 0; flex-wrap: wrap; }
+    .split, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    .split-aside { position: static; }
+    .meta-row, .timeline-entry { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+    .pager { grid-template-columns: minmax(0, 1fr); }
+    .pager a:last-child { align-items: flex-start; text-align: left; }
+    .article { font-size: 1rem; }
+    .article th, .article td { padding: 9px 11px; }
+    .contact-aside { padding: 18px 0 0; border-left: 0; border-top: 1px solid #777; }
 }
 
 /* ---------- Editorial home opening ---------- */

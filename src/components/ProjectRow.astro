@@ -26,15 +26,22 @@ const { index, title, summary, tags, year, href, url } = Astro.props;
     </a>
     <div class="row-side">
         <span class="row-year" aria-label={`Started in ${year}`}>{year}</span>
-        <a
-            class="row-repo"
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open the ${title} repository on GitHub`}
-            data-motion-hover="repo"
-        >
-            <BrandIcon name="github" size={20} />
-        </a>
+        <div class="row-actions">
+            <a class="row-detail-action" href={href} aria-label={`Read project details: ${title}`}>
+                <span>Read project details</span>
+                <span aria-hidden="true">→</span>
+            </a>
+            <a
+                class="row-repo"
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open the ${title} repository on GitHub`}
+                data-motion-hover="repo"
+            >
+                <span>GitHub</span>
+                <BrandIcon name="github" size={20} />
+            </a>
+        </div>
     </div>
 </div>

@@ -32,44 +32,9 @@ const items = menu.map((item) => {
             }
         </nav>
         <div class="app-bar-actions">
-            <button class="icon-control" type="button" id="themeToggle" aria-label="Switch to dark theme" data-motion-hover="icon">
-                <span class="msr" id="themeIcon" aria-hidden="true">dark_mode</span>
-            </button>
             <button class="menu-toggle" type="button" id="mobileMenuToggle" aria-label="Open navigation menu" aria-controls="mobileNavPanel" aria-expanded="false" data-motion-hover="icon">
                 <span class="msr" aria-hidden="true">menu</span>
             </button>
         </div>
     </div>
 </header>
-
-<script>
-    // Theme toggle: flips the resolved scheme, persists the choice, and
-    // keeps the browser UI color (theme-color) in sync.
-    const root = document.documentElement;
-    const icon = document.getElementById('themeIcon');
-    const metas = document.querySelectorAll('meta[name="theme-color"]');
-
-    const apply = (theme: string) => {
-        root.setAttribute('data-theme', theme);
-        const toggle = document.getElementById('themeToggle');
-        if (icon) {
-            icon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
-        }
-        toggle?.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-        const surface = theme === 'dark' ? '#201a1a' : '#fffbff';
-        metas.forEach((m) => m.setAttribute('content', surface));
-    };
-
-    apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
-
-    document.getElementById('themeToggle')?.addEventListener('click', () => {
-        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        apply(next);
-        try {
-            localStorage.setItem('theme', next);
-        } catch {
-            /* storage unavailable; the session choice still applies */
-        }
-    });
-
-</script>

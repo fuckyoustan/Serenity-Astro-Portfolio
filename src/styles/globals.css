@@ -1,23 +1,65 @@
-/* ============================================================
-   Serenity Portfolio v4 · Material 3 Expressive design system
-   ------------------------------------------------------------
-   Direction: see DESIGN.md ("Material 3 Expressive atelier").
-   Color: generated roles from m3-tokens.css (#C8323C light, #FF8A80 dark).
-   Built under the antislop filter: every technique below carries
-   the one-line purpose written in DESIGN.md.
+/* Monochrome site tokens are intentionally authored here; generated M3
+   palettes remain untouched and no light scheme is exposed by the layout. */
 
-   Intensity budget (M3 Expressive):
-     quiet      body copy, index rows, timeline, meta lists, footer
-     clear      top app bar, section heads, note cards, nav active
-     expressive home H1 (expanded width), portrait plate morph,
-                contact band (tertiary), FAB entrance
-   ============================================================ */
+@font-face {
+    font-family: Inter;
+    src: url('https://assets.21st.dev/42nd/studio/b32084595c673c7bfe1e9c7b85c476c285fd885be2dc3bcb3705b925194624e8/assets/inter.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Domaine;
+    src: url('https://assets.21st.dev/42nd/studio/b32084595c673c7bfe1e9c7b85c476c285fd885be2dc3bcb3705b925194624e8/assets/domaine.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
 
 /* ---------- Tokens: typefaces, typescale, motion, shape ---------- */
 :root {
-    --font-brand: 'Roboto Flex', Roboto, system-ui, sans-serif;
-    --font-plain: Roboto, system-ui, sans-serif;
+    --font-display: Domaine, Georgia, serif;
+    --font-body: Inter, Arial, sans-serif;
+    --font-brand: var(--font-display);
+    --font-plain: var(--font-body);
     --font-mono: 'Roboto Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+    color-scheme: dark;
+    --md-sys-color-primary: #ffffff;
+    --md-sys-color-on-primary: #000000;
+    --md-sys-color-primary-container: #333333;
+    --md-sys-color-on-primary-container: #ffffff;
+    --md-sys-color-secondary: #d0d0d0;
+    --md-sys-color-on-secondary: #000000;
+    --md-sys-color-secondary-container: #292929;
+    --md-sys-color-on-secondary-container: #f0f0f0;
+    --md-sys-color-tertiary: #d0d0d0;
+    --md-sys-color-on-tertiary: #000000;
+    --md-sys-color-tertiary-container: #292929;
+    --md-sys-color-on-tertiary-container: #f0f0f0;
+    --md-sys-color-error: #ffb4ab;
+    --md-sys-color-on-error: #690005;
+    --md-sys-color-error-container: #93000a;
+    --md-sys-color-on-error-container: #ffdad6;
+    --md-sys-color-background: #000000;
+    --md-sys-color-on-background: #f0f0f0;
+    --md-sys-color-surface: #000000;
+    --md-sys-color-on-surface: #f0f0f0;
+    --md-sys-color-surface-variant: #242424;
+    --md-sys-color-on-surface-variant: #b8b8b8;
+    --md-sys-color-outline: #8a8a8a;
+    --md-sys-color-outline-variant: #3a3a3a;
+    --md-sys-color-shadow: #000000;
+    --md-sys-color-scrim: #000000;
+    --md-sys-color-inverse-surface: #f0f0f0;
+    --md-sys-color-inverse-on-surface: #1a1a1a;
+    --md-sys-color-inverse-primary: #333333;
+    --md-sys-color-surface-dim: #000000;
+    --md-sys-color-surface-bright: #303030;
+    --md-sys-color-surface-container-lowest: #050505;
+    --md-sys-color-surface-container-low: #101010;
+    --md-sys-color-surface-container: #181818;
+    --md-sys-color-surface-container-high: #222222;
+    --md-sys-color-surface-container-highest: #2c2c2c;
 
     /* Motion (Material 3) */
     --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -248,6 +290,87 @@ main {
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
 }
+
+main.resend-landing {
+    padding: 0;
+    background: #000;
+}
+
+.home-content {
+    width: 100%;
+    padding-bottom: clamp(56px, 8vw, 96px);
+}
+
+.home-section {
+    color: #fff;
+    background: #000;
+    margin-top: clamp(56px, 7vw, 88px);
+}
+
+.home-section:first-child {
+    margin-top: clamp(24px, 4vw, 48px);
+}
+
+.home-section .section-head {
+    margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.home-section .h2,
+.home-section .row-title,
+.home-section .index-foot a,
+.home-section > p {
+    color: #fff;
+}
+
+.home-section .h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+}
+
+.home-section .section-note,
+.home-section .row-num,
+.home-section .row-kind,
+.home-section .row-summary,
+.home-section .row-tags,
+.home-section .row-year {
+    color: #b8b8b8;
+}
+
+.home-section .row-tags { opacity: 1; }
+.home-section .index-row + .index-row { border-color: #333; }
+.home-section .row-link { border-radius: 2px; }
+.home-section .row-link:hover,
+.home-section .row-link:focus-visible { background: transparent; }
+.home-section .row-link:hover .row-title,
+.home-section .row-link:focus-visible .row-title {
+    color: #fff !important;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+}
+.home-section .row-link:focus-visible,
+.home-section .row-repo:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+.home-section .row-repo { color: #fff; }
+.home-section .row-repo:hover { color: #fff; background: #1a1a1a; }
+
+.home-contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 28px;
+}
+
+.home-contact .section-head { margin-bottom: 12px; }
+.home-socials { display: flex; gap: 24px; flex-wrap: wrap; }
+.home-link { display: inline-flex; align-items: center; min-height: 44px; }
+.home-email { overflow-wrap: anywhere; max-width: 100%; }
 
 html:not([data-motion-ready]) .u-link:hover {
     color: var(--md-sys-color-on-primary-container);

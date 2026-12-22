@@ -32,9 +32,6 @@ function Cube() {
   return desktop ? (
     <div className="cube">
       <canvas ref={ref} aria-label="Interactive three dimensional cube" />
-      <a className="spline-credit" href="https://spline.design">
-        Made with Spline
-      </a>
     </div>
   ) : null;
 }
@@ -83,7 +80,7 @@ export default function NavigationAndHero({
           </nav>
           <div className="account">
             <a href={`mailto:${email}`} className="button small">
-              Email {name}
+              Email me
             </a>
           </div>
           <button
@@ -102,7 +99,7 @@ export default function NavigationAndHero({
             <a className="mobile-item" href={aboutHref} onClick={() => setMobile(false)}>About</a>
             <a className="mobile-item" href={writingHref} onClick={() => setMobile(false)}>Writing</a>
             <a className="mobile-item" href={contactHref} onClick={() => setMobile(false)}>Contact</a>
-            <a className="mobile-item" href={`mailto:${email}`} onClick={() => setMobile(false)}>Email {name}</a>
+            <a className="mobile-item" href={`mailto:${email}`} onClick={() => setMobile(false)}>Email me</a>
           </nav>
         )}
       </header>
@@ -159,7 +156,6 @@ export default function NavigationAndHero({
           </div>
         </section>
       </div>
-      <div className="section-end" />
     </div>
   );
 }
